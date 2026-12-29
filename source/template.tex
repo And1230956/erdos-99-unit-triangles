@@ -1,0 +1,380 @@
+% Requires amsmath, amssymb, amsthm and a lemma environment.
+% V takes the INNER orientation minus the counterclockwise tangent.
+\section{Free boundary replacements from a direct wall}\label{panel:section}
+
+Use coordinates with the positive \(x\)-axis along the counterclockwise
+boundary tangent and the positive \(y\)-axis pointing inwards. Write
+\(L_\beta=e^{\mathrm i\beta}\Lambda\) for the triangular lattice at
+angle \(\beta\) counterclockwise from this tangent, modulo \(\pi/3\).
+Thus in this section \(L_0=\Lambda\), and the relative angle at a
+trace with absolute orientation \(\alpha\) and tangent angle \(\theta\)
+is \(\beta=\alpha-\theta\). Call \(\beta\) irrational if \(L_\beta\)
+has no nonzero horizontal vector. The exceptions form a countable set.
+
+\subsection{A measurable cost defined by finite replacements}
+
+For an angle \(\beta\), call a gain \(d\in(0,b/2]\) available if there
+are an open interval \(J\) around \(\beta\), a length \(M>10\), a height
+\(H>10\), and \(0<\chi<1\) with the following property. For every
+\(\gamma\in J\), every translate \(L\) of \(L_\gamma\), and every
+continuous \(g\) on \([0,M]\) with \(\sup |g|\le\chi\), put
+\[
+ E=L\cap\{0<x<M,\ g(x)\le y\le H\}.
+\]
+One can replace \(E\) by a separated set \(Z\) in
+\[
+        \{2\le x\le M-2,\ g(x)\le y\le H\}
+\]
+at distance at least one from all sites of \(L\) above \(H\), with
+\(b(\#Z-\#E)\ge dM\). Sites outside the open interval of the operation
+are safe by the end guards. The initial lattice is understood to be
+clipped at the graph. Define
+\begin{equation}\label{panel:def}
+ V(\beta)=b/2-\sup\big(\{0\}\cup\{d:d\text{ is available at }\beta\}\big).
+\end{equation}
+Then \(0\le V\le b/2\) and \(V\) is upper semicontinuous, since the
+same data witness availability throughout \(J\). In particular it is
+measurable. It is even by reflection in the vertical midline of the
+interval and is \(\pi/3\)-periodic.
+
+\begin{lemma}[Reconstruction on a cap]\label{panel:cap}
+Fix \(\tau>0\) and an angle \(\beta\). There exist a neighborhood of
+\(\beta\), a slope threshold \(\lambda>0\), and a depth \(D<\infty\)
+such that the following holds. On an interval of length \(S\), let
+\(g\) be any graph of Lipschitz constant at most \(\lambda\). Start with
+any translate of a lattice of orientation in that neighborhood, clipped
+to \(y\ge g(x)\). One can change only sites within vertical depth \(D\)
+of the graph and gain at least
+\begin{equation}\label{panel:gain}
+            (b/2-V(\beta)-\tau)S-O_{\beta,\tau}(1)
+\end{equation}
+in the count times \(b\). Insertions have horizontal clearance at least
+two from both ends.
+\end{lemma}
+\begin{proof}
+If the linear coefficient is nonpositive do nothing. Otherwise choose
+an available gain greater than this coefficient and take its data.
+Use consecutive intervals of length \(M\), leaving the last remainder
+unchanged. At each start subtract the local graph height from the
+vertical coordinate. For \(\lambda\le\chi/M\) the operation applies.
+It preserves separation from all remaining sites, and insertions
+on different intervals are at least four apart horizontally. Take \(D=H+1\). There is no restriction
+on the total change of height over the long interval.
+\end{proof}
+
+For integration over angles the panel choices can be reduced to a
+finite list with arbitrarily small error. For every positive rational
+available gain take a countable subcover of its open availability set
+by witnessing angular intervals. Include the zero gain with no change.
+The pointwise maximum of the first \(n\) applicable gains increases
+to \(b/2-V\). Bounded convergence suffices for any finite measure on
+angles. For a fixed finite list, depth, slope and end errors can be
+made uniform, and the best applicable gain is constant between the
+finitely many interval endpoints.
+
+\paragraph{A counting fact.}
+For an irrational \(\beta\), any bounded Riemann integrable function
+\(f\) of bounded support on the line satisfies, uniformly in translations
+of \(L_\beta\),
+\begin{equation}\label{panel:count}
+ b\sum_{\substack{p\in L_\beta+s\\0<p_x<M}} f(p_y)
+                    =M\int_{\mathbb R}f(y)\,dy+o(M).
+\end{equation}
+Indeed the analogous weighted sum on a unit interval is a Riemann
+integrable function of the translation on the lattice torus, with
+integral \(\int f\) by tiling. Its horizontal translation averages
+converge to this integral uniformly in the initial translation. For
+characters this follows by integration, since no nonconstant character
+is constant on horizontal lines. Such a character would give a
+horizontal lattice period by taking the integer kernel of the
+corresponding linear form on the lattice. Use trigonometric approximation
+for continuous functions and continuous upper and lower approximations
+in integral for Riemann integrable functions. Integrating the unit
+interval counts in their start position costs only \(O_f(1)\) at the ends.
+
+In particular consider intervals \([0,S]\) with \(S\to\infty\), upper
+cuts \(y=T\), and graphs \(g\) of Lipschitz constants tending to zero
+with \(\sup(T-g)=o(S)\) and \(\inf(T-g)\to\infty\).
+For translates of lattices with angles tending to an irrational
+\(\beta\), the unmodified count times \(b\) between graph and cut
+equals the area plus \(o(S)\). To see this, tile by centered
+fundamental parallelograms of bounded diameter and count first by
+fractions of the cells in the region. The ends cost \(o(S)\). Along
+either long side only a bounded-width band contributes a correction.
+For a horizontal cut in \(L_\beta\) the correction per vertex is a
+bounded Riemann integrable function of its height relative to the cut,
+with zero integral by central symmetry. Thus \eqref{panel:count} gives
+a uniform \(o(M)\) error on intervals of fixed large length \(M\).
+On each such interval rotate the current lattice back about the
+midpoint of the local cut, first flattening the graph at that point.
+For fixed \(M\) all relevant displacements tend uniformly to zero.
+The fractional areas change by \(o(1)\) per cell, and for any fixed
+\(\xi>0\) the changed site indicators are bounded by counts in strips
+of width \(2\xi\) about the flat cut, plus \(O(1)\) end effects.
+Apply \eqref{panel:count}, let \(M\) increase and then let \(\xi\)
+decrease to zero. Combining this count with Lemma~\ref{panel:cap}
+gives a reconstruction with count times \(b\) at least
+\[
+        \int_0^S (T-g(x))\,dx+(b/2-V(\beta)-\tau)S-o(S).
+\]
+The upper lattice is unchanged at depth exceeding \(D\).
+
+\begin{lemma}[From a straight strip to a robust panel]\label{panel:flat}
+Fix an irrational \(\beta\) and \(u\ge0\). Suppose that for every
+\(\epsilon>0\) there is a fixed \(T>10\) with the following property.
+For every translate \(B_*\) of \(L_\beta\) one can place a separated
+set \(Y\) in \((0,M)\times[0,T]\) with
+\[
+        b\#Y\ge(T+b/2-u-\epsilon)M-o(M)
+\]
+as \(M\to\infty\), uniformly in \(B_*\). Every site of \(Y\) above
+\(T-2\) must belong to \(B_*\). Then \(V(\beta)\le u\).
+\end{lemma}
+\begin{proof}
+Choose \(0<\mu<1/10\), \(\chi=\mu\), \(H=T+4\mu\) and
+\(\sigma=\mu^2/100\). For a given translate \(L\) of \(L_\gamma\)
+take \(B_*\) so that rotation about \((M/2,0)\) through
+\(\gamma-\beta\), followed by upward translation by \(3\mu\),
+maps \(B_*\) onto \(L\). When
+\[
+       |\gamma-\beta|<\sigma/(2M+2H+100),
+\]
+this map differs from the translation by less than \(\sigma\)
+on the rectangle enlarged by ten units, and its inverse likewise
+differs from the downward translation by less than \(\sigma\).
+
+Insert \(Y\) translated up by \(2\mu\), with no rotation, omitting sites
+within two units of either end at cost \(O(T+1)\). The insertion clears
+every graph with \(\sup|g|\le\chi\). Any conflict with a retained point
+of \(L\) above \(H\) would involve an inserted site from the top two
+units of \(Y\). The preimage of that retained point in \(B_*\) lies
+strictly above \(T\). Thus the two sites before the moves are distinct
+points of \(B_*\), and the higher one moves up an extra \(\mu\), up to
+an error of norm below \(\sigma\). The new distance is at least
+\(\sqrt{1+\mu^2}-\sigma>1\).
+
+All points of the removed set \(E\) in the definition of availability
+have preimages in \([-1,M+1]\times[-5\mu,T+2\mu]\), whence
+\(b\#E\le(T+7\mu)M+o(M)\) by \eqref{panel:count}. Thus every positive
+gain strictly below \(b/2-u\) is available. Choose \(\epsilon,\mu\)
+small, then \(T\), then \(M\) large, and finally the angular neighborhood.
+\end{proof}
+
+\subsection{Turning a direct wall into a horizontal layer}
+The following construction will be used twice. At an irrational angle we
+pay for a change of slope by combining two rotations. At the special
+angle \(B=\pi/6\), a common reflection symmetry of the two lattices
+removes that extra cost.
+
+\begin{lemma}[Transfer of a direct wall]\label{panel:transfer}
+Take a direct wall from \(A=0\) to \(\beta\) satisfying
+Lemma~\ref{t:cone} with slope \(m\) and cost \(w\).
+Put \(t=(1,m)/\sqrt{1+m^2}\), \(n=\ii t\), and
+\(\ell=w t_x\), the cost per unit wall length.
+Suppose that \(\beta\) is irrational or equals \(B\), and put
+\[
+ u_\beta=
+ \begin{cases}
+     \ell/b & \beta\text{ irrational},\\
+     w      & \beta=B.
+ \end{cases}
+\]
+For every \(\epsilon>0\) and any prescribed translates of \(L_0,L_\beta\),
+there exists a full-plane packing of covering radius at most one with
+a Delaunay triangulation, coinciding with the prescribed lattices below
+and above a horizontal band, respectively. The band can start at any
+prescribed height and its thickness is bounded independently of both
+translates. On every vertical strip of width \(M\), the face loss is at most
+\begin{equation}\label{panel:whole}
+                  (u_\beta+\epsilon)M+C_\epsilon ,
+\end{equation}
+where \(C_\epsilon\) can depend on the wall but is uniform in the
+translates, the band position and the strip.
+\end{lemma}
+
+\begin{proof}
+We begin by choosing directions for the copies.
+Use two orthogonal maps \(O_i\) preserving each of \(L_0,L_\beta\).
+Let \(\sigma_i=\det O_i\), \(t_i=\sigma_i O_it\),
+\(n_i=O_i n=\ii t_i\), and \(\phi_i=\arg t_i\). We choose them with
+\(|\phi_i|\le\pi/3\), and choose \(r_i\ge0\) so that
+\[
+       r_1t_1+r_2t_2=(1,0),\qquad \ell(r_1+r_2)\le u_\beta .
+\]
+For irrational \(\beta\) take two consecutive rotations by multiples
+of \(\pi/3\) with \(\phi_1\le0\le\phi_2\) and
+\(\phi_2-\phi_1=\pi/3\). The positive cone contains the horizontal ray.
+Projecting onto the angle bisector gives
+\(r_1+r_2=\cos((\phi_1+\phi_2)/2)/\cos(\pi/6)\le1/b\).
+For \(\beta=B\), choose a rotation by a multiple of \(\pi/3\)
+minimizing \(|\phi_1|\), so
+\(|\phi_1|\le\pi/6\) and \(\cos\phi_1\ge t_x\). Put \(O_2=J O_1\) where
+\(J(x,y)=(-x,y)\). This reflection preserves both lattices,
+and \(t_2=-Jt_1\) gives \(\phi_2=-\phi_1\). Take
+\(r_1=r_2=1/(2\cos\phi_1)\), giving \(\ell(r_1+r_2)\le w\).
+
+Omit pieces of zero length. Use the polygonal line of horizontal
+period \(R\) with successive directed sides \(r_i R t_i\). It is a
+graph with slopes of absolute value at most \(\sqrt3\). A block is
+the vertical strip over the horizontal projection of one side.
+Use the same two prescribed lattices for all blocks. Arrange that
+the lowest nominal point of this graph is
+\(40+10\delta R+20(K_\eta+10)\) above the prescribed band bottom,
+using the parameters below.
+
+\paragraph{Aligning the translates.}
+The group \(L_0+L_\beta\) is dense. Otherwise it would be discrete,
+since arbitrarily small nonzero vectors and their rotations by
+\(\pi/3\) generate arbitrarily fine nets. A discrete sum would contain
+\(L_\beta\) with finite index and hence put a nonzero integer multiple
+of \((1,0)\) in \(L_\beta\). This is impossible also for \(B\),
+whose horizontal periods are \(2b\mathbb Z\), with \(2b=\sqrt3\)
+irrational. Given desired changes of phase \(u,v\), choose
+\(a\in L_0\), \(b'\in L_\beta\) with \(a-b'\) near \(v-u\). Then
+\(u+a\) realizes the first change exactly and approximates the second.
+This proves density in the product of the phase tori. For fixed small
+\(\eta>0\), a finite subcover by balls of radius \(\eta^2/100\)
+centered on this dense image gives a uniform bound \(K_\eta\) on the
+length of a common translation achieving this accuracy in both phases.
+
+Fix also small \(\delta>0\) and take \(R\) large and dyadic. In each
+copy the two source cuts are \(n\cdot z=-s_-\) and \(n\cdot z=s_+\)
+for \(s_\pm\in[\delta R,2\delta R]\). Write \(a_0=4+4/t_x\).
+Place the copy by an isometry of linear part \(O_i\) sending
+\(a_0\delta R\,t\) to the left endpoint of its polygon side when
+\(\sigma_i=1\), and to the right endpoint when \(\sigma_i=-1\).
+An increase of the source parameter along \(t\) thus runs along the
+side in either case, with the upper normal mapped to \(n_i\).
+Translate this copy further by at most \(K_\eta\) so that the two
+prescribed global lattices equal the placed affine fits shifted by
+\[
+              -\eta n_i+u_-,\quad \eta n_i+u_+,\qquad
+                          |u_\pm|\le\eta^2/100 .
+\]
+All required source regions lie within fixed bounded multiples of \(R\).
+In particular the pieces between the cuts over the assigned block
+come from the positive source half-strip
+\begin{equation}\label{panel:source}
+                 0\le x<(r_i t_x+16\delta)R .
+\end{equation}
+Indeed for a source point \(\xi t+s n\), \(|s|\le2\delta R\),
+projection on the target horizontal axis in direction \(\sigma_i(1,0)\) gives
+\[
+       -4\delta R\le \xi-a_0\delta R\le r_iR+4\delta R
+\]
+for large \(R\), since \(|\tan\phi_i|\le\sqrt3\) and the translation
+is bounded. Substituting into \(x=\xi t_x+s n_x\) leaves room even
+for fixed buffers. This use of the original strip avoids assuming
+an asymptotic loss in a new frame.
+
+\paragraph{Making the joins.}
+The cuts can be chosen so that in the width-100 neighborhoods along
+the required source portions all but \(o(R)\) sites on each side of
+the matching have inverse matches within some \(\tau_R=o(1)\), and
+only \(o(R)\) sites of either set have distance at most \(2\tau_R\)
+from the cut. Indeed choose a slowly decreasing tolerance for the
+two conical fits on enlarged compact dilates in their respective open
+half-planes. Average over the cut offsets. Unmatched points in the
+larger region contribute \(O(1)\) each to the integral of the first
+count, while the second costs \(O(\tau_R)\) for each of \(O(R^2)\)
+points. The cuts and fits can be chosen with all end buffers in advance
+of the bounded translations.
+
+Keep the copied sites between the cuts, removing unmatched sites
+within 20 of the cuts and sites within \(2\tau_R\) of a cut. Beyond
+each cut use the corresponding prescribed lattice, deciding the side
+by its preimage under the displayed shift. For a crossing pair at the
+upper join the two ideal preimages are distinct lattice sites \(a,a'\)
+with \(n_i\cdot(a'-a)\ge0\). Hence
+\[
+                     |a'-a+\eta n_i|^2\ge1+\eta^2 .
+\]
+The errors \(\tau_R+\eta^2/100\) preserve separation for large \(R\).
+Use \(-n_i\) at the lower join. Crop to the assigned blocks with
+half-open ends. At each meeting point \((x_*,y_*)\) of the polygonal
+line omit all points with
+\[
+              |x-x_*|\le 5,\qquad
+              |y-y_*|\le 6\delta R+10(K_\eta+10).
+\]
+Outside this guard any possible crossing pair is in the same global
+lattice on both sides. Indeed the placed cuts have vertical separation
+from the nominal line at most \(4\delta R+2K_\eta\), and each
+absolute slope is at most \(\sqrt3\). In particular the guard has
+height \(O(\delta R)+O_\eta(1)\), regardless of the rise of a whole
+piece.
+
+Complete to covering radius at most one, adding only sites at distance
+strictly greater than one from all existing sites. Testing a countable
+dense set successively suffices. Take a Delaunay triangulation preserving
+the old faces well inside each copy. Farther than a fixed buffer from
+all changes, the old covering by closed unit disks prevents additions
+near each such face. Its empty circumdisk of radius at most one and the
+other sites on its circle are unchanged. Within an unchanged cyclic
+polygon keep the old diagonals, completing the triangulation on the
+remaining polygons arbitrarily. Exact exterior lattice regions have
+zero loss away from the joins.
+
+Outside enlarged guards, in a fixed-width band about a cut, except for \(o(R)\) unit boxes,
+the new packing on bounded windows is within \(O(\eta)+o(1)\) of a
+full triangular lattice in both directions. Indeed omit neighborhoods
+of unmatched, removed and near-cut sites. Every remaining lattice
+position there has either its original representative or its shifted
+one. The matching width 100 allows, for example, bands of width 30
+with window buffers of radius 10. In these windows additions are
+impossible near their centers for small enough error since the
+triangular covering radius is \(1/\sqrt3\). Every Delaunay face there
+approaches an elementary triangle uniformly as the error tends to zero,
+by passing to a limit of translated windows and using the empty-circle
+property. The cut bands therefore cost \(O(\omega(\eta)R)+o(R)\)
+per period with \(\omega(\eta)\to0\). Exceptional boxes have bounded
+loss. Enlarged vertical guards cost \(O(\delta R)+O_\eta(1)\).
+The remaining loss on a period is at most the sum of the two source
+strip losses in \eqref{panel:source}, by nonnegativity. The total is
+thus bounded by
+\[
+     \ell(r_1+r_2)R+O_{m,w}(\delta R)+O(\omega(\eta)R)
+                               +o(R)+O_\eta(1).
+\]
+Choose \(\eta,\delta\) small and then \(R\) large. The bounds are
+uniform in the period index and the exterior phases. The initial vertical
+position leaves the prescribed lower lattice unchanged below the
+band. The height range of the graph, the translated cuts and the
+guards are bounded once the parameters have been fixed. This gives
+a common band thickness. A strip of width \(M\) meets periods
+of total width at most \(M+2R\), proving \eqref{panel:whole}.
+\end{proof}
+
+\begin{corollary}[Cost at an irrational angle]\label{panel:direct}
+For a direct wall as in Lemma~\ref{panel:transfer} with irrational
+\(\beta\),
+\begin{equation}\label{panel:bound}
+                       V(\beta)\le w/(b\sqrt{1+m^2}) .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write \(\ell=w/\sqrt{1+m^2}\). Use Lemma~\ref{panel:transfer} with band bottom
+at height 20 and a lower lattice with a horizontal row at zero.
+Choose \(T\) at least 20 above the common upper bound on the band. For the completed transition with any prescribed upper
+translate \(B_*\) of \(L_\beta\), count the sites \(Y\) in
+\((0,M)\times[0,T]\). We claim
+\[
+       b\#Y\ge(T+b/2-\ell/b-\epsilon)M-o(M)
+\]
+as \(M\to\infty\), uniformly in \(B_*\).
+
+For this count, assign each triangle's base area \(b/2\) to its
+corners in proportion to their angles, taking the fraction of the
+triangle inside the rectangle. The weighted sum is its area minus
+the face loss. The vertical ends have error \(O(T+1)\). Along the
+bottom the exact unit row consists of edges and contributes an
+additional \(bM/2+O(1)\) when counted in full. Along the top the star
+of every relevant site is an exact lattice star. The difference
+between the indicator of lying below the cut and its angle-weighted
+fraction is a bounded Riemann integrable function of the relative
+height with bounded support. It is odd except at height zero by
+central symmetry, so its integral is zero. Equation \eqref{panel:count}
+gives the top error \(o(M)\). Now use \eqref{panel:whole}.
+Since the top two units lie in \(B_*\), Lemma~\ref{panel:flat}
+proves \eqref{panel:bound}.
+\end{proof}

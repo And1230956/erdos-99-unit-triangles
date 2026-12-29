@@ -1,0 +1,32 @@
+cff-version: "1.2.0"
+message: "For the proposed results, cite the accompanying unrefereed manuscript. Cite Clinton separately for the existence theorem."
+type: software
+title: "Computational supplement to Many vertex-disjoint unit triangles in minimum-diameter planar packings"
+version: "2026.12.30-draft"
+authors:
+  - family-names: Ye
+    given-names: Andrew
+keywords:
+  - discrete geometry
+  - planar packings
+  - unit triangles
+  - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  title: "Many vertex-disjoint unit triangles in minimum-diameter planar packings"
+  authors:
+    - family-names: Ye
+      given-names: Andrew
+  year: 2026
+  version: "2026.12.30-draft"
+  status: in-preparation
+  notes: "Unrefereed manuscript revised 30 December 2026."
+references:
+  - type: software
+    authors:
+      - family-names: Clinton
+        given-names: Hunter
+    title: "Erdős Problem 99 for all large n: a Lean proof"
+    doi: "10.5281/zenodo.25620199"
+    version: "1.2.0"
+    year: 2026

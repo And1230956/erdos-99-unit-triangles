@@ -1,0 +1,32 @@
+\vspace{1pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\rr{1.32}
+\begin{scope}
+\fill[mist] (0,0) circle(\rr);
+\fill[rust!13] (-50:\rr) arc(-50:50:\rr)--cycle;
+\fill[blue!7] (92:\rr) arc(92:166:\rr)--cycle;
+\draw[deep,very thick] (0,0) circle(\rr);
+\draw[ink,thick] (-50:\rr)--(50:\rr) (92:\rr)--(166:\rr);
+\node[deep] at (-.18,-.15) {\(j\)};
+\node[rust] at (1.08,0) {\(k\)};
+\node[ink] at (130:1.16) {\(i\)};
+\node[below,font=\footnotesize] at (0,-1.48) {Original partition};
+\end{scope}
+\draw[-{Stealth[length=2.6mm]},cool,semithick] (1.8,0)--(5.1,0)
+     node[midway,above,text=ink,font=\footnotesize] {Keep label \(j\)}
+     node[midway,below,text=ink,font=\footnotesize] {Remove interfaces};
+\begin{scope}[shift={(6.9,0)}]
+\fill[mist] (0,0) circle(\rr);
+\draw[deep,very thick] (0,0) circle(\rr);
+\draw[rust,line width=3pt] (-50:\rr) arc(-50:50:\rr) (92:\rr) arc(92:166:\rr);
+\node[deep] at (0,0) {\(j\)};
+\node[below,font=\footnotesize] at (0,-1.48) {One interior lattice};
+\draw[thick,deep] (1.75,.34)--(2.2,.34) node[right,font=\footnotesize,text=ink] {Option to keep layer};
+\draw[line width=2pt,rust] (1.75,-.34)--(2.2,-.34) node[right,font=\footnotesize,text=ink] {Rebuild layer};
+\end{scope}
+\end{tikzpicture}\par
+\end{center}
+\noindent\small\textbf{Guide to the comparison.}
+In Section~\ref{r:compare} we fill the interior with one lattice and can keep the boundary layer where the label agrees. If there are several labels, Section~\ref{disk:comparison} finds one for which the interface saving exceeds the cost of rebuilding the other arcs. The disks are schematic.\par\normalsize
+

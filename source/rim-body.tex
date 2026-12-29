@@ -1,0 +1,382 @@
+\section{Few triangles force many boundary sites}\label{rim:section}
+
+\begin{theorem}[Geometric reduction]\label{rim:reduction}
+Let \(X\) run along a sequence of minimum-diameter packings of \(n\to\infty\) sites, with \(D=D_n\). If the maximum number of pairwise vertex-disjoint unit triangles in \(X\) is \(o(D)\), then
+\[
+               \#(X\cap\partial\conv X)=\pi D-o(D).
+\]
+\end{theorem}
+
+\paragraph{Scope and earlier work.}
+Psykovsky's preprint \cite[Theorem~1, pp.~1--20]{rim:psy} obtains an exact unit-sided hull in the triangle-free case for a choice minimizing the number of unit pairs and then the number of diameter pairs. Its conclusion also gives strict separation of the interior filling. The steps involving rhombus tracks and concentration of exterior contacts have substantial overlap with that work and the working notes \cite{rim:mik,rim:bruh}. Here we need only an asymptotic conclusion, but allow a growing number of triangles in an arbitrary minimizer. We adapt the structural part of our earlier density-one draft. The proof supplies its own arguments and uses no theorem from those preprints or working notes. We make no priority claim.
+
+Throughout the proof use \(K=\conv X\), \(b=\sqrt3/2\). We have \(D\to\infty\) by separation. Averaging translates of a triangular lattice of spacing one in a disk of diameter just below \(D\) gives
+\begin{equation}\label{rim:eq:scale}
+          nb\ge \pi D^2/4 .
+\end{equation}
+Indeed the expected count is area divided by \(b\), and each count is at most \(n-1\). Also \(\area K\le\pi D^2/4\) and \(\per K\le\pi D\).
+The \emph{total} number of unit triangles is \(o(D)\). The vertices of a maximal disjoint family meet every triangle and each vertex belongs to at most six by the angular separation of its unit neighbors.
+
+We may take subsequences throughout. We show that every subsequence has a further subsequence with \(\pi D-o(D)\) distinct diameter endpoints, which proves the assertion by the perimeter bound. In this appendix we reserve the word \emph{pin} for the endpoints of selected diameters only.
+
+\subsection{A connected plane graph from the active pairs}
+
+Call a pair \emph{lower} if it has length \(1\), and \emph{upper} if it has length \(D\). We choose a nonempty subfamily of these pairs with the following two properties.
+\begin{enumerate}[label=(\roman*)]
+\item With strictly positive weights \(c_{ij}\) on the chosen lower pairs and \(\lambda_{ij}\) on the chosen upper pairs, symmetric in their endpoints, there is equilibrium at every incident site,
+\begin{equation}\label{rim:eq:equilibrium}
+ \sum_{ij\ \mathrm{lower}} c_{ij}(x_j-x_i)
+ =\sum_{ij\ \mathrm{upper}} \lambda_{ij}(x_j-x_i).
+\end{equation}
+Only chosen pairs incident to \(i\) enter each sum.
+\item Treated as bars, the chosen pairs are infinitesimally rigid on the incident sites. That is, velocities preserving their lengths to first order are the restrictions of an infinitesimal translation and rotation.
+\end{enumerate}
+Such a \emph{support} exists by Lemma~\ref{rim:prop:stress} below. Except when stated otherwise, we use only positivity and the count below. The argument works for each such choice. The lower graph on the \(N\) incident sites is \(G\), with \(e\) edges. Write \(k\) for the number of chosen upper pairs and \(p\) for the number of their distinct endpoints, called \emph{pins}. Both kinds of pair occur, by summing the scalar product of \eqref{rim:eq:equilibrium} with \(x_i\) over the vertices. Rigidity gives rank \(2N-3\) and \eqref{rim:eq:equilibrium} gives a row dependence, so
+\begin{equation}\label{rim:eq:rankcount}
+ e+k\ge2N-2 .
+\end{equation}
+The pins are strictly exposed. In fact for a diameter \(AC\) and \(Y\in X\),
+\begin{equation}\label{rim:eq:expose}
+ (A-C)\cdot(Y-A)\le -|Y-A|^2/2 ,
+\end{equation}
+by expanding \(|Y-C|^2\le D^2\). We identify a site with its position.
+
+\begin{lemma}\label{rim:lem:connected}
+The lower graph of any nonzero positive equilibrium of the form \eqref{rim:eq:equilibrium} is connected and plane on the incident sites, even without the rigidity assumption. All its sites lie in the pin hull \(P\). Moreover \(k\le p\). For a rigid support each nonpin lies in the two-dimensional interior of the convex hull of its lower neighbors.
+\end{lemma}
+\begin{proof}
+Two unit segments cannot cross properly. Their nearer endpoints to a crossing would be strictly less than one apart. No unit segment contains a third site. Every pin has a lower incidence by \eqref{rim:eq:expose}, since its upper vectors point strictly into a common open half-plane. Every lower component has pins, since testing equilibrium with positions precludes a component with lower edges alone.
+
+List the outward diameter normals \((A-C)/D\) in circular order, including each selected diameter both ways. The incidences of each pin form a consecutive block and the blocks are in hull order by strict exposure. Summing equilibrium on one lower component shows that its outward normals admit a positive combination summing to zero. All gaps between its successive normals therefore have length at most \(\pi\). Two distinct components cannot have alternating pins, since paths joining the two pairs inside the hull would meet. Thus all the normals of a second component would be in one open gap of the first, impossible. This nonalternation also holds for disjoint connected subgraphs. In either application, simple paths between alternating endpoints could be pushed slightly into the hull except at their ends while keeping them disjoint, contradicting planar separation.
+
+A nonpin is a strict weighted average of its lower neighbors. The maximum principle for each linear functional gives containment in \(P\). If these neighbors were collinear the nonpin alone could move perpendicularly to that line to first order, contradicting rigidity since the two distinct sites of a diameter would be fixed. This proves the last assertion.
+
+In rotating a projection direction through a half-turn, the unordered pair of extreme vertices of \(P\) can change only at normals to its sides modulo \(\pi\). Each diameter gives unique extremes on an open interval. Hence \(k\le p\), also immediate for a segment.
+\end{proof}
+
+\subsection{Existence of a positively stressed rigid support}\label{rim:sec:rigidity}
+We give the details because the minimizer may be singular. We work on the incident sites of each subfamily. No genericity or choice of an optimizer with a preferred number of contacts is needed.
+
+\begin{lemma}\label{rim:prop:stress}
+At any local minimum of diameter for a planar unit-separated finite set of diameter \(D>1\), a nonempty family of active pairs has a strictly positive equilibrium \eqref{rim:eq:equilibrium} and is infinitesimally rigid as a bar framework on its incident sites.
+\end{lemma}
+
+For a subfamily \(I\) of unit and diameter pairs put \(\sigma_e=1\) for lower and \(-1\) for upper pairs. With positions \(p_i\) and displacements \(x_i\) the signed changes in squared distances are
+\[
+ f_e(x)=a_e x+b_e(x),\qquad
+ a_e x=2\sigma_e(p_i-p_j)\cdot(x_i-x_j),\qquad
+ b_e(x)=\sigma_e|x_i-x_j|^2.
+\]
+A stress is a nonnegative dependence \(y\) of the rows \(a_e\). Its support splits into graph-theoretic blocks, each carrying the restricted positive equilibrium. Indeed at a cut vertex the load from any portion attached only there vanishes by summing equilibrium at all its other sites. Iterate along the block decomposition. No bridge can carry a positive weight. Testing with positions shows that each nonzero block uses both signs.
+
+\subsubsection{Signed energy}
+\begin{lemma}\label{rim:lem:energy}
+For every such stress and every velocity \(v\),
+\[
+                  Q_y(v)=\sum_e y_e b_e(v)\ge0 .
+\]
+If \(a_e v=0\) on the support and \(Q_y(v)=0\), the velocity restricts to an infinitesimal rigid motion on each block separately.
+\end{lemma}
+\begin{proof}
+Restrict to one block. By Lemma~\ref{rim:lem:connected} its lower graph is connected. Write \(L\) for the weighted lower Laplacian with the positive lower weights, \(F\) for the matrix whose columns are oriented incidence vectors of the upper pairs, and \(W\) for the diagonal matrix of their positive weights. Write \(P\) for the matrix of planar positions with one row per site. Let \(L^+\) invert \(L\) on the mean-zero subspace and vanish on constants. Set
+\[
+                 Y=F^{\mathsf T} P,\qquad B=F^{\mathsf T} L^+F .
+\]
+Equilibrium gives \(LP=FWY\), hence \(BWY=Y\). With one upper pair \(BW=1\) and both centered coordinate columns are multiples of \(L^+F\). This block is collinear.
+
+For two or more upper pairs orient them so that their vectors \(Y_j\) in angular order are followed by \(-Y_j\) in the same order. Strict exposure makes the unoriented directions distinct. The vectors \(W_{jj}Y_j\) followed by their negatives are the successive sides of a strictly convex centrally symmetric polygon. We use the two-component forest representation
+\begin{equation}\label{rim:eq:forest}
+ B=\sum_{{\mathcal F}} c_{\mathcal F} h_{\mathcal F} h_{\mathcal F}^{\mathsf T},\qquad
+ h_{\mathcal F}=F^{\mathsf T}{\bf1}_{C_{\mathcal F}},\qquad c_{\mathcal F}>0 ,
+\end{equation}
+where \({\mathcal F}\) runs over spanning lower forests with two components and \(C_{\mathcal F}\) denotes either component.
+
+We include a proof of \eqref{rim:eq:forest}. For \(b_0=F\xi\) ground one row and column of \(L\), and the same entry of \(b_0\). The ratio of the grounded determinants of \(L+t b_0b_0^{\mathsf T}\) and \(L\) is \(1+t b_0^{\mathsf T} L^+ b_0\) in ungrounded notation, by the rank-one formula and zero sum of \(b_0\). Expand the numerator by Cauchy--Binet in the incidence columns multiplied by square roots of weights, augmented by \(\sqrt t\, b_0\). The constant term is the sum of spanning-tree weight products. The coefficient of \(t\) is the sum over two-component forests of the weight product times the square of the sum of entries of \(b_0\) on one component. For this determinant, sum rows on the component away from the grounded vertex into one of its rows and use the reduced tree determinant on each component. Cyclic edge sets give zero by dependence. Dividing by the tree sum proves \eqref{rim:eq:forest}.
+
+By planarity the upper incidences of the two components cannot alternate around the original hull. Thus each component gives an interval in the circular order of the \(2k\) upper incidences, counting \(k\) upper pairs in this block. Use the shorter complementary interval, of length at most \(k\), omitting empty intervals. It contains at most one end of each upper pair, since the two incidences are \(k\) places apart. Its sum of oriented weighted vectors is a chord of the auxiliary polygon with signed incidence vector \(\pm h_{\mathcal F}\). Give its two copies, the chord and its central opposite, weight \(-c_{\mathcal F}\) each. Count coincident copies with multiplicity. Give each polygon side weight \(1/W_{jj}\) on each of its two copies. Add weights on the same segment. Write \(w_{ab}\) for the resulting weight. The signed energy of heights \(f\) is \(\sum_{ab}w_{ab}(f(a)-f(b))^2\), counting a segment once. A polygon height assignment with successive increments \(W\xi\) followed by \(-W\xi\) has signed energy
+\begin{equation}\label{rim:eq:aux}
+                 2\xi^{\mathsf T}(W-WBW)\xi ,
+\end{equation}
+by \eqref{rim:eq:forest}, since a forest chord contributes a height increment \(\pm h_{\mathcal F}^{\mathsf T} W\xi\).
+
+The signed segment system on the polygon is in equilibrium. Indeed the bilinear energy pairing either centered coordinate with the displayed heights vanishes by \(BWY=Y\). Pairing with a centrally symmetric height vanishes by symmetry. These classes span all heights, since heights odd under the central involution have opposite increments on the two halves.
+
+Triangulate this convex polygon by diagonals and interpolate arbitrary vertex heights by a continuous piecewise affine function \(g\). For a signed segment \(ab\) write \(g_{ab}(s)=g(a+s(b-a))\) on \([0,1]\). We claim that
+\begin{equation}\label{rim:eq:hinge}
+           \sum_{ab} w_{ab}\int_0^1 (g'_{ab}(s))^2\,\dd s=0
+\end{equation}
+for the above signed segment weights. In the bilinear version, pairing any function with an affine function gives the discrete energy pairing by integration, hence zero by equilibrium. The piecewise affine functions are spanned by affine functions and hinges \(\max(0,L_d)\) for affine forms vanishing on the interior diagonals \(d\) of the triangulation. Indeed subtract the appropriate multiple of each hinge to remove the gradient jump across that diagonal. The line of a diagonal meets the polygon only on that diagonal, so this changes no other jump. The self-pairing of a hinge equals its pairing with \(L_d\). For two distinct diagonals, their positive half-polygons can be chosen with disjoint interiors because the diagonals do not cross. Changing the chosen side of a hinge changes it only by an affine function. The cross-integral then vanishes, including on segments contained in a boundary line. This proves \eqref{rim:eq:hinge}.
+
+For sides the integral is the squared difference of endpoint heights. Nonside chords have nonpositive weights, and the integral is at least that squared difference by Cauchy--Schwarz. Thus the discrete signed energy is nonnegative. If some nonside chord has negative weight, equality forces affine heights on the entire vertex set. Indeed for \emph{every} triangulation equality gives linear interpolation along that chord. Include any crossing diagonal in a triangulation. The lifted segments then meet, so their endpoints are coplanar. Fixing a vertex on either side of the chord and varying the other places all lifted vertices in one plane.
+
+Such a nonside chord exists for at least two upper pairs. Any two of these edges lie on a common simple cycle of the block, by 2-vertex-connectivity (equivalently, subdivide the edges and use two internally disjoint paths between the new vertices). Extend the lower edges of this cycle to a spanning lower tree. The fundamental tree paths of at least two of the upper edges on the cycle must share a tree edge. Otherwise their fundamental cycles would be edge-disjoint, but their symmetric difference is the original simple cycle. Deleting a shared edge gives a forest in \eqref{rim:eq:forest} separating the endpoints of at least two upper pairs. The corresponding shorter interval therefore contains at least two sides and gives a nonside chord. It follows from \eqref{rim:eq:aux} that \(W-WBW\) is positive semidefinite and its kernel is the column space of \(Y\), by comparing increments of affine heights. These statements also hold in the one-upper case.
+
+Finally for a scalar assignment \(f\), put \(\xi=F^{\mathsf T} f\). Completing the square gives
+\begin{align*}
+ f^{\mathsf T}(L-FWF^{\mathsf T})f
+ &= (f-L^+FW\xi)^{\mathsf T} L(f-L^+FW\xi)\\
+ &\hspace{1em}+\xi^{\mathsf T}(W-WBW)\xi .
+\end{align*}
+At equality \(\xi\) is in the column space of \(Y\), so \(LP=FWY\) shows that \(f\) is an affine function of the positions. Apply this to each velocity coordinate.
+
+In a noncollinear block there must be at least three unoriented edge directions. Otherwise equilibrium separates into two independent directions, and every occupied line needs an upper edge by balance on that line. There is at most one upper pair per direction. The two lines could then connect only at a cut vertex. An affine velocity preserving lengths to first order in three distinct directions has zero symmetric linear part, since a nonzero homogeneous quadratic in two variables vanishes on at most two lines. On a collinear block an affine velocity preserving its lengths also restricts from a rigid velocity. Summing over blocks proves the lemma.
+\end{proof}
+
+\subsubsection{Strict motions at singular configurations}
+\begin{lemma}\label{rim:lem:integrate}
+If \(I\) contains no nonempty positively stressed subfamily rigid on its incident sites, every \(v\) with \(a_e v\ge0\) on \(I\) is realized by displacements \(x(t)=tv+O(t^2)\) with \(f_e(x(t))>0\) for all \(e\in I\) and all sufficiently small positive \(t\).
+\end{lemma}
+\begin{proof}
+Induct on \(|I|\). The empty family is immediate. Write \(I_0\) for the rows with \(a_ev=0\), and \(J_0\) for the union of supports of nonnegative stresses on \(I_0\) with \(Q_y(v)=0\).
+
+First suppose \(J_0\ne I\). Choose \(z\) so that
+\begin{equation}\label{rim:eq:second}
+ a_e z+b_e(v)=0\quad(e\in J_0),\qquad
+ a_e z+b_e(v)>0\quad(e\in I_0\setminus J_0).
+\end{equation}
+For existence normalize the nonzero stresses on \(I_0\) to have sum one. At each vertex of the resulting polytope, the energy is positive by Lemma~\ref{rim:lem:energy} or the stress is supported on \(J_0\). Thus a sufficiently small positive margin on \(I_0\setminus J_0\), with zero margin on \(J_0\), satisfies all dual conditions for Farkas' lemma. Summation against the zero-energy stresses forces equality on \(J_0\). The argument includes an empty stress polytope.
+
+If \(J_0\) is empty, take \(tv+t^2z\). Otherwise sum finitely many zero-energy stresses to get one positive on \(J_0\). By Lemma~\ref{rim:lem:energy}, \(v\) is rigid on each of its blocks. Integrate these velocities by exact rigid motions, attaching the rotations at successive cut vertices along the block-cut forest. Sites off \(J_0\) can translate independently. Write the resulting displacement as \(tv+t^2c_0+O(t^3)\). Then \(a_e c_0+b_e(v)=0\) on \(J_0\), so \(a_e(z-c_0)=0\) there. By induction there is an all-strict motion on \(J_0\) with initial velocity \(z-c_0\), used at parameter \(t^2\). On sites outside that subfamily use the displacement \(t^2(z-c_0)\) at this step. Apply the exact block transformations to this perturbed configuration. In each child block rotate about its perturbed attachment and place that attachment at its already assigned image. This preserves the new lengths on \(J_0\), and gives total displacement \(tv+t^2z+O(t^3)\), since the rotations are identity plus \(O(t)\). Every edge outside \(J_0\) improves at first or second order by \eqref{rim:eq:second}.
+
+There always exists at least one such velocity with \(J_0\ne I\). Let \(R\) be the union of all nonnegative stress supports on \(I\). If \(R\ne I\), take \(v=0\). Then \(J_0=R\).
+
+If \(R=I\), choose a stress positive on \(I\). Each of its blocks has a nonrigid bar flex by the hypothesis, since each carries a positive stress itself. Extend such a flex of one block across the other blocks by translations matching the attachments. Lemma~\ref{rim:lem:energy} gives strictly positive energy for the chosen stress. If \(J_0=I\), a sum of zero-energy stresses would be positive on \(I\). Subtract a small multiple of the chosen stress to get a nonnegative stress of negative energy, impossible.
+
+We have thus obtained an all-strict path of size \(O(t)\) for one initial velocity. For any remaining \(v\) with \(J_0=I\), integrate its exact blockwise rigid motion and compose as above with that strict path at parameter \(t^2\). All edges retain strictness and the initial velocity is \(v\). This completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{rim:prop:stress}]
+Apply Lemma~\ref{rim:lem:integrate} with \(v=0\) to the full active family if no such support exists. All active distances improve strictly and inactive inequalities persist by continuity. This would decrease the diameter locally.
+\end{proof}
+
+\subsection{Exterior links}\label{rim:links}
+Let \(h\) be the length of the outer walk of \(G\) with the graph on the left, counting an edge twice if necessary. Put
+\[
+ z=\sum_{f\ {\rm bounded},\ \ell_f\ge5}(\ell_f-4)
+\]
+for bounded face lengths \(\ell_f\), and let \(t_3\) be the number of triangular faces. Each is a unit triangle and \(t_3=o(D)\). Counting edge sides and using Euler's formula gives
+\begin{equation}\label{rim:eq:euler}
+ e=2N-2-\frac{h+z-t_3}{2},\qquad 2D\le h,\qquad h+z\le2k+t_3,\qquad z\ge0.
+\end{equation}
+Here the two parts of the outer walk joining a diameter's endpoints each have length at least \(D\). The graph is simple and connected with more than two vertices, so there is no bounded face of length below three. In particular \(D-o(D)\le k\le p\), so \(P\) is a polygon for large \(D\), and \(p\le\per P\le\pi D\).
+
+Mark the exposed occurrence of each pin on the walk. These occurrences have the cyclic order of the pins on \(P\), for instance by joining them to the exterior by disjoint supporting rays. The portions between successive marks are \emph{links}, of lengths \(b_i\) in unit steps. A \emph{direct} link has one step. Write \(u\) for the number of such links. Then
+\begin{equation}\label{rim:eq:slack}
+ z+\sum_{b_i\ge3}(b_i-2)+2(p-k)\le u+t_3 .
+\end{equation}
+
+Here is the geometry of these walks. Add to \(G\) any missing sides of \(P\). No nonpin of the support lies on \(\partial P\), by Lemma~\ref{rim:lem:connected}. The augmented graph has no cut vertex. After deleting any vertex the remaining boundary vertices are connected, and any separated component would be forced by the maximum principle to coincide with the deleted vertex. Its bounded faces are simple convex polygons. At a nonpin all angular gaps are below \(\pi\), and at a pin every bounded angle lies inside the pin angle. The original bounded faces are among these faces.
+
+Adding \(r\) sides creates \(r\) new bounded faces inside the former exterior, by Euler's formula. Each uses an added side, and each added side has only one bounded face on it. Thus for a missing side \(AB\) its new face is a convex pocket closed by the link from \(A\) to \(B\), which keeps the pocket to its right. Any intermediate occurrence of a pin on the pocket path uses the bounded sector inside \(P\) and cannot be its marked exposed occurrence. If \(V_A\) is the unit direction of the inward upper resultant at \(A\), every point \(Y\) of this link satisfies
+\begin{equation}\label{rim:eq:pocket}
+ \det(V_A,Y-A)\le0,\qquad \det(V_B,Y-B)\ge0 .
+\end{equation}
+Indeed, the first ray of the link is the clockwise-most selected lower ray at \(A\), so the whole pocket is clockwise of the resultant by \eqref{rim:eq:equilibrium}. The other inequality follows at \(B\). The direct case needs no pocket.
+
+\subsection{Area loss and directions of rhombus tracks}
+A bounded face of length four is a unit rhombus. Its smaller angle \(\beta\) belongs to \([\pi/3,\pi/2]\) by separation. Call bounded faces of length at least five \emph{defects}.
+
+\begin{lemma}\label{rim:lem:area}
+One has
+\[
+ \area K\ge\pi D^2/4-O(D),\qquad
+ \sum_{\rm rhombi}(\beta-\pi/3)=O(D).
+\]
+After translation \(K/D\) tends in Hausdorff distance to the disk of radius \(1/2\).
+\end{lemma}
+\begin{proof}
+Extend \(X\) to a maximal unit-separated set in the closed three-neighborhood of \(K\). Each Voronoi cell of an original site is contained in the disk of radius one about that site. Otherwise a point in the cell at distance between one and three could be added. In a Delaunay triangulation of the extension each triangle incident to an original site therefore has circumradius at most one. By the sine law its angles are at least \(\pi/6\), so the largest is in \([\pi/3,2\pi/3]\) and the area is at least \(b/2\). There are at least \(2n\) such triangles by summing angles about the original sites, and all are in the two-neighborhood of \(K\).
+
+The short diagonal of each unit rhombus splits it into two nonobtuse triangles with common circumradius \(1/(2\cos(\beta/2))\le1/\sqrt2\). Each open circumdisk is empty. For a point in the disk choose a vertex whose radius makes angle at most \(\pi/2\) with the radius to that point, using that the center is in the triangle. The point is strictly within one of this vertex. A further point on the circle is possible only for a square and is then the remaining vertex. Thus we can include all the splits in the triangulation, choosing either diagonal of each square. Their excess areas give
+\[
+ nb+\sum_{\rm rhombi}(\sin\beta-b)\le \area K+2\per K+4\pi .
+\]
+Here we used the parallel area formula for a convex polygon. Use \eqref{rim:eq:scale}, \(\area K\le\pi D^2/4\), \(\per K\le\pi D\) and the positive secant slope of the concave sine function from \(\pi/3\) to \(\pi/2\). This proves both inequalities. The convergence follows by compactness of convex bodies after centering and the equality case of the planar isodiametric inequality.
+\end{proof}
+
+We use coordinates in which the limiting circle is \(\mathcal C=\{x:|x|=1/2\}\). Write \(J\) for counterclockwise rotation through \(\pi/2\) and \(T(x)=2Jx\) for the counterclockwise unit tangent on \(\mathcal C\). Every rescaled pin approaches the circle, and every upper mate approaches its antipode. At a pin tending after rescaling to \(x\), the vector \(V_A\) tends to \(-2x\). More generally, a supporting normal of \(K/D\) at a boundary point tending to \(x\) tends to \(2x\), by passage to the limit in the support inequality. This also holds for other convex sets converging to the same disk.
+
+\begin{lemma}[Tracks]\label{rim:lem:long}
+Take the steps of the outer walk and the clockwise sides of defects and triangular faces as directed \emph{terminals}. They are paired with opposite directions by passing across edges and then across opposite sides of successive rhombi. Let \(L\) count these rhombi in a track, with \(L=0\) allowed. There are \(O(D)\) tracks. Each passes through \(O(D)\) rhombi, and two tracks cross at most once. After taking a subsequence, for every fixed \(m\in\mathbb N\) all but \(o(D)\) terminals with \(L\ge D/m\) have directions within \(o(1)\) of a fixed finite set of directions depending on \(m\).
+\end{lemma}
+\input{tracks}
+\begin{proof}
+Join opposite side midpoints of a rhombus. Repeating this step keeps all crossed sides parallel. Each step has length one and is within \(\pi/6\) of a fixed transverse normal. This excludes a closed track, bounds \(L\), and gives the stated pairing, including direct passage across an edge. The number of terminal occurrences is \(h+3t_3+\sum_{\ell_f\ge5}\ell_f\le h+3t_3+5z=O(D)\). Two tracks crossing in a rhombus have transverse normals separated by at least \(\pi/3\) modulo \(\pi\). The secant between two crossing centers would have to belong to both closed double cones of half-angle \(\pi/6\) around these normals. They can meet only along a common boundary line at separation exactly \(\pi/3\). Equality requires every step, including the initial half-step of each track, to be parallel to this same line by extremality of a cone ray. The two initial half-steps follow different sides of the first rhombus, a contradiction.
+
+At a crossing, the distance between the direction classes of the two tracks modulo \(\pi/3\) is \(\beta-\pi/3\). By Lemma~\ref{rim:lem:area}, with \(\eta=D^{-1/2}\), only \(o(D^2)\) crossings have class distance exceeding \(\eta\). Therefore all but \(o(D)\) tracks of length at least \(D/m\) have at least \(D/(2m)\) distinct neighbors within \(\eta\) in class. A maximal family of these classes at pairwise distances greater than \(2\eta\) has bounded size, since the corresponding neighbor sets are disjoint. The retained classes lie within \(2\eta\) of this family. Pass to limits of its centers, lift to directed angles, and diagonalize over \(m\).
+\end{proof}
+
+\subsection{A signed count of terminal directions}\label{rim:sec:flux}
+The difficulty with taking a limit is that a track can send a side to a distant location. Lemma~\ref{rim:lem:long} confines such transfers, in the limit, to a countable set of directions. We first test only the directions of the local tangent.
+
+\subsubsection{The limit and the test}
+Pass to a subsequence along which \(p,k,h,u,z\), each divided by \(D\), converge, and the rescaled pin sets have a Hausdorff limit \(S\subset\mathcal C\). Give every terminal occurrence mass \(1/D\). Record the following data for it and its paired occurrence.
+\begin{itemize}
+\item Its rescaled midpoint \(x\), directed unit vector \(v\) and type, exterior, defect or triangular face.
+\item Its link or face length \(r\), in the one-point compactification of the positive integers, the ratio \(r/D\) and, for an exterior step, both rescaled end pins.
+\item The ordered list of directions of the link or face and the place of the occurrence on it. For a face one can start at the occurrence and read cyclically. We use the lists only for finite limiting lengths.
+\end{itemize}
+Also record \(L/D\) for the track. This is compact metric data, using padded infinite lists over a compact alphabet with a blank symbol, and compactifying the indices in the same way as the lengths. Total mass is bounded. Take a weak limit \(\nu\) of these finite measures. The triangle type has mass zero at either end since \(3t_3/D\to0\). The limit is invariant under interchanging the paired ends. If \(L/D\) tends to zero, the limiting midpoints coincide and the directions are opposite. If the limiting ratio is positive, almost surely both directions belong to a countable set \(\mathcal A\) closed under negation. Indeed on \(L/D>1/m\) the finite list from Lemma~\ref{rim:lem:long} suffices, as follows by testing open sets a positive distance from it.
+
+Order the exterior links by decreasing length and pass to limits of the rescaled endpoints of each fixed rank, ignoring missing ranks. The endpoints of links of positive limiting ratio \(r/D\) thus belong almost surely to a countable set \(\mathcal E\), since there are boundedly many above each positive threshold. Remove \(\mathcal E\), their antipodes and all \(x\) with \(T(x)\in\mathcal A\) from \(S\) to get \(S_0\). On the \emph{limiting} data define
+\[
+ \gamma(x,v)=
+ \begin{cases}
+   1 & x\in S_0,\ v=T(x),\\
+  -1 & x\in S_0,\ v=-T(x),\\
+   0 & \text{otherwise}.
+ \end{cases}
+\]
+For every Borel set \(B\) of locations,
+\begin{equation}\label{rim:eq:gamma}
+ \int {\bf1}_B(x)\gamma(x,v)\,\dd\nu=0 .
+\end{equation}
+At zero limiting track ratio the two terms cancel, and at positive ratio they both vanish almost surely. This use of a discontinuous function is entirely on the limiting space.
+
+\subsubsection{Exterior contribution}
+A link of length \(o(D)\) whose location tends after rescaling to \(x\) has chord direction tending to \(T(x)\). The endpoint diameter normals bracket the outward normal of its chord by \eqref{rim:eq:expose} and the order of the supporting directions at these vertices of \(P\). The sign follows from hull order. A forward angular gap cannot tend to \(2\pi\), since a mate approaches the antipode. All its limiting steps have nonnegative projection on \(T(x)\). In fact, along a pocket the step angles relative to the chord decrease from a nonnegative angle to a nonpositive one by convexity. The extreme angles have absolute value at most \(\pi/2+o(1)\), by the position of the first and last rays relative to the inward resultants in \eqref{rim:eq:pocket}. A direct step has limit \(T(x)\).
+
+For a link with positive limiting length ratio, a limiting location in \(S\) can only be an endpoint limit \(a\) or \(a'\), or, if these coincide, their antipode. To see this, \eqref{rim:eq:pocket} gives \(\det(a,x)\ge0\) and \(\det(a',x)\le0\). For distinct endpoints the forward gap has length at most \(\pi\) in the limit, since a mate tends to the antipode. Thus \(x\) lies on the closed forward arc, whose interior contains no point of \(S\) by consecutiveness. For equal endpoints the determinants give the claim directly. Such long links have zero score.
+
+Finally, limiting starting locations of direct links, or of two-step links, have no atoms. Indeed the pins in a ball of radius \(\rho D\) number at most \(2+2\pi\rho D\), by their convex position, unit separation and the perimeter of their own hull. A pin starts just one link. Thus direct links lose zero mass to the countably many exceptions and
+\begin{equation}\label{rim:eq:ext}
+ \int_{\rm exterior}\gamma\,\dd\nu\ \ge\ U:=\lim u/D .
+\end{equation}
+
+\subsubsection{Defects and equality}
+For a fixed limiting length \(r\ge5\) we have a closed convex equilateral polygon allowing straight angles. Its turns have absolute values at most \(2\pi/3\) by unit separation of vertices two steps apart, and total absolute turn \(2\pi\). The occurrences of a direction are consecutive cyclically. Suppose \(m\ge1\) directions equal \(-T\) for \(T=T(x)\). By closure all the others project in sum to \(m\) on \(T\), and the two next to the run project to at most \(1/2\) each. These two are distinct since one remaining side could not balance all the others. Thus
+\[
+ m\le r-m-1 ,
+\]
+with equality only if every other remaining direction is \(T\). For \(r=5\) two occurrences of \(-T\) therefore require one \(T\). For \(r=6\) at most two occurrences are possible. For \(r=7\) three require two occurrences of \(T\), and for larger \(r\) one has \(m<r-4\). Consequently on a finite limiting face
+\begin{equation}\label{rim:eq:poly}
+ \sum_{v\ \mathrm{on\ face}}\gamma(x,v)\ge -(r-4).
+\end{equation}
+At equality \(x\in S_0\), and the possible triples \((r,\#(-T),\#T)\) are
+\begin{equation}\label{rim:eq:types}
+                  (5,1,0),\qquad(5,2,1),\qquad(6,2,0).
+\end{equation}
+
+At each fixed finite length the limiting list measure is cyclically invariant in the starting side, as all the rescaled locations of that face coalesce. We may average \eqref{rim:eq:poly} over this list. At infinite limiting length use \(\gamma\ge-1\). Since \(1-4/r\) extends continuously at infinity, this gives
+\[
+ \int_{\rm defect}\gamma\,\dd\nu\ \ge\ -Z,\qquad
+ Z=\int_{\rm defect}(1-4/r)\,\dd\nu=\lim z/D .
+\]
+Combining \eqref{rim:eq:gamma}, \eqref{rim:eq:ext} and \eqref{rim:eq:slack} gives
+\begin{equation}\label{rim:eq:saturation}
+ U\le\int_{\rm exterior}\gamma\,\dd\nu
+     =-\int_{\rm defect}\gamma\,\dd\nu\le Z\le U .
+\end{equation}
+In particular
+\begin{equation}\label{rim:eq:asymptotic}
+ z=u+o(D),\qquad p-k=o(D),\qquad \sum_{b_i\ge3}b_i=o(D),
+\end{equation}
+using \(r\le3(r-2)\) for \(r\ge3\). All pin gaps are now \(o(D)\) in chord length, hence the rescaled pin sets fill \(\mathcal C\). Indeed a disconnected Hausdorff limit would split into two nonempty compact sets at positive distance, which the cycle with vanishing maximal step could not visit without leaving a small neighborhood of that limit. The limit is thus a connected subset of the circle, and it is antipodally invariant since every pin has a diameter mate. This forces the whole circle. Thus \(\per P=(\pi+o(1))D\) by convex convergence, and \(p\ge(\pi/2-o(1))D\) since \(\per P\le h\le 2p+o(D)\).
+
+Only direct and two-step links remain in the limiting exterior measure. A two-step link has directions symmetric about \(T\), with sum \(sT\), \(1\le s\le2\), by the chord and separation. The limiting case \(s=2\) has measure zero, since the extra score would violate \eqref{rim:eq:saturation} and the starting locations have no atoms. Finite limiting defects have types \eqref{rim:eq:types} almost surely. Infinite limiting defects satisfy \(x\in S_0,\ v=-T(x)\) almost surely.
+
+\subsubsection{Large faces}
+\begin{lemma}\label{rim:lem:large}
+If defects of infinite limiting length carry positive mass, there is one bounded face \(F\) converging after rescaling to the full disk, of perimeter \(m=(\pi+o(1))D\). All other defects have total perimeter \(o(D)\).
+\end{lemma}
+\begin{proof}
+First exclude mass at \(r=\infty\) and limiting \(r/D=0\). On a face of length \(r\), the sum of \(V(x)\cdot v\) over its sides vanishes for a constant vector field \(V\). For a continuous field its absolute value is at most \(r\omega_V(r/D)\), where \(\omega_V\) is a modulus of continuity. This also holds after multiplication by a cutoff in the length data between zero and one. Take a cutoff equal to one at limiting ratio zero, vanishing at ratios above \(\delta\), and restrict to \(r>M\). Divide by \(D\), pass to the limit, then let \(M\to\infty\) and \(\delta\downarrow0\). The total perimeter bound gives zero integral on that part. Taking \(V(x)=-2Jx\), saturation makes the integrand one there.
+
+List the defects by decreasing perimeter and take Hausdorff limits of their rescaled closures at each fixed rank. Every positive limiting ratio belongs to such a rank, by the total perimeter bound. Every point on its limiting boundary is on \(\mathcal C\). Indeed a boundary point a positive scaled distance away would provide a subarc of positive scaled length violating saturation. Every boundary point of the limiting convex set is indeed approached by such boundary points. From approximating points in the faces go along a supporting normal of the limit until reaching their boundaries, a distance \(o(1)\) in scaled coordinates by convergence of the support functions. Perimeter rules out a point limit and a nontrivial segment cannot be contained in the circle. The only possible two-dimensional convex limit with this property is the whole disk. Two such faces cannot have disjoint interiors. Its perimeter satisfies the stated asymptotic by continuity, and \(m-4\le z\le u+t_3\le\pi D+o(D)\) leaves \(o(D)\) total excess for the other defects, hence \(o(D)\) total perimeter.
+\end{proof}
+
+\subsection{An obstruction at a typical tangent}\label{rim:sec:algebra}
+We exclude the case left by Lemma~\ref{rim:lem:large}. The key observation is that local pairing suffices outside a countable set of directions. The exceptional directions may even be dense.
+
+\begin{lemma}\label{rim:prop:large}
+Every sequence under consideration admits a subsequence with a face \(F\) as in Lemma~\ref{rim:lem:large}.
+\end{lemma}
+\begin{proof}[Reduction to a local lemma]
+Suppose infinite limiting lengths carry no defect mass. Identify directed unit vectors with complex numbers. Take \(K_0\) to be the algebraic closure in \(\CC\) of the field generated over \(\mathbb Q\) by \(i\), the countable set \(\mathcal A\) of the preceding subsection and its complex conjugates. This is countable and closed under conjugation. For a terminal with direction outside \(K_0\), almost surely its paired end has the same limiting location and the opposite direction.
+
+Remove all occurrences of \(\pm t\) at location \(x\), where \(t=T(x)\). Group the remaining directions into lists, one per finite defect or two-step link. We call a list a node and each of its entries a slot. Formally, use the limiting occurrence measure with weight \(1/r\) per occurrence, keep the whole original list and then remove the tangential slots, retaining the type of the node. A cyclic starting point is immaterial since we sum over slots. There are two types.
+\begin{itemize}
+\item A defect gives a node of type A with at most four unit slots \(z_j\) satisfying
+\begin{equation}\label{rim:eq:Anode}
+ \sum_j z_j=d t,\qquad \sum_j z_j^{-1}=d/t,\qquad d\in\{1,2\}.
+\end{equation}
+Indeed \(d\) is the excess of \(-t\) over \(t\) in \eqref{rim:eq:types}. Use closure and its complex conjugate.
+\item A two-step link gives a node of type L with
+\begin{equation}\label{rim:eq:Lnode}
+ z_1z_2=t^2,\qquad z_1+z_2=s t,\qquad 1\le s<2 .
+\end{equation}
+\end{itemize}
+Write \(\xi\) for this node measure. For every bounded Borel \(f\),
+\[
+ \int \sum_j f(x,z_j)\,\dd\xi
+  =\int_{v\ne\pm T(x)} f(x,v)\,\dd\nu .
+\]
+This follows by cyclic averaging at each finite defect length and by averaging the two indices on a two-step link. Their positions coalesce after rescaling. Direct links have no remaining slot. The node measure is finite and has positive mass. Otherwise \eqref{rim:eq:saturation} would force zero direct mass as well, contradicting the pin count. Its location marginal has no atoms. This holds for links by the pin bound. Each finite face has net score at most \(-1\), so \eqref{rim:eq:gamma} bounds the face marginal by the direct link marginal on every location set.
+
+Disintegrate the node measure over its locations, using regular conditional probabilities on standard Borel spaces \cite[Theorem 8.5]{rim:kallenberg}. By pairing symmetry, off \(K_0\) the sum of the slot measures is invariant under negation for almost every conditional probability. To justify this, the symmetry holds with any Borel restriction on location, since the paired location agrees there and removing \(\pm t\) respects the symmetry. Disintegrate first on a countable determining class of direction sets. Finally \(t\) is transcendental over \(K_0\) almost surely, since the location marginal has no atoms and the tangent map on the circle is injective. The following lemma gives a contradiction.
+\end{proof}
+
+\begin{lemma}[Local direction obstruction]\label{rim:lem:pole}
+Let \(K_0\subset\CC\) be a countable conjugation-invariant field and \(t\) a unit complex number transcendental over \(K_0\). There is no probability law on nodes of types A and L as above with no slot equal to \(\pm t\) and with slot measure off \(K_0\) invariant under negation.
+\end{lemma}
+\begin{proof}
+Call a slot \emph{constant} if its direction lies in \(K_0\). Every node contributes total projection at least one onto \(t\) by \eqref{rim:eq:Anode} or \eqref{rim:eq:Lnode}. Nonconstant slots cancel in the mean. Therefore
+\begin{equation}\label{rim:eq:constmean}
+ {\mathbb E}\sum_{z_j\in K_0}\operatorname{Re}(\bar t z_j)\ge1 .
+\end{equation}
+We show that after deleting groups of constant slots that sum to zero, at most one per node on average can contribute. The strict loss of projection is treated at the end.
+
+\smallskip\noindent\textbf{Reduction to finite graphs.}
+Let \(E\) be the algebraic closure of \(K_0(t)\) in \(\CC\). It is countable and stable under complex conjugation since \(\bar t=1/t\). Delete all slots outside \(E\). At an A node exactly one deletion is impossible by \eqref{rim:eq:Anode}. For exactly two deletions, with directions \(v,w\), one has \(v+w=c_0\in E\). If \(c_0\ne0\), then \(vw=c_0/\overline{c_0}\in E\), forcing both roots into \(E\). Thus the two deleted directions are opposite and both equations survive. Three or more deletions leave at most one slot. On an L node both slots remain or both disappear by the product identity. Keep the types A and L when their equations survive and call the other records P, with at most one slot. The constant slots are unchanged, and the slot measure on \(E\setminus K_0\), called the ordinary slots, is symmetric.
+
+Approximate the reduced law, now countably supported, in total variation by finite rational probabilities. Clearing denominators gives \(R\to\infty\) nodes. Match as many ordinary slots as possible into pairs with opposite labels. The unmatched count is \(o(R)\) since there are at most four entries per node and the limiting ordinary measure is symmetric. For each unmatched slot put in one auxiliary P node carrying its opposite and pair the two. Each ordinary pair is an edge of a finite multigraph. A loop counts twice in slot counts. We now have \(R+o(R)\) nodes with constant projection at least \(R-o(R)\) by \eqref{rim:eq:constmean}. The constant slot measures divided by \(R\) converge in total variation to the original constant slot measure.
+
+\smallskip\noindent\textbf{Two edge counts.}
+For each of these finite graphs we will retain at most as many constant slots as there are nodes, preserving the vector sum of the constant slots. An A node has at most two constant slots. All constants are impossible by transcendence. If three slots were constant with sum \(c_0\) and a fourth ordinary, then
+\[
+ (dt-c_0)(d/t-\overline{c_0})=1 .
+\]
+Transcendence forces \(c_0=0,\ d=1\), leaving the forbidden slot \(t\). An L node has at most one constant by its product.
+
+For each positive integer \(j\) apply the field embedding \(t\mapsto t+j\) fixing \(K_0\) to the finite set of labels. The embedding of \(K_0(t)\) exists by transcendence and extends by adjoining one algebraic element at a time and choosing a root of its transported minimal polynomial. It need not preserve conjugation. Both identities in \eqref{rim:eq:Anode} are rational identities before substitution. Pass to a subsequence on which each image converges on the Riemann sphere. An ordinary edge has type U if its labels tend to infinity in modulus and type B if they stay bounded, possibly tending to zero. Opposite ends have the same type. Each A or L has at least one U slot, by the first sum or the product respectively.
+
+Let \(a,l\) count A and L nodes, and let \(s_1\) count L nodes with just one U slot. Write \(r_U,r_B,r_C\) for the numbers of P nodes carrying respectively a U slot, a B slot or a constant. Empty P nodes need no count. Write \(U_0,B_0\) for ordinary slot counts of these two edge types on A and L nodes only.
+
+Consider the U graph on all A and L nodes and the \(r_U\) incident P nodes. A component without P must contain an L. Otherwise the first sums in \eqref{rim:eq:Anode} cancel on internal U edges and leave bounded quantities equal to a positive multiple of \(t+j\). In such a component with exactly one L, this L cannot have only one U slot. By the product in \eqref{rim:eq:Lnode} that slot would have modulus \(\gg |t+j|^2\), whereas summing the A identities bounds it by \(O(|t+j|)\). Thus each component receives weight at least one if we count incident P's and two-U L's once, and one-U L's with weight \(1/2\). There are at most \(r_U+l-s_1/2\) components. Counting at least \(v-1\) edges on \(v\) connected vertices,
+\begin{equation}\label{rim:eq:U}
+ U_0+r_U\ge 2(a+l+r_U)-2(r_U+l-s_1/2),\qquad U_0\ge 2a+s_1-r_U .
+\end{equation}
+
+In the B graph include every A and L node, even if isolated, and the \(r_B\) incident P nodes. In a component consisting entirely of A nodes sum the reciprocal identities in \eqref{rim:eq:Anode}. The internal B reciprocals cancel exactly at every \(j\), even if some diverge. The U reciprocals and the right side tend to zero. The constant slots in this component have reciprocal sum zero, hence vector sum zero in their original unit directions. Discard them. If \(g\) A nodes remain in the other B components, each of these components has an L or P, hence at least as many edges as A nodes. Thus
+\begin{equation}\label{rim:eq:B}
+ B_0\ge 2g-r_B .
+\end{equation}
+
+Let \(M\) count the retained constants on A and L nodes. Counting first their possible carriers, and then all available slots using \eqref{rim:eq:U} and \eqref{rim:eq:B}, gives
+\[
+ M\le 2g+s_1,\qquad
+ M\le 4a+2l-U_0-B_0\le2a+2l-2g-s_1+r_U+r_B .
+\]
+Averaging gives \(M+r_C\le a+l+(r_U+r_B)/2+r_C\), at most the total node count. Every discard preserved the original vector sum.
+
+\smallskip\noindent\textbf{Strict loss.}
+We have at most \(R+o(R)\) retained constants and projection at least \(R-o(R)\). Their count is at least \(R-o(R)\), and the sum of \(1-\operatorname{Re}(\bar t z)\) over them is \(o(R)\). All but \(o(R)\) must therefore lie in any fixed open arc about \(t\). But the original finite constant measure, supported on \(K_0\), has no atom at \(t\). Some such arc has mass below \(1/2\). Total variation convergence of the constant measures \emph{before} discarding contradicts the retained count in that arc.
+\end{proof}
+
+The use of a transcendental tangent concerns only the limiting conditional probabilities. There is no algebraic-independence assumption on a finite packing and no measurable choice of field embeddings across locations.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{rim:reduction}]
+By Lemma~\ref{rim:prop:large}, along a further subsequence there is a bounded face of perimeter \(m=(\pi+o(1))D\). Its contribution to \(z\) is \(m-4\). Hence \eqref{rim:eq:slack} gives
+\[
+     \pi D-o(D)\le m-4-t_3\le u\le p
+       \le\#(X\cap\partial K)\le\pi D .
+\]
+All the pins are distinct sites on the full hull by \eqref{rim:eq:expose}. This is the required conclusion along the further subsequence, and the initial subsequence was arbitrary.
+\end{proof}
+
+\begin{corollary}\label{rim:cor:strong}
+For some absolute \(c_2>0\) and all sufficiently large \(n\), every support satisfying \textup{(i)} and \textup{(ii)} in a diameter minimizer has at least \(c_2\sqrt n\) triangular faces in its selected lower graph.
+\end{corollary}
+\begin{proof}
+Once a support has been chosen, the preceding proof uses the sparseness of the unit triangles only through \(t_3=o(D)\). In particular, it allowed angles exactly \(\pi/3\) in rhombi and additional unit edges outside the selected graph. A sequence of supports with \(t_3=o(\sqrt n)\) would therefore give \(\pi D-q(X)=o(D)\), again contradicting Theorem~\ref{r:rim} and Lemma~\ref{r:plateau-lemma}.
+\end{proof}

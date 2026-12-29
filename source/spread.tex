@@ -1,0 +1,227 @@
+\clearpage
+\section{Unit triangles at several spatial scales}\label{sp:appendix}
+
+The proof of Theorem~\ref{r:main} does not use this appendix. A lower bound on the
+number of triangles alone would allow all of them in one region of
+diameter \(O(\sqrt D)\). We can exclude such concentration.
+
+\begin{theorem}[Spatial distribution]\label{sp:theorem}
+There are absolute constants \(c,\delta>0\) such that the following
+holds for all sufficiently large \(n\). Let \(X\) be a local minimum
+of diameter \(D\le D_n+\delta\), including in particular any global
+minimum. In the lower graph of \emph{any} support of
+Appendix~\ref{rim:section} one can select at least \(cD\)
+vertex-disjoint triangular faces so that every closed disk of
+radius \(r\ge1\) contains at most \(32r\) of their centroids.
+\end{theorem}
+
+The same selection works simultaneously for all centers and radii.
+For example, for any \(r\ge1\) at least \(cD/(32r)\) of the selected
+centroids can be taken at pairwise distances greater than \(r\),
+by successively choosing one and removing those within distance \(r\).
+
+\subsection{A covering bound}
+
+\begin{lemma}\label{sp:content}
+Under the same hypotheses, with possibly different positive
+constants, every finite cover of all triangular face centroids by
+closed disks of radii at least one has sum of radii at least \(cD\).
+\end{lemma}
+
+\begin{proof}
+If this fails, take \(n\to\infty\), \(D-D_n=o(1)\) and a support
+with a cover of sum \(o(D)\). By \eqref{rim:near},
+\(C(D)-n=o(D)\), so the sequence is dense.
+We show that \(\pi D-q(X)=o(D)\), contradicting
+Theorem~\ref{r:rim}. We use the notation \(G,P,N,k,p\) of
+Appendix~\ref{rim:section}. We no longer assume \(t_3=o(D)\).
+
+The pin hull \(P\) is a polygon for large \(D\), even before any
+count of its vertices. Indeed a segment would preclude nonpins by
+the strict interior assertion of Lemma~\ref{rim:lem:connected}.
+The strictly exposed pins alone on a segment cannot connect a
+diameter by unit steps for \(D>1\). Consequently the augmented
+graph argument of Section~\ref{rim:links} applies. We have \(p\)
+exterior links and convex bounded faces. As there, a defect is
+a bounded face with at least five sides. We use the links and
+defects as whole paths, each contained in the boundary of a convex
+polygon, allowing a single straight step as well.
+
+\paragraph{Counting outside disks.}
+Enlarge the initial disks by one unit to contain every vertex of
+every triangular face. Include a disk of radius one if the list is
+empty. We will enlarge the union further. For now let \(U\) be
+any such union of disks of radii at least one, with sum \(s=o(D)\).
+Call a lower edge visible if both endpoints are outside \(U\).
+There are \(O(s)\) edges with just one endpoint in \(U\), by separation
+in the unit neighborhoods of the circles and the degree bound six.
+There are \(O(s)\) pins in \(U\) by convex position. Indeed the pins
+in a disk of radius \(r\) have hull perimeter at most \(2\pi r\).
+
+Let \(N_o\) be the number of sites of \(G\) outside \(U\) and
+\(e_o\) the number of visible edges. Infinitesimal rigidity gives
+\[
+                      e_o+k\ge2N_o-3-O(s).
+\]
+In fact restrict the rigidity matrix to the columns of these \(N_o\)
+sites. Its kernel has dimension at most three by extension by zero,
+and only the counted rows and the crossing edges can be nonzero.
+
+At each occurrence of a vertex in a face walk, including the outer
+walk, assign the number \(2\theta/\pi-1\), where \(\theta\) is the
+sector angle of this occurrence. The sum at a vertex of degree \(d\)
+is \(4-d\), so the sum outside \(U\) is at most
+\(4N_o-2e_o\le 2k+6+O(s)\). On a whole bounded face of length \(a\)
+the sum is \(a-4\). On the outer face of length \(h_{\rm all}\) it is
+\(h_{\rm all}+4\), by subtraction using Euler's formula.
+At a nonpin every sector angle is below \(\pi\), so removing the
+occurrences in \(U\) from the outer walk costs at most one per removed
+occurrence and an extra \(O(s)\) for pins. Outside occurrences on a
+bounded face with vertices on both sides contribute at least their
+number minus four, since all exterior turns are nonnegative with sum
+\(2\pi\). Only \(O(s)\) bounded faces meet both sets of vertices.
+There is no wholly visible triangular face.
+
+For a link or defect \(Q\), denote its length in steps by \(a_Q\)
+and its visible length by \(b_Q\). Counting visible directed sides
+by their starting vertices now gives
+\begin{equation}\label{sp:outside}
+     \sum_{\rm links} b_Q+
+     \sum_{\rm defects}(1-4/a_Q)b_Q\le2k+O(s+1).
+\end{equation}
+In particular \(\sum_Q b_Q=O(D)\), since \(k\le p\le\pi D\)
+and \(1-4/a_Q\ge1/5\) on defects. The visible length of the outer
+walk is at least \(2D-O(s)\). Indeed both walks between the marked
+ends of a chosen diameter project onto the entire diameter interval.
+The projections of all invisible steps lie in projections of the
+disks enlarged by one, of total length at most \(4s\).
+
+\paragraph{Choosing where to cut.}
+We can choose \(U\) and keep some whole links and defects so that
+\begin{equation}\label{sp:admit}
+ \sum_{\rm kept}(a_Q-b_Q)=o(D),\qquad
+ \sum_{\rm omitted} b_Q=o(D),\qquad
+ \max_{\rm omitted}a_Q=o(D),
+\end{equation}
+with the last maximum taken as zero for an empty list.
+To prove this, fix \(0<\epsilon<1\). Mark every path \(Q\)
+with \(a_Q-b_Q\ge\epsilon a_Q\).
+One disk of radius \(r\) accounts for at most \(4\pi r\) steps of
+a given path. Such steps are in its enlargement by one, and the part
+of the boundary of a convex polygon in that enlarged disk has length
+at most \(2\pi(r+1)\), by intersecting the polygon with the disk.
+
+All marked paths can be enclosed by enlarging the union at a new
+total sum of radii at most \(Cs/\epsilon\). First double all old
+radii. This covers any path that has a vertex in a disk of radius
+at least \(a_Q\). For each remaining marked path take an auxiliary
+disk centered at one of its vertices of radius \(2a_Q\). It contains
+the centers of all old disks accounting for its invisible steps.
+Their radii sum to at least \(\epsilon a_Q/(4\pi)\).
+Greedily take disjoint auxiliary disks in decreasing order of radius.
+The selected disks charge disjoint sets of old centers, so their
+radii sum to at most \(8\pi s/\epsilon\). Add their concentric triples,
+which contain every omitted auxiliary disk as well.
+
+Let the initial sum after the unit enlargement be \(s_0\ge1\).
+Take \(m=\lfloor\sqrt{\log(D/s_0)}\rfloor\), which tends to infinity.
+Perform \(m\) such enlargements with \(\epsilon=1/m\). All sums are
+at most \(s_0(Cm)^m=o(D)\). The total visible length starts at
+\(O(D)\) and is nonincreasing. Some enlargement therefore loses only
+\(o(D)\) visible length. Use the union \emph{before} that enlargement
+and omit precisely its marked paths. All their visible steps have just
+been covered, so their total visible length is \(o(D)\). Each of
+these paths also has at most \(4\pi s=o(D)\) invisible steps.
+On the kept paths the total invisible length is at most
+\(\epsilon/(1-\epsilon)\) times their total visible length.
+This proves \eqref{sp:admit}. Only \(o(D)\) links are omitted.
+Each has a vertex in \(U\), so either its starting pin lies there
+or it uses a crossing edge, counted at most twice on the walk.
+
+\paragraph{The remaining directions.}
+We specify how to apply the signed count of
+Sections~\ref{rim:sec:flux}--\ref{rim:sec:algebra}. Now use \(h\)
+for the sum of the full lengths of the kept links, \(z\) for the sum
+of \(a_Q-4\) over kept defects, and \(u\) for the number of kept
+direct links. By \eqref{sp:outside}--\eqref{sp:admit},
+\[
+       h\ge 2D-o(D),\qquad h+z\le 2k+o(D).
+\]
+There are \(p-o(D)\) kept links. Expanding \(h\) gives
+\begin{equation}\label{sp:budget}
+ z+\sum_{\substack{Q\ \mathrm{kept\ link}\\a_Q\ge3}}(a_Q-2)
+           +2(p-k)\le u+o(D).
+\end{equation}
+The area estimate of Lemma~\ref{rim:lem:area} still applies to
+\emph{all} rhombi, since it uses density and separation only.
+
+Follow tracks through rhombi all four of whose vertices are outside
+\(U\). More precisely, join the two occurrences of each visible
+edge across that edge. On the side of any such intact rhombus
+continue to the opposite side, and stop at every other side.
+Use the same directed conventions as in Lemma~\ref{rim:lem:long}.
+The regular terminals are the visible steps on kept links and
+kept defects. All other stops number \(o(D)\) by \eqref{sp:admit}
+and the \(O(s)\) faces with vertices on both sides, including
+any rhombus at which we stop. Thus there are \(O(D)\) tracks.
+Monotonicity, the single-crossing argument and the count of
+atypical crossings in Lemma~\ref{rim:lem:long} apply unchanged to
+these tracks. In particular there is again only a countable set
+of limiting directions carrying mass on tracks of positive
+limiting rescaled length.
+
+Take the paired limit as in Section~\ref{rim:sec:flux}, dropping
+pairs involving any exceptional stop. The total number of missing
+occurrences from the full lists of kept paths is \(o(D)\), including
+invisible steps, by \eqref{sp:admit}. Thus its one-end marginal on
+positions, directions and path data equals the limit from the
+\emph{full} kept lists. Pairing still gives \eqref{rim:eq:gamma}.
+In particular cyclic averaging for each finite defect length and
+averaging the two indices on two-step links are valid. The kept
+links have the original consecutive pins as endpoints. Their total
+length is \(O(D)\), so the countable exceptional set of long-link
+endpoints and the atomless estimate for short links still apply.
+Consequently \eqref{rim:eq:ext} and \eqref{rim:eq:poly} hold for
+these lists. Together with \eqref{sp:budget} they give exactly
+\eqref{rim:eq:saturation}, with \(z=u+o(D)\) and total length
+\(o(D)\) of kept links of length at least three.
+
+Every pin gap is now \(o(D)\) since each omitted link has length
+\(o(D)\) as well. Hence the limiting pin set is the circle.
+We avoid summing the lengths of the omitted links, whose number
+and maximum length are controlled separately. Use \(p\ge k\ge D-o(D)\)
+from the visible outer length. This already gives positive
+limiting mass of the kept links. The local direction obstruction
+in Section~\ref{rim:sec:algebra} requires only this positivity,
+the equality of the scores and the paired and list properties
+just proved. It forces mass at infinite defect lengths.
+Lemma~\ref{rim:lem:large} applies to the whole kept defect lists
+of total perimeter \(O(D)\), with the same closure cancellations.
+It gives a face of perimeter \((\pi+o(1))D\), so
+\(z\ge\pi D-o(D)\). By \eqref{sp:budget},
+\(q(X)\ge p\ge u\ge\pi D-o(D)\), the required contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sp:theorem}]
+Take a half-open square of side a power of two containing all the
+centroids. Choose its side in \([2D,4D)\), and bisect in both
+directions down to unit squares. In each occupied unit square take
+one centroid. In a parent of side \(s\) whose four children retain
+\(n_1,\dots,n_4\) sites, keep exactly \(\min\{s,\sum_i n_i\}\)
+centroids from their union.
+The final number equals the least total sidelength in a cover by
+squares of this tree. Indeed in a nonempty square one may use that
+square or pay the sum of the four child minima, the same recursion.
+A square of side \(s\) is contained in a disk of radius \(s\).
+Lemma~\ref{sp:content} therefore gives at least \(cD\) selections.
+
+Each square of side \(s\) still has at most \(s\) selected centroids.
+For a disk of radius \(r\ge1\) use the first dyadic side \(s\ge r\).
+If this exceeds the root side the bound is immediate. Otherwise
+the disk meets at most \(16\) such squares, since its projections
+have lengths at most \(2s\). Hence it contains at most \(32r\)
+selections. Finally keep triangles greedily, removing those sharing
+a vertex with each choice. At most eighteen are removed per choice,
+including the choice itself, by angular separation at the three
+vertices. This changes only the constant in the lower bound.
+\end{proof}

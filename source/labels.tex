@@ -1,0 +1,67 @@
+\section[Keeping track of the orientation at scale 1/D]{Keeping track of the orientation at scale \(1/D\)}\label{r:labels}
+
+Two large regions that have the same limiting orientation can still be incompatible with a single lattice to absolute error \(o(1)\). We use labels that distinguish them. In this section \(\operatorname{dist}\) between orientations is measured in \(\ddir\).
+
+\begin{proposition}[Partition and reference lattices]\label{r:partition}
+For every dense sequence there is a further subsequence with a countable measurable partition \((E_i)\) of \(\Om\) up to null sets, a finite total relative perimeter, and orientations \(\alpha_{i,D}\to\alpha_i\) such that
+\begin{equation}\label{r:separate}
+  D\operatorname{dist}(\alpha_{i,D},\alpha_{j,D})\longrightarrow\infty
+                     \qquad(i\ne j).
+\end{equation}
+Almost every point of \(\bd\) has one interior trace label. At almost every interior interface point there are two distinct labels, one on either side of a line. Here almost everywhere on these curves refers to length, and a label on a side has relative area density one there.
+
+Let \(z\) be a typical such point, and take a side with label \(i\).
+Let \(K\) be a fixed compact subset of the corresponding open tangent half-plane through zero. On \(D(z+rK)\) the following hold, first as \(D\to\infty\) and then as \(r\downarrow0\).
+\begin{enumerate}[label=(\roman*)]
+ \item The strain is \(o(rD)\).
+ \item There is a fit by one affine triangular lattice with orientation \emph{exactly} \(\alpha_{i,D}\). For all but \(o((rD)^2)\) sites and lattice points the positional error is \(o(1)\).
+\end{enumerate}
+In (ii) it suffices that points in \(D(z+rK)\) have matches in the full opposite set. The conclusion applies with a fixed small enlargement of \(K\) within the half-plane. The translation may depend on \(K,z,r,D\).
+\end{proposition}
+
+Here an iterated error \(o(1)\) means that its absolute value has upper limit tending to zero in the stated order. In particular, one can take any sequence of sufficiently small fixed scales followed by sufficiently large indices. We give the proof in detail because a qualitative piecewise constant limit alone would be insufficient in the comparison.
+
+\subsection{Dyadic labels}
+Consider the grid of dyadic squares \(Q\) of side \(s=2^{-k}\), \(k\ge1\), centered at \(x_Q\), in limiting coordinates. Ignore their edges for area assignments. A square is eligible if \(\ol B_{8s}(x_Q)\subset\Om\). For large \(D\) at fixed \(Q\) this disk lies inside \(K_D/D\). Call \(Q\) good if also
+\[
+             \sigma_D(B_{8s}(x_Q))\le\epsilon s .
+\]
+Choose \(\epsilon\) sufficiently small once and for all. For every good square choose a lattice minimizing the sum in Theorem~\ref{ct:local} on the physical disk of radius \(5sD\) at the same center. The strain bound on the larger disk implies that this sum is at most \(\tau(sD)^2\), with \(\tau\) as small as needed, for all sufficiently large \(D\) at fixed scale. The orientations \(\alpha_{Q,D}\) of two adjacent good squares, or of a good square and its good child, differ by \(O(1/(sD))\). Indeed their enlarged fitting disks overlap in a disk of the smaller physical sidelength as radius, so Lemma~\ref{ct:overlap} applies. When both fitting errors divided by the square of the physical scale tend to zero, the angular bound improves to little-oh.
+
+Pass to a diagonal subsequence on which every fixed square's status stabilizes, the good-square orientations converge, and for every pair of good squares the quantities
+\(D\operatorname{dist}(\alpha_{Q,D},\alpha_{Q',D})\)
+have limits in \([0,\infty]\). The pairs with finite limit define an equivalence relation by the triangle inequality. Assign a label to each class, choosing one fixed representative square and using its orientations as \(\alpha_{i,D}\). Assign arbitrary values at any initial indices before the square is good. This proves \eqref{r:separate}. Adjacent good squares and good parent-child pairs carry the same label. All subsequent references to good squares use the stabilized status.
+
+At each scale the number of eligible failed squares is \(O(1/s)\) by bounded overlap, the mass bound in \eqref{r:measures} and passage to the stabilized flags. The ineligible squares meeting \(\Om\) number \(O(1/s)\) as well. Their combined area, including failures, is \(O(s)\), summable over the scales. Almost every point therefore lies in good squares at all sufficiently fine scales, and its labels stabilize. Denote the resulting sets by \(E_i\). At each level the label sets of good squares have total relative perimeter \(O(1)\), since a change of label requires an intervening failed or ineligible square. Almost everywhere convergence and lower semicontinuity of perimeter, first for any finite list of labels, give
+\begin{equation}\label{r:I}
+           I=\tfrac12\sum_i\operatorname{Per}(E_i\,|\,\Om)<\infty.
+\end{equation}
+Discard the null sets.
+
+We recall the geometric facts used for this partition. By the structure theorem for sets of finite perimeter \cite{bv}, each reduced boundary is rectifiable, carries the perimeter measure and has a half-plane blow-up at almost every point. In \(\Om\) the distributional derivatives of all the indicators sum to zero as vector measures, with absolutely summable variations. Thus almost every point on one reduced boundary lies on another one, since otherwise the first derivative measure there could not be canceled. At such a point of half-plane blow-up the half-planes are complementary by disjointness. Three densities of \(1/2\) are impossible. It follows that the union \(S\) of interior reduced boundaries has length \(I\). The trace assertion at the circle follows by slicing on rays, as proved in Section~\ref{disk:comparison}.
+
+\subsection{Fits inside either side}
+At length-almost every point of \(S\cup\bd\) the rescalings of \(\sigma\) by \(r^{-1}\) in mass and \(r^{-1}\) in space about \(z\) converge locally to a constant times length on the tangent line. The same holds for \(\mu\). This is the tangent-line property of rectifiable sets of finite length and differentiation of measures. Explicitly, for the singular part relative to length on this union the mass in \(B_{Cr}(z)\) is \(o(r)\) for any fixed \(C\). For the absolutely continuous part its density can be replaced by the value at \(z\) with the same error. On \(\bd\) the latter value for \(\mu\) is \(W(z)\). Thus on any compact set strictly to one side, in the coordinates of the proposition, the strain divided by \(rD\) tends to zero. Use weak convergence with a closed enlargement first at fixed \(r\). This proves (i).
+
+For (ii) start with \(r_k=2^{-k}\) and a compact rectangle with nonempty interior strictly in that half-plane. Add a segment joining an interior point \(v\) to \(v/2\) in the same coordinates, and keep a fixed small buffer in the half-plane. Choose a large fixed \(m\). At each \(k\), cover the indicated rectangle and segment at scale \(r_k\) by a bounded connected chain and array of dyadic squares of side \(s_k=2^{-m}r_k\), with all their eightfold disks in the buffer. Squares at a vertex can be joined through an extra side neighbor. The arrays for consecutive \(k\) can include a child and its parent at the common point \(z+r_k v/2\).
+
+Every square in this array is eventually good as \(k\to\infty\), by (i). In fact every one has label \(i\). Within a given square of side \(s=s_k\), the total area of failed descendants is bounded by
+\[
+     C_\epsilon\sum_{j\ge1} 2^{-j}s\,
+                 \sigma(\ol B_{8s}(x_Q))=o(s^2).
+\]
+To see this, at each fixed finer scale sum the failure inequalities, use bounded overlap and then the closed-set upper bound under weak convergence. All descendant test disks lie inside the displayed disk, and all are eligible. A point avoiding these failures has the limiting label of the given square. On the other hand the trace label \(i\) occupies all but \(o(r_k^2)=o(s^2)\) in the array, by the half-plane density. This proves the assertion.
+
+The minimizing fits on these finitely many disks at each scale have errors \(o((s_kD)^2)\) by Theorem~\ref{ct:local} in the iterated limit. Thus neighboring fits, including the indicated parent and child, differ in angle by \(o(1/(r_k D))\). For clarity, select a square \(Q_k\) in each array. Put
+\[
+ t_k=\lim_D D\operatorname{dist}(\alpha_{Q_k,D},\alpha_{i,D}),
+ \quad
+ a_k=r_k\lim_D D\operatorname{dist}(\alpha_{Q_k,D},\alpha_{Q_{k+1},D}).
+\]
+For large \(k\) these are finite and \(a_k\to0\). For a fixed large \(k_0\),
+\[
+             r_k t_k\le r_k t_{k_0}
+                    +\sum_{j=k_0}^{k-1}2^{j-k}a_j\longrightarrow0.
+\]
+This step fixes a single reference orientation for all boundary portions with the same label. The little-oh part of Lemma~\ref{ct:overlap} aligns the translations on the bounded chain to error \(o(1)\) throughout the rectangle. Rotate that common fit about one point in the rectangle to orientation \(\alpha_{i,D}\). The extra displacement is \(o(1)\) by the last estimate. These alignments work in both directions on the smaller rectangle. A point of the common lattice there has a preimage in a buffered fitting disk, and each original unmatched point in a disk can spoil at most one such inverse match there. Finally any given compact set and all its dilates by factors between \(1/2\) and one fit in such a rectangle, proving the assertion for all small \(r\). This completes the proof of Proposition~\ref{r:partition}.
+

@@ -1,0 +1,81 @@
+\section{Geometry and accounting}\label{r:geom}
+A sequence of packings of diameter at most \(D\to\infty\) is called dense here if
+\begin{equation}\label{r:density}
+               \# X_D\ge \pi D^2/(4b)-O(D).
+\end{equation}
+This holds whenever \(C(D)-\#X_D=o(D)\). Indeed a random translate of a unit triangular lattice, uniform modulo that lattice, has expected count \(|Q|/b\) in any bounded Borel set \(Q\), by integration over a fundamental parallelogram. Take a disk of radius \(D/2\).
+For \(K_D=\conv X_D\), Oler's inequality \cite{oler} gives
+\[
+ b\#X_D\le |K_D|+(b/2)\per(K_D)+b .
+\]
+The perimeter is at most \(\pi D\) by the projection formula. Hence \(|K_D|=\pi D^2/4+O(D)\) by the isodiametric inequality. We center the area centroid at zero. By compactness of convex bodies, area continuity and the isodiametric equality case, \(K_D/D\to\ol\Om\) in Hausdorff distance, where \(\Om=B_{1/2}(0)\).
+
+Every outer supporting normal approaches the outward radial direction uniformly, by taking limits of supporting lines. Consequently the radial functions on this scale converge uniformly to \(1/2\) and their derivatives where defined tend uniformly to zero. For the latter use the ratio of the tangential and radial parts of a supporting normal and the formula for the tangent of a polar graph. The radial functions are Lipschitz by the common inradius bound, or by taking reciprocals of the support functions of the polars. In particular arclength on fixed arcs converges, and \(\per(K_D)/D\to\pi\).
+
+Saturate inside \(K_D\), adding sites of separation at least one until none can be added. We shall make this choice before defining any of the following measures. We still use \(X_D\) for the enlarged packing, with \(N_D=\#X_D\). Later \(N_D\le C(D)\) will always be enough. We may first prescribe a locally finite separated extension outside \(K_D\) as described below, maintaining separation also from \(X_D\). Complete to a separated set of covering radius at most one in the plane by testing a countable dense set and adding a point when its distance to the previous set exceeds one. Every point at distance greater than one from the final set would give an open disk of such points. No new site is in \(K_D\). Choose a Delaunay triangulation, choosing diagonals of cyclic faces arbitrarily. This construction is local, since Voronoi cells lie in the closed unit disks about their sites. Every empty circumcircle has radius at most one.
+
+\subsection{Area loss and excess length}
+
+In a full-plane Delaunay triangulation of a separated set with covering radius at most one put, on each triangle,
+\[
+ e=\frac{\area(T)-b/2}{\area(T)},\qquad
+ \ell=\sum_{a\text{ side}}(|a|-1),\qquad
+ \cost(S)=\int_S e,\qquad \strain(S)=\int_S\ell .
+\]
+All angles are at least \(\pi/6\), all sides have length in \([1,2]\), and \(0\le e\le1\). On every region \(S\) we have
+\begin{equation}\label{t:costbound}
+     \cost(S)\le C\strain(S),\qquad
+     \strain(S)\le C\cost(S_{+6}),
+\end{equation}
+where \(S_{+r}\) is the \(r\)-neighborhood. Indeed the two equality shapes for \(\area(T)=b/2\) have lengths \((1,1,1)\) and \((1,1,\sqrt3)\), by the sine law and the area formula using the largest angle. At the first shape the three derivatives of area in the lengths are strictly positive. Near the second shape the neighbor across the long edge has area excess bounded below, since an equality neighbor in the limit would again have angle \(2\pi/3\) opposite that edge, contrary to Delaunay. Each neighbor is used at most three times, giving \eqref{t:costbound} by compactness and the area bounds.
+
+Summing \(b\gamma/(2\pi)\) at each corner of angle \(\gamma\) gives \(b/2\) per triangle and \(b\) per vertex of the full plane. For a rectangle or bounded convex region of perimeter \(p\), one obtains
+\[
+            b\#(X\cap S)= |S|-\cost(S)+O(1+p).
+\]
+Only triangles within distance two of the boundary require an error, controlled by separation. In particular \(\cost(K_D)=O(D)\) by the disk packing average and the isodiametric inequality. This implies the same total bound on \(\strain\) there.
+
+\subsection{Many sites on the boundary}\label{r:almost}
+Here we specify the extension for the sequences used in Theorem~\ref{r:rim}. Put \(p_D=\per(K_D)\) and \(q_D=\#(X_D\cap\partial K_D)\). Suppose that
+\[
+              \pi D-q_D=o(D).
+\]
+This condition persists on saturation since \(q_D\le p_D\le\pi D\). List the boundary sites in order, including sites in the interior of a hull side. Call them pins for this part of the proof. The segments between successive pins have lengths \(d_a\ge1\), with
+\[
+               \sum_a(d_a-1)=p_D-q_D=o(D).
+\]
+For each fixed \(\epsilon>0\) the total length of segments with \(d_a>1+\epsilon\) is \(o(D)\), since on these segments \(d_a\le(1+\epsilon^{-1})(d_a-1)\). The number of such segments is also \(o(D)\). Every fixed-width neighborhood of their union consequently has area \(o(D)\) and contains \(o(D)\) sites by separation.
+
+Call segments of length at most \(5/4\) short. Every short segment is a Delaunay edge in any completion. Indeed its closed diametral disk would force a third site to be at distance at most \(d_a/\sqrt2<1\) from one end. Up to \(o(D)\) exceptional sites near the other segments, the fraction of the full angle of a star inside \(K_D\) is one at interior sites, zero at exterior sites and the interior hull angle divided by \(2\pi\) at pins. This follows since triangles of diameter at most two cannot cross the short edges. More precisely, count each incident face angle with the fraction of its face area in \(K_D\). Outside the exceptional stars that fraction is zero or one. The total exterior turn is \(2\pi\). Summing as above gives
+\begin{equation}\label{r:exact}
+       b N_D=|K_D|+\tfrac b2 p_D-\cost(K_D)+o(D),
+\end{equation}
+since \(p_D-q_D=o(D)\). This argument permits collinear boundary sites.
+
+\paragraph{Exterior rows.}
+Before completing to a covering of radius one, add the following sites for every integer \(j\ge1\). For odd \(j\) use the midpoints of short segments offset outwards by \(jb\) along their normals. For even \(j\) use the pins offset outwards by \(jb\) along the bisectors of their outward normals. At a collinear pin use the normal to the side. The result is locally finite, since every new site has distance \(jb\) from \(K_D\).
+
+For footpoints \(p,p'\) with unit outer normals \(n,n'\), the supporting inequalities imply
+\[
+          |p+un-p'-u'n'|^2\ge |p-p'|^2+(u-u')^2,\qquad u,u'\ge0 .
+\]
+For \(u'=0\) this also holds for any \(p'\in K_D\). A midpoint has distance \(d_a/2\ge1/2\) from either endpoint. Its squared distance from any other original site is at least \(1-d_a^2/4>1/4\) by averaging the squared distances to the endpoints. This proves separation between successive rows and from the old packing. Greater row differences are immediate. Within an even row use the same inequality. Within an odd row, at a turn \(\tau\) between consecutive short segments the separation projected on the bisector of their forward directions is at least
+\[
+                   \cos(\tau/2)+2jb\sin(\tau/2)\ge1 .
+\]
+Midpoints of nonadjacent segments are at distance at least \(2-o(1)\) if at bounded distance. In fact their shorter intervening arc has length at least two, and its tangent directions differ by \(o(1)\) by uniform convergence of the radial graphs and normals. The endpoints of any bounded chord have a common limit on the rescaled circle after taking a subsequence, so that this shorter arc lies in a vanishing angular interval. Thus the extension is separated for all large \(D\). We keep this single completion in all the comparisons.
+
+\subsection{Measures on the disk}
+
+For any dense sequence pass to weak limits
+\begin{equation}\label{r:measures}
+ \mu_D(S)=D^{-1}\cost(K_D\cap DS)\ \rightharpoonup\ \mu,\qquad
+ \sigma_D(S)=D^{-1}\strain(K_D\cap DS)\ \rightharpoonup\ \sigma .
+\end{equation}
+Both are finite positive measures carried by the closed limiting disk. Write \(W=d\mu_{\rm ac}/ds\) for the density with respect to arclength on \(\bd\), allowing singular mass also. We will have a lower bound on \(\mu(\Om)\), and use
+\[
+ \mu(\ol\Om)\ \ge\ \mu(\Om)+\int_{\bd}W\,ds.
+\]
+
+Throughout the argument lengths on the actual configuration are called physical lengths. A disk, band or point in limiting coordinates refers to its image under multiplication by \(D\) when used for physical counts. Lattice orientations are elements of \(\ddir=\RR/(\pi/3)\Z\), with the shorter angular distance. An affine unit triangular lattice is a rotated translate of \(\Lambda=\Z(1,0)+\Z(1/2,b)\).
+

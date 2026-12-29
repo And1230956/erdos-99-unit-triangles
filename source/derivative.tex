@@ -1,0 +1,226 @@
+\section{Eighth derivatives in the face test}\label{der:section}
+
+An edge of length two is the delicate case in Lemma~\ref{cal:face}.
+The two unit rays used to split it coalesce. We first combine them
+into a cosine series so that only polynomials in the half-length need
+to be differentiated. The program \texttt{derivative.py} computes
+bounds by sampling the separate ray functions with an explicit error
+for all the omitted frequencies.
+
+\subsection{Parameters and statement}
+Use the data and notation of Section~\ref{cal:section}. Put
+\(L=\pi/3,\ L/2\le\lambda\le L,\ 0\le x,y\le1,\ t\in\RR\) and
+\(R=1/(2\sin\lambda)\). The angles and the pairs of opposite angle
+and directed edge angle are
+\[
+ \begin{gathered}
+ A=\lambda+(L-\lambda)x,\qquad B=A+\tfrac32(L-A)y,\qquad C=\pi-A-B,\\
+ (\nu,\theta)\in\{(A,t+\pi-B),\ (B,t+\pi+A),\ (C,t)\}.
+ \end{gathered}
+\]
+For each pair put \(s=R\sin\nu,\ v=R\cos\nu\). The side length is
+\(r=2s\) and the midpoint relative to the circumcenter is
+\(-\ii v e^{\ii\theta}\). At fixed phases \(\xi,\eta\) consider
+\begin{equation}\label{der:face}
+ F=\sum_{(p,p')\in\partial T}\mathcal Q(p,p')
+      -M(2R^2\sin A\sin B\sin C-b/2),\qquad M=101/100 .
+\end{equation}
+For \(0\le i<16,\ 0\le j<8,\ 0\le k'<4\) use the closed cell
+\[
+ \lambda/\pi\in[(16+i)/96,(17+i)/96],\qquad
+ x\in[j/8,(j+1)/8],\qquad y\in[k'/4,(k'+1)/4].
+\]
+Let \(D_{aijk'}\) be the row for calibration \(a\) and this cell
+in \texttt{bounds.json} divided by \(10^6\). The columns are
+\(\lambda,x,y,t\), with angular derivatives in radians.
+
+\begin{lemma}[Pure partial bounds]\label{der:bound}
+On each such cell and for \(q\in\{\lambda,x,y,t\}\) we have
+\(\left|\partial_q^8 F\right|/8!\le (D_{aijk'})_q\) uniformly in
+\(t,\xi,\eta\), including the endpoints by continuity. The maxima over
+both calibrations and all cells, rounded up to integers, are
+\[
+ \begin{array}{rrrr}
+ \lambda & x & y & t\\ \hline
+ 8\,936\,484\,187\,380 & 1\,079\,926\,292 & 109\,959\,623 & 12\,455\,531 .
+ \end{array}
+\]
+\end{lemma}
+
+\subsection{Ray functions}
+Fix a wave \(K=e^{\ii\alpha}(k+\ell\zeta)\). Set \(g=|K|^2\),
+\(e^{\ii\beta}=(k+\ell\zeta)/\sqrt g,\ \gamma=\alpha+\beta\)
+and \(\kappa=h\sqrt g\). Thus \(g\in\{1,3,4,7\}\) and \(3<\kappa<10\).
+Write \(c_j=C_{K,j}-\ii S_{K,j}\), with indices from zero, so the
+real part after multiplication by \(e^{\ii\Phi_K}\) gives the wave.
+For a unit ray of angle \(\alpha+\psi\) define
+\[
+ \begin{aligned}
+ U(\psi)&=(3/\kappa)\cot(3\psi)\sin(\kappa\sin(\psi-\beta)),\\
+ V(\psi)&=\cos(\kappa\sin(\psi-\beta)),\\
+ A_*(\psi)&=(c_0+c_1(\cos6\psi-1)+c_2\sin6\psi)U(\psi).
+ \end{aligned}
+\]
+The apparent poles of \(U\) are removable by \eqref{cal:ray-eval}.
+For the first three entries of \eqref{cal:edge} the amplitude is
+\(A_*(\psi)V(\chi)+A_*(\chi)V(\psi)\) with
+\(\psi,\chi=\theta-\alpha\pm\arccos s\).
+Let \(a_m,v_n\) be the Fourier coefficients of \(A_*,V\), with
+basis \(e^{\ii m\psi}\). Only odd \(m\) and even \(n\) occur by
+translation through \(\pi\). Thus the amplitude is
+\begin{equation}\label{der:split}
+        2\sum_{m,n}a_m v_n e^{\ii(m+n)(\theta-\alpha)}
+                          T_{|m-n|}(s),
+ \qquad T_d(\cos u)=\cos(du).
+\end{equation}
+We justify all series operations below.
+
+\paragraph{The polynomial entries.}
+Put \(W_1=r(r^2-1)(r^2-3),\ W_2=W_1(2r^2-5)/3\).
+At \(r=2s\) their coefficient lists in \(T_1,T_3,T_5,T_7\) are
+\((2,2,2,0)\) and \((2,2,2/3,4/3)\) by expansion.
+For \(\epsilon=\pm1\) the coefficients of the modes
+\(e^{\ii\epsilon(\theta-\gamma)}\) and
+\(e^{3\ii\epsilon(\theta-\gamma)}\) for the remaining six entries are
+\[
+ \left(\frac{c_3-\ii\epsilon c_4}2+
+       \frac{c_5+\ii\epsilon c_6}4\right)W_1
+       +\frac{c_7-\ii\epsilon c_8}2 W_2,\qquad
+       \frac{c_5-\ii\epsilon c_6}4 W_1.
+\]
+This follows by writing \(x=\cos(\theta-\gamma),\
+y=\sin(\theta-\gamma)\) in the edge formula. The spin terms take
+the real part of \((g_{j,0}W_1+g_{j,1}W_2)e^{\ii(1+6j)\theta}\).
+After constant rotations have been absorbed, each term has the form
+\[
+      c\, e^{\ii f\theta}T_d(s)
+          \exp\big(\ii(k\xi+\ell\eta)-2\ii\kappa v\cos(\theta-\gamma)\big).
+\]
+For spin terms use \(g=0\) and omit the last factor.
+
+\subsection{Sampling error}
+For integers \(i,\sigma\ge0,\ i+\sigma\le8\), the moments we need
+in each class \(g\) are
+\[
+    \sum |c|\,|f|^i\max_{0\le s\le\rho}|T_d^{(\sigma)}(s)|/\sigma!
+           \qquad (1/2\le\rho\le1).
+\]
+For \(T_d\), the derivative at \(\cos u\) equals
+\(d\sin(du)/\sin u\), a nonnegative linear combination of Chebyshev
+polynomials by the geometric sum. The sum of its coefficients is \(d^2\)
+by evaluation at 1. Iteration bounds the \(\sigma\)-th derivative by
+\(d^{2\sigma}\). In particular each multiplier of \(|c|\) in the
+moments for \eqref{der:split} is at most \((1+|m|+|n|)^{16}\).
+
+In the variables \(e^{\ii\psi}, e^{\ii\chi}\) the ray product
+\(A_*(\psi)V(\chi)\) is holomorphic on the product of two punctured
+planes. Indeed the poles of the rational cotangent occur only at sixth
+roots of unity and cancel there. On either radius \(8\) or \(1/8\)
+we have \(|\cot(3\psi)|<2\),
+\(\kappa|\sin(\psi-\beta)|\le 10(8+1/8)/2<41\), and similarly
+for \(\chi\). Use \(e^{41}<10^{18}\) and
+\(|c_j|\le1\), giving \(2+2\cdot8^6<10^6\) as a bound on the factor
+multiplying \(U\). Cauchy's formula on the two circles chosen according
+to the signs of the indices gives
+\[
+               |a_m v_n|\le 10^{44}8^{-|m|-|n|}.
+\]
+This proves uniform absolute convergence with all the indicated
+derivatives, also at \(s=1\).
+
+Take \(N=100\), keeping \(|m|+|n|<N\). In place of \(a_m\) take
+\[
+ \widetilde a_m=\frac1{2N}\sum_{j=0}^{2N-1}
+         A_*(\psi_j)e^{-\ii m\psi_j},\qquad
+                 \psi_j=(2j+1)\pi/(2N),
+\]
+and likewise for \(v_n\). No sample is a pole. By orthogonality the
+product \(\widetilde a_m\widetilde v_n\) sums all coefficients with
+indices \(m+2Np,n+2Nq\), multiplied by \((-1)^{p+q}\).
+Every extra coefficient comes from outside the retained range, enters
+at most once, and its weight \((1+|m|+|n|)^{16}\) at the original
+index is at least the same weight at the retained index. Thus both the omitted terms and the errors in the
+retained terms cost at most twice the weighted tail. Including the
+factor two in \eqref{der:split} and the \(4r\) pairs of indices at
+sum of absolute values \(r\), the total cost in any moment, over
+all fifteen waves, is at most
+\[
+ 15\cdot16\cdot10^{44}\sum_{r\ge N}r(1+r)^{16}8^{-r}
+ \le 15\cdot32\cdot10^{44} N(1+N)^{16}8^{-N}<10^{-8}.
+\]
+The successive ratio \((1+1/r)(1+1/(r+1))^{16}/8\) decreases and is below \(1/2\) at \(N\). Add \(10^{-8}\)
+to every sampled moment in each nonzero class.
+
+\subsection{Enclosing the moments and composing the functions}
+For the retained degrees, enclose \(T_d^{(\sigma)}/\sigma!\) on the
+intervals of the grid \(\rho_j=1-(1-j/G)^2,\ G=160\).
+On each interval put \(s=(X+Zz)/Y,\ |z|\le1,\ Y=2G^2\), where
+\(X,Z\) are the sum and positive difference of the two endpoint
+numerators over \(G^2\). Compute
+\[
+ A_d(z)=Y^dT_d((X+Zz)/Y)=\sum_l a_l z^l
+\]
+from \(A_0=1,\ A_1=X+Zz,\ A_{d+1}=2(X+Zz)A_d-Y^2 A_{d-1}\).
+For \(1\le\sigma\le d\) use the bound
+\[
+       \frac{\sum_{l\ge\sigma}\binom l\sigma |a_l|}
+                    {Y^{d-\sigma}Z^\sigma}.
+\]
+Use one at order zero and zero above degree \(d\). Take the maximum
+from zero up to \(\rho\) rounded up to a grid point.
+Denote the resulting upper bounds on the moments, including the
+sampling error, by \(H_{i,\sigma,g}\).
+
+Fix one variable \(q\) and use series in its displacement \(z\)
+through degree eight. For one edge let \(u=\partial_q\nu\) and
+\(w=\partial_q\theta\). Both angles are affine in \(q\). The ranges
+of \(\nu,u,w\) follow by taking corners of the cell, since these
+expressions are affine separately in each parameter. Compute interval
+Taylor coefficients for \(R,s,v\) by reciprocals and products.
+For instance the \(j\)-th coefficient for \(\sin\nu\) is
+\(u^j\sin(\nu+j\pi/2)/j!\). Use the extrema of sine and cosine over
+the angle interval, and \(R\le1\). For \(\rho\) use the upper
+endpoint for \(s\), capped at one.
+
+A majorant is a polynomial whose coefficients bound the absolute
+values of the respective Taylor coefficients. Let \(\Delta s\) be a
+majorant of the increment of \(s\), with constant term zero.
+Before multiplication by the last phase factor, a majorant summed
+in absolute value in each class is
+\[
+              \sum_{i+\sigma\le8}
+     H_{i,\sigma,g}\frac{|w|^i z^i}{i!}(\Delta s)^\sigma .
+\]
+For the phase, take the series for \(v\) times \(e^{\ii w z}\).
+At each order sum the absolute bounds for terms involving even and
+odd powers of \(\ii\) separately, then use the Euclidean norm.
+This bounds the coefficients of \(v\cos(\theta-\gamma)\) since the
+constant rotation has norm one. Multiply by \(2\kappa\) and drop
+the constant to get a majorant \(J\) for the phase increment.
+The exponential factor is then bounded at each order \(j\) by
+\[
+        \sqrt{([z^j]\cosh J)^2+([z^j]\sinh J)^2}.
+\]
+Indeed even and odd powers of the real phase increment contribute
+to orthogonal components. Multiply these bounds as series with
+the amplitude majorant, truncating after degree eight, and add
+over the classes and edges.
+
+For the area term use
+\(2R^2\sin A\sin B\sin C=(R^2/2)\sum_{\nu=A,B,C}\sin(2\nu)\)
+with multiplicity. For each edge multiply the majorant of \(R^2\)
+by the series with coefficients \((2|u|)^j/j!\) and by \(101/200\).
+The constant term added in \eqref{der:face} has zero eighth derivative.
+This finishes the estimate.
+
+\paragraph{Implementation.}
+The program uses integers in units of \(10^{-65}\), with floor and
+ceiling division and integer square roots. Complex intervals are
+rectangles. Nonnegative bounds round up. Use Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) with sixty terms and the
+first omitted term in each series. For sine and cosine at arguments
+of magnitude at most ten use degrees 135 and 134, respectively,
+with one unit of widening since \(10^j/j!<10^{-65}\) for
+\(j=136,137\). Run \texttt{python3 -B derivative.py} in
+\texttt{check}. The resulting file \texttt{regenerated.json}
+agrees with \texttt{bounds.json}, giving Lemma~\ref{der:bound}.\hfill\(\square\)

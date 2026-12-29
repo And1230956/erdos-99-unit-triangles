@@ -1,0 +1,108 @@
+% Build with latexmk -pdf -interaction=nonstopmode -halt-on-error recovery.tex
+\documentclass[11pt,a4paper]{article}
+% The default pdfTeX trailer ID depends on the absolute output path.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=25mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype,enumitem,fancyhdr,booktabs,needspace}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{172D41}
+\definecolor{deep}{HTML}{0A6266}
+\definecolor{rust}{HTML}{9A481A}
+\definecolor{cool}{HTML}{48667D}
+\definecolor{mist}{HTML}{E7F2F1}
+\hypersetup{pdftitle={Many vertex-disjoint unit triangles in minimum-diameter planar packings},pdfauthor={Andrew Ye},pdfsubject={A proposed quantitative strengthening of Erdos Problem 99},pdfkeywords={discrete geometry, minimum diameter, unit triangles, planar packings},colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,bookmarksnumbered=true}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{cool}\scshape Erd\H{o}s problem 99 \enspace$\cdot$\enspace Disjoint unit triangles}
+\fancyhead[R]{\footnotesize\color{cool}Revised draft \enspace/\enspace 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{cool}\nouppercase{\leftmark}}
+\fancyfoot[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{deep}\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{deep}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .4ex minus .2ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.75ex plus .3ex minus .2ex}{.6ex}
+\setlist{leftmargin=*,topsep=4pt,itemsep=2pt,parsep=1pt}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\parindent}{1.2em}
+\linespread{1.04}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=7000 \clubpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\partial\Omega}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Arg}{\operatorname{arg}}
+\newcommand{\ol}{\overline}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ddir}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\strain}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\MMMM}{\mathcal M}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\chr}{\mathbf1}
+\newcommand{\rg}{g_{\rm int}}
+\newcommand{\hloss}{l_{\rm pin}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\begin{document}
+\input{opening}
+\input{geometry}
+\input{fit}
+\input{labels}
+\input{plateau}
+\input{calibration}
+\input{interior}
+\input{caps}
+\input{extraction}
+\input{cones}
+\input{walls}
+\input{template}
+\input{free-motifs}
+\input{comparison}
+\input{retained}
+\input{uniform}
+\input{free}
+\input{copy}
+\input{conclusion}
+\appendix
+\input{derivative}
+\input{interpolation}
+\input{rim-body}
+\input{stability}
+\input{spread}
+\input{references}
+\end{document}

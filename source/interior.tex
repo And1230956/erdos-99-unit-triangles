@@ -1,0 +1,29 @@
+\section{The cost of the interior interfaces}\label{r:interior}
+
+From now on use the constants
+\[
+            \rg=.2067,\qquad \hloss=.2148.
+\]
+They stand for a bound per unit length of a change of orientation and a bound per unit of horizontal projection at a horizontal crystal, respectively.
+
+\begin{lemma}\label{r:bulk}
+For the limits and labels of Sections~\ref{r:geom} and~\ref{r:labels},
+\[
+                      \mu(\Om)\ge\rg I .
+\]
+\end{lemma}
+\begin{proof}
+Fix a typical point \(z\) of the interface set \(S\) of Proposition~\ref{r:partition}, with distinct labels \(i,j\) on the two sides. Let \(v\) be a unit tangent and \(w\) the positive quarter turn of \(v\). Denote the density of \(\mu\) relative to length on \(S\) here by \(m_z\). For fixed \(0<\epsilon<1\) consider
+\[
+  P_R=\{Dz+s v+t w:-R/2\le s\le R/2,\ |t|\le2\epsilon R\},
+                       \qquad R=rD .
+\]
+In the iterated limit \(D\to\infty,\ r\downarrow0\), the cost of this parallelogram divided by \(R\) tends to \(m_z\). Indeed the tangent measure described in Section~\ref{r:labels} gives zero mass to the boundary of the unit-scale rectangle. The closed and open versions give the same limiting bound even if some intermediate rectangles have sides charged by \(\mu\).
+
+The two outer bands have fits to lattices of the prescribed orientations by Proposition~\ref{r:partition}. For each fixed \(r\), \eqref{r:separate} gives
+\[
+            rD\,|\sin(3(\alpha_{i,D}-\alpha_{j,D}))|\to\infty .
+\]
+Thus one may take a diagonal sequence realizing the above limits, with this quantity still tending to infinity. By Lemma~\ref{cal:rectangle} and the choice of axis in Lemma~\ref{cal:wall}, \(m_z\ge\rg-O(\epsilon)\). Let \(\epsilon\downarrow0\) and integrate over \(S\), whose length is \(I\).
+\end{proof}
+

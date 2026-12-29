@@ -1,0 +1,139 @@
+\section{A disk comparison by polar slicing}\label{disk:comparison}
+
+Partition the open unit disk into finitely or countably many measurable sets
+\(E_i\) with finite sum of relative perimeters. Let \(S\) be the union
+of their interior reduced boundaries, of length
+\(I=\tfrac12\sum_i\operatorname{Per}(E_i\,|\,\mathbb D)\).
+As in Section~\ref{r:labels}, almost every point of \(S\) separates two
+labels. Denote the boundary trace label at angle \(\theta\) by
+\(i(\theta)\). The angular parameter may have any fixed offset.
+
+\begin{lemma}[Retaining a longest trace]\label{disk:result}
+Let \(F\) be a measurable \(\pi/3\)-periodic function with
+\(0\le F\le.412\) almost everywhere. For arbitrary angles \(a_i\), possibly repeated,
+put \(F_i(\theta)=F(\theta-a_i)\). Suppose that \(W\) is integrable and
+\(W(\theta)\ge\max\{.2148,bF_{i(\theta)}(\theta)\}\)
+almost everywhere, where \(b=\sqrt3/2\).
+Choose any label \(j\) whose trace has largest length. Then
+\begin{equation}\label{disk:goal}
+  \int_{\{i(\theta)\ne j\}}\big(F_j(\theta)-W(\theta)\big)\dd\theta
+               \le .2063 I .
+\end{equation}
+On a disk of any radius the same inequality holds with boundary
+arclength on the left.
+\end{lemma}
+
+\begin{proof}
+Write \(d=.0552\), \(H=.142\) and
+\[
+ h=(F-.2148-d)_+,\qquad h_i(\theta)=h(\theta-a_i).
+\]
+Modify \(F\) on a null set if necessary so \(0\le h\le H\) everywhere.
+There are only countably many shifts. Since \((1-b)\cdot .412<d\),
+\(W\ge .2148+h_{i(\theta)}\). Also \(F_j\le .2148+d+h_j\).
+Let \(B\) be the length of the trace outside \(j\), and \(\bar h\)
+the period average of \(h\). A longest trace exists since the lengths
+sum to \(2\pi\). The left side of \eqref{disk:goal} is at most
+\begin{equation}\label{disk:split}
+ d B+\int_0^{2\pi}\big(\bar h-h_{i(\theta)}(\theta)\big)\dd\theta .
+\end{equation}
+Indeed \(h_j-h_{i(\theta)}\) vanishes on the retained trace and
+\(h_j\) integrates to \(2\pi\bar h\). We estimate the two terms
+using different ranges of radii.
+
+\paragraph{Slicing and traces.}
+Write \(r=|x|\) and \(n_r,n_\theta\) for components of a unit normal to
+\(S\) in the radial and angular directions. Let \(J(r)\) count changes
+of label along the circle of radius \(r\). Let \(N(r)\) be the integral
+over \(\theta\) of the number of changes on the radial interval
+\((r,1)\). For \(w\ge0\) integrable and \(A(r)=\int_0^r w(t)\dd t\),
+\begin{equation}\label{disk:slice}
+ \int_0^1 w J\dd r=\int_S w(r)|n_\theta|\dd s,\qquad
+ \int_0^1 w N\dd r=\int_S \frac{A(r)}r|n_r|\dd s .
+\end{equation}
+Here \(ds\) is length on \(S\), and \(w\) may be chosen Borel.
+To see this, use one-dimensional slicing of functions of bounded
+variation \cite[Ch.~3]{bv} on annuli in polar coordinates. For each
+indicator, its radial and angular distributional derivatives with
+respect to \(dr\,d\theta\) are the corresponding normal components
+times \(ds/r\) and \(ds\), up to sign, on its reduced boundary.
+Indeed the test vector fields in the plane are the scalar test function
+times \(e_r/r\) and \(e_\theta\), respectively, and both multipliers
+are divergence free. Use the angle circle to count all jumps. Sum the
+slice variations, divide by two since a change involves two indicators,
+and exhaust the disk away from the origin. For the second identity
+interchange the integrations, since a jump at radius \(r\) counts
+for all smaller starting radii.
+
+In particular almost every circle and almost every ray restricted to
+\(1/2<r<1\) have finite summed variation. On each such slice only
+finitely many indicators can change, and they are step functions up
+to null sets. The final label along a ray is the relative area trace
+at almost every angle. Indeed for each label and integer \(m\ge2\),
+almost every angle with that label constant almost everywhere on
+\(1-1/m<r<1\) is a density point of this set of angles.
+A disk of radius \(\epsilon<1/m\) about the corresponding boundary
+point sees only angles within \(2\epsilon\), so the other labels
+inside the unit disk occupy area \(o(\epsilon^2)\) there.
+
+\paragraph{Length outside the chosen trace.}
+On a typical circle of radius \(r\), denote the label by \(i_r(\theta)\),
+counting labels up to angular null sets. For almost every \((r,\theta)\)
+this agrees with the radial slice there by Fubini.
+A label occupying the largest angle there misses at most
+\((\pi/2)J(r)\) in angular measure. Indeed if \(k\ge2\) labels occur,
+the missed angle is at most \(2\pi(1-1/k)\le \pi k/2\), and
+\(J(r)\ge k\). For one label the missed angle is zero.
+The difference between this circle and the boundary trace has
+angular measure at most \(N(r)\). The choice of \(j\) thus gives
+\[
+       B\le N(r)+\tfrac\pi2 J(r).
+\]
+Average with weight \(2\mathbf1_{(0,1/2)}\) in \eqref{disk:slice}.
+
+\paragraph{The periodic part.}
+An absolutely continuous periodic primitive of \(\bar h-h\) has oscillation at most
+\(H\pi/12\). In fact, for an interval of length \(s\) in a period
+of length \(P=\pi/3\), the difference of its average from the
+period average is at most \(H(P-s)/P\). Multiply by \(s\).
+Consequently
+\[
+ \int_0^{2\pi}\big(\bar h-h_{i(\theta)}(\theta)\big)\dd\theta
+           \le H N(r)+\tfrac{\pi H}{12}J(r).
+\]
+Replacing \(i\) by \(i_r\) costs at most the first term. Integrating
+the derivative of the corresponding translate of this primitive
+on each arc then leaves differences of its values at the jumps, giving the second.
+Average now with weight \(\phi'\), where \(\phi(0)=0\) and
+\[
+ \phi'(r)=
+ \begin{cases}
+  0&0<r<1/2,\\
+  19/8&1/2<r<3/4,\\
+  13/8&3/4<r<1 .
+ \end{cases}
+ \qquad\text{Thus }\phi(3/4)=19/32,\quad\phi(1)=1 .
+\]
+
+\paragraph{Combining the estimates.}
+By \eqref{disk:slice}, the bound on \eqref{disk:split} is
+\(\int_S(u|n_r|+v|n_\theta|)\dd s\), where
+\[
+  u=\frac{d\min\{2r,1\}+H\phi(r)}r,\qquad
+  v=\pi d\mathbf1_{(0,1/2)}(r)+\frac{\pi H}{12}\phi'(r).
+\]
+At the two dividing radii the angular component of the normal vanishes
+for length-almost every point of \(S\) there, also by \eqref{disk:slice}.
+On each interval \(v\) is constant and \(u\) is nondecreasing,
+as seen from the affine numerator. The three right-end limits of
+\((u,v)\) are
+\[
+ \left(2d,\pi d\right),\qquad
+ \left(\tfrac43(d+19H/32),19\pi H/96\right),\qquad
+ \left(d+H,13\pi H/96\right).
+\]
+All have Euclidean norm below \(.2063\), using \(\pi<22/7\).
+Cauchy--Schwarz gives \eqref{disk:goal}, and scaling proves the
+last assertion.
+\end{proof}
+

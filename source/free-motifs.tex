@@ -1,0 +1,121 @@
+\section{A uniform gain at a free boundary}\label{free:motifs}
+
+Use the triangular lattice
+\[
+ \Lambda=\{(u/2,bw)\colon u,w\in\mathbb Z,\ u\equiv w\pmod 2\},
+ \qquad b=\sqrt3/2.
+\]
+A straight line is aperiodic if it is parallel to no nonzero lattice vector.
+
+\begin{lemma}\label{free:profile}
+Clip any translate of \(\Lambda\) to a closed half-plane with aperiodic
+boundary. Along a segment of length \(L\) on this line one can increase
+the count times \(b\) by at least
+\[
+                           .0211 L-o(L).
+\]
+All changes are in the half-plane, within bounded depth, with any fixed
+clearance at the two ends. The resulting set is separated. The estimate
+is uniform in translation for each fixed direction.
+\end{lemma}
+
+\begin{proof}
+By the symmetries of \(\Lambda\), including a half-turn to select the
+retained side, we can take the half-plane to be
+\[
+       h(x,y)=\tau x-y\ge a_0,\qquad 0\le\tau\le1/\sqrt3 .
+\]
+For each slope we use just one of 23 finite sets \(P\) of rational
+points. At a suitable origin \(z\) of the translated lattice, insert
+\(z+P\) and delete any retained old sites at distance less than one
+from this set. We will gain at least one site at each such origin.
+The origin itself need not be on the retained side.
+
+\paragraph{Certificate.}
+Put \(M=30000,\ S=10^8\). The rows of \texttt{free-edits.json}
+are \((a,t,W,j,SP)\) with all entries integral, the last field a
+list of coordinate pairs. Each row covers the closed interval
+\([a/M,t/M]\) of slopes. The intervals abut and cover
+\([0,17321/30000]\), which includes all slopes needed.
+On the interval put
+\[
+ \delta=W/(MS),\qquad e(\tau)=\min_{p\in P}h(p),\qquad d(z)=a_0-h(z).
+\]
+An origin is eligible if
+\begin{equation}\label{free:eligible}
+                  e(\tau)-\delta<d(z)<e(\tau).
+\end{equation}
+The following four tests suffice.
+\begin{enumerate}
+\item The \(m=\#P\) points of \(P\) have pairwise distances at least one.
+\item Among \(v\in\Lambda\) at distance less than one from \(P\),
+at most \(m-1\) satisfy \(h(v)>e(\tau)-\delta\) at either endpoint
+of the interval, counting the union.
+\item Among nonzero \(v\in\Lambda\) with
+\(\operatorname{dist}(P,v+P)<1\), at most \(j\) up to sign have
+\(h(v)\in(-\delta,\delta)\) somewhere on this interval.
+\item \(W^2\ge (2110000(j+1))^2(M^2+t^2)\).
+\end{enumerate}
+Here \(W>0\) and \(j\ge0\). Test 2 works throughout the interval
+since \(h(v)-e(\tau)\) is the maximum of finitely many affine
+functions of \(\tau\), hence convex. Indeed every deleted old site
+\(z+v\) needs \(h(v)\ge d(z)>e(\tau)-\delta\), while every inserted
+point \(z+p\) is inside by \(h(p)>d(z)\).
+
+\paragraph{Making the replacements simultaneously.}
+Restrict the eligible origins to those projecting on the length-\(L\)
+segment, omitting a bounded length at either end sufficient for all
+changes and the required clearances. In fact \(\max_{p\in P}|p|<9\),
+\(\operatorname{diam}P<11\) and \(\delta<.068\) in every row.
+An inserted point has depth at most \(\operatorname{diam}P+\delta\),
+and a deletion extends less than one farther. Ten extra units at
+either end suffice. By \eqref{panel:count} in coordinates along
+and normal to the line, the number of eligible origins is
+\[
+                   \frac{\delta L}{b\sqrt{1+\tau^2}}+o(L).
+\]
+If \(z,z+v\) are both eligible then \(|h(v)|<\delta\), by
+\(d(z+v)=d(z)-h(v)\). Join two origins when their insertions would
+conflict. In lexicographic order each origin has at most \(j\) preceding
+neighbors, at most one per opposite pair in test 3. Greedily color this
+finite graph with \(j+1\) colors and use the largest class. Insertions
+are now compatible, and counting an old site for deletion more than once
+only understates the gain. The gain times \(b\) per unit length, up to
+\(o(1)\), is at least
+\[
+        \frac{\delta}{(j+1)\sqrt{1+\tau^2}}
+       \ge\frac{W}{S(j+1)\sqrt{M^2+t^2}}\ge .0211 .
+\]
+
+\paragraph{Checking the rows.}
+The integer verifier \texttt{check/free-check.py} checks all four tests
+for the 23 rows, with 239 points in total. To test distances from offsets
+to \(P\) or \(P-P\), it suffices to enumerate matching parities with
+\[
+ |u|\le2+\lfloor4\max_{p\in P}|p_x|\rfloor,\qquad
+ |w|\le2+\lfloor4\max_{p\in P}|p_y|\rfloor,
+\]
+since \(b>1/2\) and a coordinate of a difference is bounded by twice
+the corresponding maximum. In test 3 the range of \(h(v)\) is given
+by its two endpoint values. After clearing positive denominators,
+all comparisons reduce to signs of \(x+y\sqrt3\) for integers \(x,y\).
+For opposite signs compare \(x^2\) with \(3y^2\).
+\end{proof}
+
+\input{example}
+\Needspace{9\baselineskip}
+
+\begin{corollary}\label{free:upper}
+For every irrational \(\beta\), \(V(\beta)\le b/2-.0211<.412\).
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{free:profile} in the coordinates of
+Section~\ref{panel:section}, with a translate \(B_*\) of \(L_\beta\)
+above height zero. The line has direction \(-\beta\) in lattice
+coordinates. Take \(T=16\), more than two units beyond all changes.
+The initial count times \(b\) in \((0,M)\times[0,T]\) is
+\(TM+o(M)\) by \eqref{panel:count}. The modified set \(Y\) in this
+rectangle has \(b\#Y\ge (T+.0211)M-o(M)\), uniformly in the
+translation, and its top two units are unchanged. Apply
+Lemma~\ref{panel:flat}.
+\end{proof}

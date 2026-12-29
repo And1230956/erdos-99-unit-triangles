@@ -1,0 +1,66 @@
+\section{Only a single interior label could remain}\label{r:uniform}
+Use Lemma~\ref{disk:result} on \(\Om\), offsetting the angular parameter by \(\pi/2\) so that it is the counterclockwise tangent angle.
+The hypotheses hold by Lemma~\ref{r:boundary} and Corollary~\ref{free:upper}, with \(F=V\).
+Select a label with longest trace. Combining \eqref{disk:goal}
+with \eqref{r:compared} for that label gives
+\[
+                         .2067 I\le .2063 I.
+\]
+Thus \(I=0\). Every indicator of the partition has distributional gradient zero in the connected disk, so one label occupies almost all of it. Its trace is that same label almost everywhere.
+
+Let \(\alpha\) be the limiting orientation of this label. The integral on
+the right of \eqref{r:compared} is now zero. The second term on the left
+therefore gives the pointwise comparison
+\begin{equation}\label{r:envelope}
+           W(z)\le V(\alpha-\theta(z))\le .412
+             \qquad\text{for almost every }z\in\bd .
+\end{equation}
+As \(z\) moves around the circle, \(\alpha-\theta(z)\) takes all relative
+angles. Choose typical points \(z_j\) at irrational relative angles
+\(\beta_j=\alpha-\theta(z_j)\to B=\pi/6\) with \(W(z_j)\to W\).
+Take the second cap limit of Section~\ref{t:cap}. Its end orientations
+are \(A\) and \(B\), and
+\begin{equation}\label{r:approach}
+   \hloss\le W\le
+   \limsup_{\substack{\beta\to B\\\beta\ {\rm irrational}}} V(\beta)
+        \le .412 < 2\rg .
+\end{equation}
+The lower bound is from Lemma~\ref{r:flowbound}. We can now work with a
+straight free boundary independently of the original caps.
+
+\subsection{Where the strict improvement comes from}
+Measure the occupied area in units of \(b\) per site. A straight free surface that follows a complete horizontal unit row earns an excess \(b/2\) per unit length relative to bulk area. We subtract all transition losses from this allowance. Set
+\begin{equation}\label{t:constants}
+  c=b/2-1/4,\qquad
+  G(v)=v-(v-c)^2 .
+\end{equation}
+In the \(B\) lattice successive rows are \(1/2\) apart with horizontal period \(2b\). Clipping at a wall a distance \(t\in[0,1/2)\) below its first row has loss \(c+t\). The next step compares this loss to the cost \(v\) of inserting a transition to horizontal unit rows.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.92]
+\pgfmathsetmacro{\bb}{sqrt(3)/2}
+\foreach \X/\tk/\titl in {0/.07/{Close first row},7.15/.39/{Distant first row}}{
+\begin{scope}[shift={(\X,0)}]
+\draw[fill=mist,draw=none] (-.4,0) rectangle (5.9,2.8);
+\begin{scope}
+\clip (-.4,0) rectangle (5.9,2.8);
+\foreach \k in {-1,0,...,5}{
+ \foreach \j in {0,1,2,3,4,5,6}{
+  \pgfmathsetmacro{\xx}{(2*\k+mod(\j,2))*\bb}
+  \pgfmathsetmacro{\yy}{\tk+.5*\j}
+  \draw[thin,cool!40] (\xx,\yy)--++(\bb,.5) (\xx,\yy)--++(-\bb,.5) (\xx,\yy)--++(0,1);
+ }}
+\foreach \k in {-1,0,...,5}{
+ \foreach \j in {0,1,2,3,4,5,6}{
+  \fill[deep] ({(2*\k+mod(\j,2))*\bb},{\tk+.5*\j}) circle(1.7pt);
+ }}
+\end{scope}
+\draw[very thick,ink] (-.4,0)--(5.9,0);
+\draw[rust,semithick] (5.2,\tk)--(6.15,\tk) (5.9,0)--(6.15,0);
+\node[rust,right] at (6.07,\tk/2) {\(t\)};
+\node[font=\footnotesize\bfseries,color=ink] at (2.75,-.4) {\titl};
+\end{scope}}
+\end{tikzpicture}
+\caption{The tilted lattice at two phases of the same straight wall. The comparison keeps the clipped lattice at small \(t\) and can install a transition to a horizontal row at larger \(t\).}
+\end{figure}

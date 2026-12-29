@@ -1,0 +1,71 @@
+\section{Conclusion}\label{r:end}
+\begin{proof}[Completion of the proof of Theorem~\ref{r:rim}]
+In the second cap limit of Section~\ref{r:uniform}, we have
+\(W<2\rg\) by \eqref{r:approach}. Lemma~\ref{r:flowbound} gives
+direct walls with
+\[
+            c < .2148\le w_*(B)\le W\le .412<c+1/2 .
+\]
+Select such walls satisfying Lemma~\ref{t:cone} with costs tending
+to this infimum. Lemma~\ref{t:copyl} makes their costs attainable.
+Apply Lemma~\ref{t:comp} to these costs, eventually in
+\([c,c+1/2]\), and take the limit. By \eqref{r:approach},
+\[
+ W\le\limsup_{\substack{\beta\to B\\\beta\ {\rm irrational}}} V(\beta)
+     \le w_*(B)-(w_*(B)-c)^2<w_*(B)\le W .
+\]
+The strict gap here is at least \((.2148-c)^2>.00101\).
+This contradiction rules out sequences with both deficits \(o(D)\),
+proving the boundary deficit bound.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{r:main}]
+If the conclusion failed we could take \(n\to\infty\) and minimizers \(X\) with \(m(X)/\sqrt n\to0\). Since the disks of radius \(1/2\) at the sites have disjoint interiors, \(D_n\ge(\sqrt n-1)/2\). A square grid gives \(D_n=O(\sqrt n)\). Thus \(m(X)=o(D_n)\). Theorem~\ref{rim:reduction} gives \(\pi D_n-q(X)=o(D_n)\), while Lemma~\ref{r:plateau-lemma} gives \(0\le C(D_n)-n\le C(D_n)-C_<(D_n)=o(D_n)\). This contradicts Theorem~\ref{r:rim}.
+\end{proof}
+
+\subsection*{Where strictness enters}
+The two finite calculations enter different estimates for limiting costs per unit length.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.27\linewidth}p{.305\linewidth}p{.34\linewidth}@{}}
+\toprule
+\textbf{Step} & \textbf{Bounds used} & \textbf{Effect}\\
+\midrule
+Orientation changes \newline Lemmas~\ref{cal:face} and~\ref{cal:wall} &
+\(\rg=.2067\), \(\hloss=.2148\) &
+Lower bounds from the local face estimate of Appendices~\ref{der:section} and~\ref{r:verify}.\\
+Straight free boundary \newline Corollary~\ref{free:upper} &
+\(b/2-.0211<.412\) &
+The finite exchanges bound \(V\) at irrational angles.\\
+Longest boundary trace \newline Lemma~\ref{disk:result} &
+\(\rg-.2063=.0004\) &
+Any positive interface length costs more than the comparison allows.\\
+Approach to \(\pi/6\) \newline Equation~\eqref{r:approach} &
+\(2\rg-.412=.0014\) &
+There must be a direct transition with cost arbitrarily close to the infimum.\\
+Choice of first row \newline Lemma~\ref{t:comp} &
+\((\hloss-c)^2>.00101\) &
+Averaging over row heights strictly improves that infimum.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scope of the constants.}
+These gaps do not give a threshold \(n_0\). The fit partition,
+the measures of area loss and the distributions of paths in
+Appendix~\ref{rim:section} are all obtained by passage to subsequences.
+The comparisons first choose a tolerance, then microscopic lengths
+and macroscopic arcs, and finally take the diameter sufficiently
+large for those choices. We have no uniform rate for these steps.
+
+\paragraph{From existence to a lower bound.}
+Clinton's formal theorem \cite{clinton99} gives \(m(X)\ge1\). Removing one triangle does not give an iteration, since the remaining points need not minimize diameter at their new cardinality. Section 1.3.1 of Clinton's written proof assigns weight \(\ell-4\) to a non-pocket cell with \(\ell\) unit sides. Triangle-freeness makes this weight nonnegative. A triangular cell would contribute \(-1\).
+
+The selected contact graph of Appendix~\ref{rim:section} may contain triangular faces. By the count in Section~\ref{sec:aim}, their number satisfies \(t_3\le T(X)\le18m(X)\). We retain \(t_3\) in \eqref{rim:eq:euler} and \eqref{rim:eq:slack} and control its effect when \(m(X)=o(D)\).
+
+\paragraph{Local minima.}
+Corollary~\ref{rim:stable} bounds the number of sites in a thin boundary layer for all packings in its diameter range. The triangle count requires local minimality, since a small dilation of a global minimizer destroys all exact unit distances. Lemma~\ref{sp:content} gives the covering estimate behind Theorem~\ref{sp:theorem}.
+
+\paragraph{Status and provenance.}
+This revision of the 20 December 2026 draft cites Clinton's existence theorem. OpenAI Codex generated the main mathematical arguments, manuscript text and verification programs. Earlier explorations used the OpenAI Responses API. The supplement contains numerical certificates and Lean checks of finite arithmetic. The quantitative argument has not been fully formalized and awaits independent scrutiny.
+\clearpage

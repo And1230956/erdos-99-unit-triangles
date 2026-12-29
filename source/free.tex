@@ -1,0 +1,104 @@
+\section{A straight boundary can choose between two fillings}\label{t:free}
+\paragraph{Transition convention.}
+Call \(v\) attainable if for every \(\epsilon>0\) the following construction is available. One may prescribe independently a lower affine lattice of orientation \(A\) and an upper affine lattice of orientation \(B\). There is a separated packing in the whole plane that agrees with the two lattices respectively below and above a horizontal band of bounded thickness. We may prescribe the bottom of the band. For complete rows \(y=y_0,y_1\) below and above this band, respectively, at least ten units away, put \(H'=y_1-y_0\). On every horizontal interval of length \(M\), the count \(N\) between the rows, inclusive, satisfies
+\begin{equation}\label{t:template}
+     bN\ \ge\ (H'+b/2+1/4-v-\epsilon)M -O_{\epsilon,v,H'}(1).
+\end{equation}
+The required band thickness is uniform over all translations of the two lattices. The error is also uniform over translations for bounded \(H'\), and may depend on the chosen construction.
+
+
+\begin{lemma}[Phase selection]\label{t:comp}
+If \(c\le v\le c+1/2\) is attainable, then
+\[
+       \limsup_{\substack{\beta\to B\\\beta\ {\rm irrational}}}
+               V(\beta)\le G(v)=v-(v-c)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Fix \(0<\eta<1/10\) and use the transition at tolerance \(\eta\)
+with band bottom at height 12. Choose a fixed integer \(J\) so large
+that height \(J/2-1\) is at least ten units above the band. Set
+\(T=J/2+10\). Take a large block length \(P\), to be chosen after \(J\).
+Consider any translate of \(L_\beta\), with \(\beta=B+a\) irrational
+and \(0<|a|\) sufficiently small depending on these choices.
+By \eqref{panel:count}, its count times \(b\) in
+\((0,M)\times[0,T]\) is \(TM+o(M)\), uniformly in translation for
+this fixed angle. We construct a set \(Y\) for Lemma~\ref{panel:flat}
+by improving the count in selected blocks, leaving the top two units
+unchanged.
+
+\paragraph{A single block.}
+Write the row equations as
+\[
+               y\cos a-x\sin a\in\lambda+\tfrac12\Z .
+\]
+In a block of length \(P\) centered at \(x_0\), put
+\(t=\lambda+x_0\sin a\bmod 1/2\), with \(0\le t<1/2\).
+After rotating by \(-a\) about \((x_0,0)\), the rows have heights
+\(t+j/2\), \(j\in\Z\). Skip the block if \(t\notin[\eta,1/2-\eta]\).
+In the other blocks the first \(J+1\) rows of the clipped lattice
+are those with \(0\le j\le J\). Indeed on the block their heights are
+\[
+             y=(x-x_0)\tan a+(t+j/2)/\cos a .
+\]
+Take \(|a|\) small enough that rotation moves points in the block
+enlarged by two units by less than \(\eta^2/100\), for instance by
+imposing \(|a|(P+T+10)<\eta^2/100\). The row below
+\(j=0\) stays below zero throughout.
+
+Remove those \(J+1\) rows in the block. The removed count times \(b\)
+is at most \((J+1)P/2+O_J(1)\), since the projected spacing in each
+row is \(2b\cos a\) and \(P(1/\cos a-1)<1\) for sufficiently
+small \(|a|\). Insert the transition of \eqref{t:template} between
+the terminal rows \(y_0=0\) and \(y_1=t+J/2-\eta\), inclusive.
+Use any \(A\) lattice with a row at zero. The prescribed \(B\) lattice
+is the rotated lattice just described translated down by \(\eta\).
+Omit insertions within two units of the block ends at cost \(O_J(1)\).
+This prevents conflicts with other blocks or the unchanged ends.
+
+Within the block any possible conflict with a retained site involves
+an inserted site in the upper terminal lattice. Undo the downward shift
+of the insertion and rotate the retained site by \(-a\) about \((x_0,0)\).
+These are distinct sites of the same lattice, the retained site on a
+strictly higher row. The downward shift increases the squared distance
+to at least \(1+\eta^2\), and the rotation error of less than
+\(\eta^2/100\) preserves separation. We may use this change or keep
+the original sites. By \eqref{t:template}, the gain times \(b\) is
+therefore at least
+\[
+          P(t+c-v-2\eta)_+-O_{\eta,v,J}(1)
+\]
+on each unskipped block.
+
+\paragraph{Averaging the start position.}
+Use consecutive whole blocks in \((0,M)\) with a common offset uniform
+on \([0,P)\) for \(M\ge P\), leaving the two ends unchanged. Use half-open blocks
+to assign any sites on their common edges. For any bounded Riemann
+integrable phase function \(f\), the expected sum of \(P f(t)\)
+over the blocks is exactly
+\[
+    \int_{P/2}^{M-P/2}
+          f\big((\lambda+x\sin a)\bmod 1/2\big)\dd x .
+\]
+For fixed \(a\ne0\) this divided by \(M\) differs from
+\(2\int_0^{1/2}f(t)\dd t\) by at most
+\(O(\|f\|_\infty(P+1/|\sin a|)/M)\) uniformly in \(\lambda\),
+by periodicity.
+Apply this to the explicit gain bound, set to zero on skipped
+phases. Some offset thus yields
+\[
+ \frac{b\#Y}{M}\ge
+       T+2\int_0^{1/2}(t+c-v)_+\dd t
+         -O(\eta)-O_{\eta,v,J}(1/P)-o(1).
+\]
+Only the explicit bound has been averaged, so no measurable choice
+of transition packings is needed. The integral with its factor two is
+\((1/2+c-v)^2=b/2-G(v)\). Given \(\epsilon>0\), choose \(\eta\) small, then \(J,T\),
+then \(P\) large enough that the two explicit error terms together
+are smaller than \(\epsilon\). Finally choose the neighborhood of \(B\).
+For each fixed irrational angle in it, letting \(M\to\infty\) gives
+the hypothesis of Lemma~\ref{panel:flat} with \(u=G(v)+\epsilon\),
+using this same \(T\) for every tolerance in that lemma.
+Thus \(V(\beta)\le G(v)+\epsilon\) throughout the irrational part
+of this neighborhood, as required.
+\end{proof}

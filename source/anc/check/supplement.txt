@@ -1,0 +1,46 @@
+Local execution, 20 December 2026 (Asia/Shanghai)
+Command from the root of the archive
+    sh check/audit/run.sh
+Exit status 0. Output follows.
+
+Bernstein majorants passed.
+Free boundary passed. 23 intervals, 239 points, gain at least 0.0211.
+Alternate free-boundary check passed for all 23 closed intervals.
+Minimum local gain 1 and maximum number of competing pairs 2
+Section 13. All assertions in the last interval and the two-for-one example passed.
+The wall and disk thresholds passed. The interface constants differ by 1/2500.
+Section 19. The final strict gain exceeds 0.00101.
+Passed 3468 pole derivative comparisons (orders 0 to 16), maximum widths [7.929188572597229e-55, 3.9253408775233804e-57]
+Passed 160590 groups of Fourier modes, including a weighted comparison of Bessel and sampled amplitudes
+Matched all 72000 Chebyshev bounds up to degree 99, prepared 148320 supplementary bounds
+Verified 32/512 boxes, 0/256 rounded entries identical
+Verified 64/512 boxes, 0/512 rounded entries identical
+Verified 96/512 boxes, 0/768 rounded entries identical
+Verified 128/512 boxes, 8/1024 rounded entries identical
+Verified 160/512 boxes, 16/1280 rounded entries identical
+Verified 192/512 boxes, 26/1536 rounded entries identical
+Verified 224/512 boxes, 36/1792 rounded entries identical
+Verified 256/512 boxes, 48/2048 rounded entries identical
+Verified 288/512 boxes, 64/2304 rounded entries identical
+Verified 320/512 boxes, 84/2560 rounded entries identical
+Verified 352/512 boxes, 109/2816 rounded entries identical
+Verified 384/512 boxes, 139/3072 rounded entries identical
+Verified 416/512 boxes, 182/3328 rounded entries identical
+Verified 448/512 boxes, 238/3584 rounded entries identical
+Verified 480/512 boxes, 321/3840 rounded entries identical
+Verified 512/512 boxes, 446/4096 rounded entries identical
+Entries with strictly smaller alternative bounds by (y cell, axis) {(0, 0): 256, (0, 1): 243, (0, 2): 175, (0, 3): 256, (1, 0): 256, (1, 1): 235, (1, 2): 170, (1, 3): 256, (2, 0): 256, (2, 1): 219, (2, 2): 166, (2, 3): 256, (3, 0): 256, (3, 1): 230, (3, 2): 164, (3, 3): 256}
+Passed 4096 independent cell bounds, maximum excess of certificate 1840084142439679349 units of 10^-6
+Maximum eighth-order entries rounded upward [8936484187380, 1079926292, 109959623, 12455531]
+Passed the exact triangular substitution identity for orders zero through eight
+Passed 8100 direct mixed-derivative checks at simultaneous poles and s=1
+Largest ratio of direct enclosure to majorant 0.99079074
+Passed 396 rays at and near poles, including angular offsets of pi/2^100
+Passed 17820 C++ ray and wave phase enclosures
+Passed 12276 C++ coefficients of length-two edges
+Passed 24552 forced-zero face coefficient tests before zero shortcuts
+Widest resulting C++ ray interval 2.992051051364797e-14
+Passed independent Bernstein formula checks including 357760 triple comparisons
+Passed limits on 8318 interpolation boxes, 4258816 error coefficients and 9368 forced zeros
+{(0, 'left'): 108, (0, 'ordinary'): 3976, (0, 'right'): 74, (1, 'left'): 108, (1, 'ordinary'): 3983, (1, 'right'): 69}
+Supplementary arithmetic checks passed.

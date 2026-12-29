@@ -1,0 +1,317 @@
+% Uses only amsmath, amssymb, amsthm and the theorem and lemma environments.
+\section{Absolute lattice fits on growing disks}\label{ct:lattice}
+
+We use the unit triangular lattice
+\(\Lambda=\mathbb Z(1,0)+\mathbb Z(1/2,b)\) with \(b=\sqrt3/2\).
+Let \(R_\theta\) denote rotation through \(\theta\) and \(J=R_{\pi/2}\).
+In this section the sites of \(X\) are separated by at least one
+and form the vertex set of a triangulation of the plane with
+circumradii at most one. On each face \(T\) write
+\(\ell_T=\sum_{s\text{ side of }T}(|s|-1)\) and use the piecewise
+constant function \(\ell=\ell_T\). Sides are in \([1,2]\), angles
+are at least \(\pi/6\), and face areas are bounded above and away
+from zero. For a disk \(B_R(o)\) put
+\[
+ E_R(o)=\sum_{T\cap B_R(o)\ne\varnothing}\ell_T,\qquad
+ F_R(o)=\min_L R^{-2}\sum_{x\in X\cap B_R(o)}
+                          \operatorname{dist}(x,L),
+\]
+where \(L\) runs over all translates of all rotations of \(\Lambda\).
+The minimum exists by compactness of angles and offsets modulo lattice
+translations. We have \(E_R(o)\le C\int_{B_{R+2}(o)}\ell\).
+For \(R\ge1\),
+\begin{equation}\label{ct:count}
+ \#(X\cap B_R(o))=\pi R^2/b+O(R+E_R(o)).
+\end{equation}
+Indeed \(\big||T|-b/2\big|\le C\ell_T\) by smoothness of area
+near the unit equilateral triangle and compactness elsewhere. Count
+the faces in the disk by area and then sum their angles at the
+vertices. Only \(O(R)\) sites and faces meet the boundary band of
+width two, by separation and the degree bound. A lattice \(L\) has
+\(\pi R^2/b+O(R)\) points in the disk.
+
+\begin{theorem}[Local lattice]\label{ct:local}
+If \(R\to\infty\) and \(E_R(o)=o(R)\), then
+\begin{equation}\label{ct:fit}
+                            F_R(o)=o(1).
+\end{equation}
+For any minimizing lattice, all but \(o(R^2)\) of the sites and all
+but \(o(R^2)\) of the lattice points in the disk can be matched in
+pairs at absolute distance \(o(1)\).
+\end{theorem}
+
+Thus for every \(\tau>0\) there are \(\epsilon>0\) and \(R_0\) such that
+\(E_R(o)\le\epsilon R\), \(R\ge R_0\), imply \(F_R(o)\le\tau\), by
+contradiction along sequences. The matching assertion follows from
+\eqref{ct:fit} by letting the distance tolerance tend sufficiently
+slowly to zero. Nearest-point assignment is injective at distances
+less than \(1/2\), and \(O(R)\) pairs at most straddle the circle.
+Use \eqref{ct:count} for the remaining lattice points.
+
+\subsection{A product limit}
+
+\begin{lemma}\label{ct:divcurl}
+Let \(A_j,B_j\) be uniformly bounded complex vector fields on an
+open disk in the plane with weak-star limits \(A,B\) in \(L^\infty\).
+If both divergences tend to zero in total variation on compact
+subsets, then \(\det(A_j,B_j)\to\det(A,B)\) in distributions.
+\end{lemma}
+
+\begin{proof}
+Work with real components. Subtract the limits, which have divergence
+zero. Multiply the first difference by a smooth test function and
+the second by a compactly supported smooth cutoff equal to one near
+its support. The resulting fields \(f_j,g_j\), extended by zero, are
+weak-star null with common compact support and uniformly bounded
+divergences in measure norm. It suffices to show
+\(\int_{\mathbb R^2}\det(f_j,g_j)\to0\).
+We can assume the fields smooth by mollifying at scales chosen
+individually to change each field by \(o(1)\) in \(L^2\), retaining
+all these bounds and properties.
+
+Set \(G=(2\pi)^{-1}\log|\cdot|\). With
+\(p_j=G*\operatorname{div} f_j\) and
+\(q_j=G*(\partial_1 f_{j,2}-\partial_2 f_{j,1})\), we have
+\[
+                     f_j=\nabla p_j+J\nabla q_j
+\]
+by differentiating and using \(\Delta G=\delta_0\).
+Both potentials tend to zero uniformly on compact sets. Indeed
+they are convolutions with components of \(\nabla G\), whose
+translates over a compact set, restricted to the support of the
+fields, form a compact family in \(L^1\). The asserted convergence
+follows by weak-star convergence and a finite net.
+As \(p_j=O(1/|x|)\), \(\nabla p_j=O(1/|x|^2)\) at infinity,
+\[
+          \int |\nabla p_j|^2=-\int p_j\operatorname{div} f_j=o(1).
+\]
+The gradient contribution to the determinant integral tends to zero
+by Cauchy--Schwarz. The remaining contribution is
+\(\int q_j\operatorname{div}g_j=o(1)\).
+\end{proof}
+
+\subsection{A fit with a starting patch}
+
+Suppose first that some subdisk \(B'\) of \(B_R(o)\) of radius at least
+\(R/4\) admits a lattice \(L'\) with
+\begin{equation}\label{ct:seed}
+ \sum_{x\in X\cap B'}
+             \operatorname{dist}(x,L')\le\delta_0 R^2
+\end{equation}
+for a sufficiently small absolute constant \(\delta_0>0\).
+Use moving Euclidean coordinates with \(L'=\Lambda\), then
+\(y=(x-o)/R\) in the unit disk \(U\). All subsequent extractions
+may start from an arbitrary subsequence.
+
+Call a face good when \(\ell_T\le\epsilon_0\) for a small fixed
+\(\epsilon_0>0\). Only \(o(R)\) other faces meet the disk. Give each
+face the marker \(\exp(-6i\beta_T)\) for the angle \(\beta_T\) of
+one directed side. On good faces changing the side changes this
+marker by \(O(\ell_T)\), by the cosine rule. Across a shared edge
+of good faces the jump is therefore \(O(\ell_T+\ell_{T'})\). Other
+jumps are bounded. In the \(y\) coordinates the marker has total
+variation \(O(E_R(o)/R)=o(1)\). By the Poincar\'e inequality for
+bounded variation and passage to a subsequence, it converges
+in \(L^1(U)\) to a constant \(\exp(-6i\gamma)\).
+
+On each good face take the six orientation-preserving affine maps
+\(\Phi\) onto elementary triangles of \(\Lambda\), modulo lattice
+translations. A fixed directed edge maps to any one of the six
+lattice unit directions, and the image of the third vertex is then
+determined. For each map let \(\theta\) be the angle from that
+image edge to the actual edge. The cosine rule and uniform
+nondegeneracy give
+\begin{equation}\label{ct:dphi}
+                 D\Phi=R_{-\theta}+O(\ell_T).
+\end{equation}
+Using another reference edge for the same map changes \(\theta\)
+by \(O(\ell_T)\) on the angle circle.
+
+Choose a Lipschitz angular cutoff \(0\le\chi\le1\), one within
+\(\pi/24\) of zero and zero at distances at least \(\pi/9\).
+At most one map on a face has nonzero cutoff. For
+\(d\ne0\) in the reciprocal lattice
+\(\Lambda^*=\{u:u\cdot\Lambda\subset\mathbb Z\}\), define
+\begin{equation}\label{ct:fields}
+ \begin{aligned}
+  g_{d,R}(y)&=\sum_\Phi \chi(\theta)
+               \exp\!\big(2\pi i\,d\cdot(\Phi(x)-x)\big),\\
+  V_{d,R}(y)&=\sum_\Phi \chi(\theta)\,
+               \tfrac12(I+R_\theta)d\,
+               \exp\!\big(2\pi i\,d\cdot(\Phi(x)-x)\big).
+ \end{aligned}
+\end{equation}
+Set these fields to zero off good faces and \(g_{0,R}=1\) everywhere.
+They are well-defined modulo the lattice translations.
+Inside good faces the physical divergence of \(V_{d,R}\) is
+\(O_d(\ell_T)\), by \eqref{ct:dphi} and
+\[
+                    (R_\theta-I)d\cdot(R_\theta+I)d=0.
+\]
+Across a shared edge, pair maps by the image direction of that
+directed edge. The maps agree there up to lattice translation,
+so the phases agree. The jumps of both fields are
+\(O_d(\ell_T+\ell_{T'})\) on good pairs and bounded otherwise.
+Adding face and edge contributions gives
+\begin{equation}\label{ct:divsmall}
+        \|\operatorname{div}_y V_{d,R}\|_{\mathcal M(U)}
+                         \le C_d E_R(o)/R=o(1).
+\end{equation}
+
+Here \(\|\cdot\|_{\mathcal M(U)}\) is the total variation norm.
+By countability of the reciprocal lattice and separability of
+\(L^1(U)\), pass to simultaneous weak-star limits
+\(g_{d,R}\rightharpoonup^*\phi_d\).
+Then \(\phi_{d_0}\) is nonzero on a set of positive measure for
+\(d_0=(1,1/\sqrt3)\). Indeed fix small \(\rho>0\). In the concentric
+half of the starting subdisk, all but \(O(\delta_0 R^2/\rho)+o(R)\)
+faces are good and have their three vertices within \(\rho\) of
+lattice points, by \eqref{ct:seed} and bounded degree. For small
+\(\epsilon_0,\rho\) these nearest points form an elementary triangle
+with the same ordering, by separation and the gap from \(1\) to
+\(\sqrt3\) in lattice lengths. The resulting map has cutoff one
+and moves every point by at most \(\rho\). Thus
+\(\operatorname{Re}g_{d_0,R}\ge3/4\) there for small \(\rho\).
+The normalized half-subdisks have area bounded below, while the
+exceptional area is \(O(\delta_0/\rho)+o(1)\). Take \(\delta_0\)
+small enough after fixing \(\rho\), and pass to a limiting subdisk
+in measure. This gives the assertion.
+
+The same argument shows that \(\gamma\) has a representative
+in \((-\pi/24,\pi/24)\), since the image maps just found have
+\(|\theta|\le C\rho\) on a set of area bounded below in \(U\).
+Thus in measure one lift has angle tending to \(\gamma\) and cutoff
+tending to one. By \eqref{ct:dphi} and the jump estimate,
+\begin{equation}\label{ct:rotation-detection}
+ \frac1R\nabla_y g_{d,R}
+       =2\pi i(R_\gamma-I)d\,g_{d,R}+o(1)
+                   \quad\text{in total variation on }U .
+\end{equation}
+Indeed \(\ell_T\to0\) in measure, all densities are bounded for fixed
+\(d\), and the rescaled edge terms are \(O_d(E_R(o)/R^2)\).
+The left side tends to zero distributionally. Using \(d_0\) gives
+\((R_\gamma-I)d_0=0\), thus \(\gamma=0\).
+
+Consequently \(V_{d,R}-d\,g_{d,R}\to0\) in \(L^2(U)\) and
+\((d\cdot\nabla)\phi_d=0\) by \eqref{ct:divsmall}. For independent
+\(d,e\), the determinant of their fields differs from
+\(\det(d,e)g_{d+e,R}\) by \(o(1)\) in \(L^1\), since the same lift
+has cutoff tending to one. Lemma~\ref{ct:divcurl} now gives
+\begin{equation}\label{ct:characters}
+   \phi_{d+e}=\phi_d\phi_e\quad(d,e\text{ independent}),\qquad
+   \phi_{-d}=\overline{\phi_d},\quad\phi_0=1,\quad |\phi_d|\le1 .
+\end{equation}
+
+\subsection{Identifying the translation and rotation}
+
+Off one common null set, if some \(\phi_d\ne0\) with \(d\ne0\), then
+for every \(e\) independent of \(d\),
+\(\phi_d=\phi_{d+e}\phi_{-e}=\phi_d|\phi_e|^2\).
+Interchanging roles and varying \(e\) shows that all nonzero indices
+have modulus one there. Their common modulus is thus an indicator
+function. Each \(\phi_d\) is constant along almost every segment
+parallel to \(d\), by Fubini and \((d\cdot\nabla)\phi_d=0\).
+The indicator therefore has zero derivatives in two independent
+directions, and is one almost everywhere by the nonvanishing
+of \(\phi_{d_0}\). Multiplicativity in \eqref{ct:characters} extends
+to parallel indices by inserting and canceling an independent index.
+
+Take a basis \(d_1,d_2\) of \(\Lambda^*\). On any small open
+parallelogram \(y=s d_1+t d_2\) in \(U\), write
+\(\phi_{d_1}=a(t)\), \(\phi_{d_2}=c(s)\).
+Invariance of their product in direction \(d_1+d_2\) gives
+\(c(s)a'(t)+c'(s)a(t)=0\) in distributions. Testing in \(s\)
+against a smooth compactly supported function pairing nontrivially
+with \(c\) gives \(a'=k a\), then \(c'=-k c\), for a constant
+\(k\in i\mathbb R\) by unit modulus. Hence for some
+\(q\in\mathbb R^2,\ \omega\in\mathbb R\),
+\begin{equation}\label{ct:characters-form}
+       \phi_d(y)=\exp\big(2\pi i\,d\cdot(q+\omega Jy)\big)
+                      \quad(d\in\Lambda^*) .
+\end{equation}
+Indeed \(d_1\cdot Jd_2=-d_2\cdot Jd_1\ne0\).
+Both \(\omega\) and \(q\) modulo \(\Lambda\) agree on overlaps, so
+the formula holds almost everywhere on the disk by connectedness.
+
+As \(|g_{d,R}|\le1=|\phi_d|\) almost everywhere, weak convergence
+is strong in \(L^2(U)\). For the two basis indices the fields
+are uniformly Lipschitz on each closed face in physical coordinates,
+taking traces from that face. The limits have physical Lipschitz
+constants \(O(1/R)\). A fixed positive error at any point of an
+interior face costs a fixed positive squared integral in physical
+coordinates by the angle and length bounds. Discard the \(O(R)\)
+faces meeting the circle and let the tolerance decrease sufficiently
+slowly. On all but \(o(R^2)\) remaining faces, both errors thus tend
+uniformly to zero. At each of their vertices \(x\), the map with
+nonzero cutoff takes \(x\) to a lattice point and its cutoff tends
+uniformly to one by the moduli. The two basis characters give
+\[
+      \operatorname{dist}\big(x+q+(\omega/R)J(x-o),\Lambda\big)=o(1)
+\]
+by compactness modulo \(\Lambda\). Replacing the last term inside
+the argument by \((R_{\omega/R}-I)(x-o)\) costs \(O(1/R)\).
+Invert this rotation and translation to obtain \eqref{ct:fit},
+since exceptional vertices contribute \(o(R^2)\) by the bounded
+covering radius. This proves the claim with \eqref{ct:seed}.
+
+\subsection{Finding the starting patch}
+
+Take \(z\) uniformly in \(B_{R/8}(o)\). For each dyadic
+\(s=2^j\in[1,R/2]\), a fixed face meets \(B_s(z)\) with probability
+\(O(s^2/R^2)\) by the diameter bound. All faces counted meet
+\(B_R(o)\). Thus
+\[
+            \mathbb E_z\sum_s E_s(z)/s\le C E_R(o)/R=o(1).
+\]
+Choose a center with sum \(o(1)\), giving \(E_s(z)=o(s)\) uniformly
+at these scales. For each fixed dyadic \(s\), \(F_s(z)\to0\).
+Indeed only boundedly many faces meet this disk and they are all
+within \(o(1)\) of unit equilateral triangles. Align one with a
+lattice triangle and propagate across shared edges. Each next vertex
+is within \(o(1)\) of the lattice point on the prescribed side of
+the shared edge. Edge adjacency connects the faces meeting the disk
+by tracing segments inside it that avoid vertices, with incident
+fans at any boundary tangencies.
+
+If some dyadic scale has \(F_s(z)>\delta_0\) on a subsequence,
+take the least such scale on each member. It tends to infinity and
+its concentric half-disk supplies \eqref{ct:seed}. The result with
+a starting patch then gives \(F_s(z)\to0\), a contradiction. The
+largest dyadic scale at most \(R/2\) is at least \(R/4\) and supplies
+\eqref{ct:seed} for the original disk. This finishes the proof of
+Theorem~\ref{ct:local}.
+
+\subsection{Consistency on overlaps}
+
+\begin{lemma}[Overlapping fits]\label{ct:overlap}
+Suppose \(s\to\infty\) and \(E_s(o)=O(s)\). If two affine triangular
+lattices of unit spacing each have sum of distances from the sites
+in \(B_s(o)\) at most \(\tau s^2\), for sufficiently small absolute
+\(\tau>0\), their orientations differ by \(O(1/s)\) modulo \(\pi/3\).
+If both sums are \(o(s^2)\), the difference is \(o(1/s)\), and on
+each \(B_{Cs}(o)\) for fixed \(C\) the lattices agree within \(o(1)\)
+after pairing their points by a common rigid motion.
+\end{lemma}
+
+\begin{proof}
+Fix \(0<\rho\le1/100\). At most \(2\tau s^2/\rho\) sites fail to
+be within \(\rho\) of both lattices. Assign the others injectively
+to their nearest points of the first lattice. By \eqref{ct:count},
+all but \(2\tau s^2/\rho+O(s)\) points of the first lattice in the
+disk are within \(2\rho\) of the second. For each unit direction \(u\)
+of the first lattice and each \(1\le k\le\lfloor s/4\rfloor\), two
+such points differ by \(ku\), since two exceptional sets cannot cover
+the concentric half-disk of starting points for \(\tau/\rho\) small.
+Thus \(ku\) lies within \(4\rho\) of a vector \(v_k\) of the second
+difference lattice. The lattice length gap gives \(|v_1|=1\).
+The vector \(v_{k+1}-v_k-v_1\) lies in that lattice and has length
+at most \(12\rho<1\), so it vanishes. Hence
+\(
+ |u-v_1|\le4\rho/\lfloor s/4\rfloor.
+\)
+Use \(\rho=1/100\) for the first claim. For the second, let \(\rho\)
+tend slowly to zero. Align one close pair in the disk and rotate
+the first direction onto the second. The resulting motion takes one
+lattice onto the other and displaces all points of \(B_{Cs}(o)\)
+by \(O_C(\rho)\).
+\end{proof}

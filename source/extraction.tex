@@ -1,0 +1,123 @@
+\section{An invariant measure of transitions}\label{t:extract}
+
+Put \(\zeta_\beta=\exp(-6\ii\beta)\) in either cap limit of Section~\ref{t:cap}. We next relate the cost of the caps to changes of orientation at fixed physical scales. A direct weak limit of area averages would see almost only perfect lattices. We use a weighted limit and a cancellation to recover the net change, even if the depth of the layer diverges.
+
+\subsection{Local cancellation}
+Retain the triangulations as marks on the full-plane separated sets with covering radius at most one. We work on the closure of these marked tilings in local convergence, with the origin marked as the observation point. This is a compact metric space. Indeed site counts are uniformly bounded on bounded sets, triangles have bounded diameter and are uniformly nondegenerate, and there are only finitely many adjacency choices on bounded subsets with a fixed number of vertices. A diagonal subsequence gives convergence of the local sites and faces, preserving coverage, incidence and the empty-circle inequalities. Write \(\tau_z X\) for observation at \(z\), translating the sites by \(-z\). Define
+\[
+   E(X)=\int_{\RR^2} e^{-|z|}\ell(z)\dd z .
+\]
+This continuous function is bounded, satisfies
+\(e^{-|z|}E(X)\le E(\tau_zX)\le e^{|z|}E(X)\), and vanishes exactly on full triangular lattices. In this section \(E\) is a local weight, distinct from the area cost \(e\).
+
+On each triangle take an orientation-preserving affine map to an elementary triangle of \(\Lambda\). With \(z=x+\ii y\) write its linear part as \(P\,\dd z+Q\,\dd\ol z\). Changing the elementary image or its cyclic ordering changes both coefficients by a common sixth root of unity. The shape bounds give uniform bounds on \(P,Q,1/P\), and \(||P|-1|+|Q|\le C\ell\). Set
+\[
+ m_0=P^6,\quad C_0=6P^5Q,\quad
+ U_0=(|m_0|^2-1)/\ol m_0,\quad V_0=-(m_0/\ol m_0)\ol C_0.
+\]
+Convolve each with the same smooth radial probability kernel supported in the unit disk, denoting the results by \(m,C,U,V\). The marker on a lattice of orientation \(\gamma\) is \(e^{-6\ii\gamma}\). All four smoothed functions and their spatial derivatives at the origin are continuous on the compact space.
+
+With \(\partial=(\partial_x-\ii\partial_y)/2\) and
+\(\bar\partial=(\partial_x+\ii\partial_y)/2\), the following estimates hold at the origin:
+\begin{align}
+ |\nabla m|+|C|+|U|+|V|+|\nabla C|+|\nabla U|+|\nabla V|
+        &\le C_* E(X),\label{t:lin}\\
+ |\bar\partial m-\partial C|
+       +|\partial m-\partial U-\bar\partial V|
+        &\le C_* E(X)^2.\label{t:quad}
+\end{align}
+It suffices to prove them for small \(E(X)\). All triangles in a fixed neighborhood of the unit disk then have \(\ell=O(E(X))\). Choose a unit number \(p\) along one \(P\). Representatives can be chosen with \(P=p+O(E)\) and \(Q=O(E)\) on all those triangles. Indeed for two adjacent triangles one can align their image of the common edge exactly. This bounds the difference of their linear coefficients by \(O(E)\). The paths between the triangles have bounded length, and the choices near \(p\) are unique up to translations of the images. Thus all shared tangential differentials agree. In distributions on a neighborhood of the disk,
+\[
+                        \bar\partial P=\partial Q.
+\]
+Write \(m_*=p^6\), \(q=m_0-m_*\). Then
+\[
+ \begin{array}{ll}
+ q=6p^5(P-p)+O(E^2), & C_0=6p^5 Q+O(E^2),\\
+ U_0=q+(m_*/\ol m_*)\ol q+O(E^2),&
+ V_0=-(m_*/\ol m_*)\ol C_0+O(E^2).
+ \end{array}
+\]
+The first line proves the first identity up to the error in \eqref{t:quad} after convolution. In the second line its conjugate yields the other identity. The same error bounds hold for derivatives after convolution, by differentiating the kernel. The first-order estimates are immediate.
+
+Consequently for every smooth real \(f\) of the complex marker we have continuous local observables \(B_f,R_f\), vector and scalar respectively, such that
+\begin{equation}\label{t:div}
+ \partial_y f(m)=\operatorname{div} B_f+R_f,\qquad
+ |B_f|+|\nabla B_f|\le C_f E,\qquad |R_f|\le C_f E^2 .
+\end{equation}
+Indeed replace \(\partial m,\bar\partial m\) by the correction derivatives in \eqref{t:quad}. Explicitly,
+\[
+ \partial_y m=\operatorname{div}\big(
+    \tfrac{\ii}{2}(U-C+V),\ \tfrac12(U-C-V)\big)+O(E^2).
+\]
+Apply the real differential of \(f\) componentwise to the displayed vector to define \(B_f\). Derivatives on the differential cost \(O_f(E^2)\) by \eqref{t:lin}.
+
+
+\subsection{The invariant limit}
+Write \(X\) for a completed tiling from the cap sequence. Choose a height \(H\in[H_0,2H_0]\) and sample
+\[
+          S_L=\{0<x<L,\quad g(x)-Kb/2<y<H\}.
+\]
+We have \(\int_{S_L}E(\tau_z X)\dd z=O(L)\). Indeed \(\strain\) in the cap and the extended strip is \(O(L)\) by \eqref{t:costbound} and the extension. The convolution contribution from outside is \(O(L)\) by the exponential tail and perimeter \(O(L)\). Every fixed-width band at the bottom or top has \(o(L)\) integral of \(E\). To see this, truncate the kernel at fixed radius, using the exterior approximation and the deep strain bound with buffers, then send the truncation radius to infinity. At the vertical ends a band has area \(O(H_0+K+1)=o(L)\). The markers on the bottom graph tend in horizontal mean to \(1\) and the markers on the upper line tend in horizontal mean to \(\zeta_\beta\), for a suitable choice of \(H\). The latter follows by averaging over the deep band, where the lattice fit to \(L'\) applies and its orientation tends to \(\beta\). Away from bounded enlargements of the unmatched points the marked faces approach elementary ones by the empty-circle argument of Lemma~\ref{cal:rectangle}.
+
+Pass to a weak limit \(\nu\) of
+\[
+             \frac1L\int_{S_L} E(\tau_z X)\,\delta_{\tau_z X}\dd z.
+\]
+On the open set \(E>0\) let \(\dd\MMMM=E^{-1}\dd\nu\). This is a sigma-finite measure with \(\int E\dd\MMMM<\infty\), invariant under every spatial translation. Indeed test first on continuous functions compactly supported in \(E>0\). Their integrals are limits of the original unweighted averages divided by \(L\), and the cost of changing the window by any fixed translation tends to zero by the band estimates. Comparability of \(E\) on bounded displacements applies here.
+
+The precise area budget also survives. Take a nonnegative smooth compactly supported kernel of integral one and let \(e_s\) denote \(e\) smoothed with it and evaluated at the origin. This is continuous. Integrate using cutoffs increasing to one on \(E>0\). The cost in any fixed enlargement of \(S_L\) is at most \(WL+o(L)\), since the extra bands have negligible cost. Hence
+\begin{equation}\label{t:areaM}
+                   \int e_s\dd\MMMM\le W .
+\end{equation}
+In particular for \(Q=[0,1)^2\) Tonelli's theorem and translation invariance give
+\[
+ \int \cost(Q)\dd\MMMM=\int e_s\dd\MMMM,\qquad
+ \int \strain(Q)\dd\MMMM=(2\pi)^{-1}\int E\dd\MMMM .
+\]
+For instance average \(e_s\) over observations in \(Q\), interchange the kernel and square integrations and use translation invariance for each kernel displacement.
+
+Integrating \eqref{t:div} on \(S_L\) and dividing by \(L\), its left side tends to \(f(\zeta_\beta)-f(1)\) by the two marker limits. The divergence integral tends to zero by the band bounds and comparability of \(E\), which also bound its integral on the two graphs themselves. Indeed the integral of \(E\) on either graph is bounded by a constant times its integral in the unit neighborhood, by averaging over vertical displacements of at most one and using the slope bound. Crucially, \(R_f/E\) extends continuously by zero to \(E=0\). The limit is therefore \(\int R_f\dd\MMMM\), with no missing term from arbitrarily small errors. Under the invariant measure the divergence integrates to zero by differentiating the integral of translations of the integrable field \(B_f\). We have proved
+\begin{equation}\label{t:current}
+       \int \partial_y f(m)\dd\MMMM=f(\zeta_\beta)-f(1).
+\end{equation}
+
+\subsection{Cutting the vertical translation orbits}
+On the state space \(E>0\), write \(T=\tau_{(0,1)}\), \(G=f(m)\) and \(c=G\circ T-G\). By the fundamental theorem of calculus,
+\[
+ c(X)=\int_0^1 \partial_y G(\tau_{(0,s)}X)\,ds,\qquad
+ \int c\,d\mathcal M=\int\partial_y G\,d\mathcal M=f(\zeta_\beta)-f(1).
+\]
+Here \(|\partial_y G|\le C_f E\in L^1(\mathcal M)\) justifies Fubini. Invariance under every vertical shift identifies the two integrals, and the current identity above gives their value. We never subtract two integrals of \(G\) over an infinite measure space.
+
+Put \(D(X)=\sum_{k\in\mathbb Z}E(T^kX)\). The set \(\mathcal W=\{D<\infty\}\) is invariant under all translations by comparability of the weight. For \(a>0\) set
+\[
+ h_{N,a}=\min\left(1,a^{-1}\sum_{k=-N}^{N}E\circ T^k\right).
+\]
+This is integrable, and \(\|h_{N,a}\circ T^{-1}-h_{N,a}\|_1\le 2\|E\|_1/a\) by cancellation of the common terms. Therefore
+\[
+ \left|\int h_{N,a}c\,d\mathcal M\right|
+ \le 2\|G\|_\infty\|E\|_1/a .
+\]
+Dominated convergence against \(|c|\), first as \(N\to\infty\) and then as \(a\to\infty\), gives \(\int_{\mathcal W^c}c\,d\mathcal M=0\).
+
+On \(\mathcal W\), let \(P\) be the set on which the positive summable sequence \(E(T^k X)\) achieves its first maximum at \(k=0\). Its translates partition \(\mathcal W\), so for \(F\ge0\)
+\begin{equation}\label{t:orbit}
+          \int_{\mathcal W} F\dd\MMMM
+             =\int_P\sum_{k\in\Z} F(T^k X)\dd\MMMM(X).
+\end{equation}
+On each such configuration the integral of \(E\) over any fixed-width vertical strip is finite. The smoothed marker has limits \(m_\pm\) as \(y\to\pm\infty\) by \eqref{t:lin}, uniformly on bounded horizontal intervals by comparability. At both ends \(E\to0\), so these limits are lattice markers. The end values are unchanged by any fixed translation.
+
+Restrict \(\MMMM|_P\) to \(m_-\ne m_+\) and denote the result by \(J\). Translating horizontally and then recentering vertically by an integer to return to \(P\) preserves this measure. Indeed horizontal translations commute with \(T\), and one partitions by the recentering integer and translates each piece. Their images are disjoint because the action on orbits is invertible.
+Apply \eqref{t:orbit} to the integrable unit increment \(c\). The sum now telescopes, with zero contribution from equal ends. This gives
+\begin{equation}\label{t:flow}
+          \int [f(m_+)-f(m_-)]\dd J=f(\zeta_\beta)-f(1).
+\end{equation}
+At this stage the absolute difference of the markers is integrable by \eqref{t:lin}, so \(J\) is finite on each set \(|m_+-m_-|\ge1/j\). We will prove that \(J\) itself is finite.
+
+For any configuration, let its cost on a horizontal interval mean the cost in the full vertical strip over that interval. This random measure is stationary under horizontal translation with recentering. From \eqref{t:orbit}, applied to the cost of the unit square, and \eqref{t:areaM},
+\begin{equation}\label{t:stripcost}
+           \int\cost([0,1)\times\RR)\dd J\le W .
+\end{equation}
+The expected \(\strain\) over the same strip is finite by the analogous argument. These statements refer to the actual area and length densities. Neither bound counts a strip repeatedly.
+

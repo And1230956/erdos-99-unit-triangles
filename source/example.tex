@@ -1,0 +1,67 @@
+\paragraph{The last interval by hand.}
+For \(16836\le 30000\tau\le17321\) take
+\(W=146186126132,\ j=1\). Thus \(.04872<\delta<.04873\).
+We insert
+\[
+ p=(.32,.12),\qquad p'=(1.21,.62),\qquad |p-p'|^2=1.0421 .
+\]
+The offsets at distance less than one from either point are, in union,
+\[
+               (0,0),\qquad (1/2,b),\qquad (1,0),\qquad (3/2,b).
+\]
+Indeed, test \(-1\le u\le4,\ -1\le w\le1\) with matching parity.
+The closest excluded offsets for \(p,p'\) respectively are
+\((1/2,-b)\) and \((2,0)\), with squared distances above \(1.004\)
+and \(1.008\). The bounds \(.86602540<b<.86602541\) suffice.
+Since \(e(\tau)\ge .059052\) and \(3\tau/2-b<.000025\), only
+\((1,0)\) among the four can require deletion. For test 3 the offsets
+within distance less than one of \(p'-p=(.89,.5)\) are precisely the
+last three displayed offsets, by the same enumeration. Only
+\((3/2,b)\) has projection in \((-\delta,\delta)\). Finally
+test 4 holds with \(146186126132^2-4220000^2(30000^2+17321^2)=536613281424\).
+
+For the illustration \(\tau=.5773\) gives \(h(p)=.064736\) and
+\(h(p')=.078533\). Thus \(d(z)=.04\) is eligible.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.62cm,y=1.62cm]
+\foreach \offset/\after/\txt in {0/0/{Before},4.6/1/{After}}{
+\begin{scope}[shift={(\offset,0)}]
+\begin{scope}
+\clip (-1.04,-1.20) rectangle (2.64,1.38);
+\fill[mist] (-1.04,-1.20) rectangle (2.64,1.38);
+\fill[white] (-1.04,{-.04-1.04*.5773})--(2.64,{2.64*.5773-.04})--(2.64,2.1)--(-1.04,2.1)--cycle;
+\draw[deep,thick] (-1.04,{-.04-1.04*.5773})--(2.64,{2.64*.5773-.04});
+\foreach \j in {-1,0,1} {
+ \foreach \i in {-2,-1,0,...,3} {
+  \pgfmathsetmacro{\xx}{\i+mod(\j,2)/2}
+  \pgfmathsetmacro{\yy}{\j*.86602540}
+  \pgfmathtruncatemacro{\kind}{ifthenelse(.5773*\xx-\yy<.04,0,ifthenelse(abs(\xx-1)+abs(\yy)<.001,1,2))}
+  \ifcase\kind \draw[cool!45] (\xx,\yy) circle(1.55pt);
+  \or
+     \ifnum\after=0 \fill[rust] (1,0) circle(2.3pt);
+     \draw[rust] (1,0) circle(5.15pt);
+     \else
+     \draw[rust!60,dashed] (1,0) circle(4pt);
+     \fi
+  \else \fill[ink] (\xx,\yy) circle(2.1pt);
+  \fi
+ }
+}
+\ifnum\after=1
+ \fill[rust] (.32,.12) circle(2.6pt) (1.21,.62) circle(2.6pt);
+ \node[below right,inner sep=2pt,font=\small,text=rust] at (.32,.12) {\(p\)};
+ \node[below right,inner sep=2pt,font=\small,text=rust] at (1.21,.62) {\(p'\)};
+\else
+ \node[below right,inner sep=4pt,font=\footnotesize,text=rust] at (1,0) {\((1,0)\)};
+\fi
+\node[above left,inner sep=1.5pt,font=\small,text=cool] at (0,0) {\(z\)};
+\end{scope}
+\draw[cool!35] (-1.04,-1.20) rectangle (2.64,1.38);
+\node[below,font=\small\bfseries,text=ink] at (.8,-1.24) {\txt};
+\end{scope}}
+\end{tikzpicture}
+\caption{The last exchange at one eligible origin. The shaded region is retained. Open gray circles are outside the original cut. The orange points are the sites exchanged.}
+\end{figure}
+

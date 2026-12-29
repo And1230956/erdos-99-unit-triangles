@@ -1,0 +1,46 @@
+\section[Strict diameter costs only o(D) sites]{Strict diameter costs only \(o(D)\) sites}\label{r:plateau}
+
+The sequence of optimal diameters may have repetitions. For the comparison we need the size of a possible jump in capacity. We give the short argument we use. See also \cite{mikinc} for quantitative estimates on increments under changes of diameter.
+
+\subsection{Local coordinates and disjoint arcs}\label{r:arcs}
+At a point \(z\in\bd\) put the origin at \(Dz\), use the positive tangent \(T\) for the horizontal coordinate and the inward unit vector \(N\) for the vertical coordinate. Set \(L=rD\) for a small fixed \(r>0\). On an interval of length \(L\) centered at the origin, written \(0<x<L\) after shifting the abscissa, use the cap
+\[
+      U_H=\{0<x<L,\quad f(x)\le y\le H\},\qquad
+      H_0=\rho L,\qquad H_0\le H\le 2H_0 .
+\]
+Here \(y=f(x)\) is the near boundary of \(K_D\), with
+\[
+          \operatorname{Lip} f=O(r)+o_D(1),\qquad
+          \sup|f|\le O(rL)+o_D(L).
+\]
+These estimates, valid also on a doubled interval, follow from the uniform radial and supporting normal estimates of Section~\ref{r:geom} and the circle graph. The far boundary stays at distance comparable to \(D\). Take \(D\to\infty\), then \(r\downarrow0\) at fixed small \(\rho>0\), and finally \(\rho\downarrow0\). Thus the band \(H_0/2<y<3H_0\), with horizontal buffers of size \(H_0/4\), is in a compact part of the open inward half-plane after scaling by \(L\). Proposition~\ref{r:partition} applies there. For each fixed \(\rho\) the number of unmatched points is \(o(LH_0)\) with matching tolerances tending to zero.
+
+Fix a small \(\eta>0\). We may reserve an arc of length \((1+\eta)r\) on the limiting circle, centered at \(z\), for each such operation. The whole cap, with any bounded enlargement, projects radially into the concentric arc of length \((1+\eta/2)r\) for small \(r\) and large \(D\). Conversely the hull boundary projecting into the arc of length \((1-\eta)r\) lies in the cap. Indeed the limiting radius is \(1/2\), horizontal displacement is at most \(r/2\) on that scale, and the radial coordinate in the cap is \(1/2+O(r)+o_D(1)\). Disjoint reserved arcs therefore give operations separated by more than one for any fixed finite selection and all large \(D\). Whenever these operations are available at almost every center for arbitrarily small \(r\), Vitali's covering theorem and truncation give a finite disjoint selection missing length less than \(\eta\). All lengths here refer to the circle of radius \(1/2\).
+
+\begin{lemma}\label{r:plateau-lemma}
+For every \(\epsilon_D\ge0\) with \(\epsilon_D\to0\),
+\[
+             C(D)-C_<(D-\epsilon_D)=o(D).
+\]
+In particular \(C(D)-C_<(D)=o(D)\).
+\end{lemma}
+\begin{proof}
+Take maximizers for the weak constraint along any proposed sequence violating the lemma. These form a dense sequence, already saturated inside their hulls. Use Proposition~\ref{r:partition}. At almost every trace point with label \(i\) the projections on \(N\) of the difference lattice \(R_{\alpha_i}\Lambda\) are dense on the line. Indeed a discrete projection would imply a nonzero lattice vector parallel to the tangent, and the countable set of labels excludes only countably many points.
+
+Choose real lifts of \(\alpha_{i,D}\) converging to a lift of \(\alpha_i\). Choose a vector of this lattice with projection strictly between \(3\eta\) and \(4\eta\). Use the corresponding vector \(u\) of \(R_{\alpha_{i,D}}\Lambda\), with the same integer coordinates, so \(w=N\cdot u\) is in the same interval for large \(D\). Its length \(B\) may depend on the center and on \(\eta\). Move the cap by \(u-\eta N\), after dropping its sites within \(B+3\) of either vertical end and those with \(y>H-w-\eta\). The end cost is \(O_B(H_0+1)\) for fixed \(\rho\) in the indicated limits. With a uniform cut \(H\) the expected cost of the latter strip is \(O(\eta L)\), since there are \(O(H_0 L)\) candidate sites by separation and each counts for at most \(5\eta\) in the height integral. Every moved site has depth at least \(\eta/2\) inside the hull. Indeed \(w-\eta>2\eta\) and \(B\operatorname{Lip} f<\eta\) give vertical clearance above the near graph greater than \(\eta\). Its slope is below one in absolute value on the doubled interval, and the far boundary is at distance comparable to \(D\).
+
+At the inner cut drop a moved site if it would come within one of an unmoved site and either original site is unmatched in the fit. This costs \(o(L)\) in expectation. Indeed each exception can be involved only for a bounded range of cut heights and with a bounded number of neighbors after translation. The bounds on matches apply in the buffered band. For a remaining potential conflict, let \(a,b'\) be the matches of the original cap site and the site above \(H\). With matching tolerance \(\tau<\eta/3\), we have
+\[
+          (a+u)_y\le H-\eta+\tau < H-\eta/2
+                       < H-\tau < b'_y .
+\]
+In particular \(a+u\) and \(b'\) are distinct sites of the same lattice, in the required vertical order. We have
+\[
+                 |b'-(a+u-\eta N)|^2\ge1+\eta^2 .
+\]
+Thus the actual pair is safe, by taking the tolerance small compared to \(\eta^2\). All side conflicts are ruled out by the end guards. The moved sites preserve their mutual separations.
+
+First choose \(\rho\) small enough at the center that the end cost is at most \(\eta L\), then choose arbitrarily small \(r\) and finally sufficiently large \(D\). A cut exists with total loss \(O(\eta L)\) with an absolute constant. Use the disjoint arcs just described. Discard any unchanged sites of depth less than \(\eta/2\) inside the original hull. They number \(O(\eta D)+o_D(D)\). In fact, a closest boundary point of such a site cannot project into an inner arc of length \((1-\eta)r\), since then the site would lie in the original cap and would have been moved or removed. For fixed \(\eta,r\) the inner arc leaves horizontal clearance of order \(\eta rD\), and \(H_0\to\infty\). The missed and margin arcs have total length \(O(\eta)\) on the limiting circle. Arclength convergence on the finite list and separation give the count by covering their physical boundary portions by unit disks and enlarging these disks by one.
+
+The closed disks of radius \(\eta/2\) about the remaining sites lie inside the old hull. Comparing opposite extremes shows that their centers have diameter at most \(D-\eta\), strictly less than \(D-\epsilon_D\) for large \(D\). Letting \(\eta\) tend to zero proves the lemma.
+\end{proof}

@@ -1,0 +1,97 @@
+\subsection{Two consequences for packings near the minimum}\label{rim:stability}
+
+Neither of the following deductions is used for the main theorem.
+For a packing \(X\) with hull \(K\), let
+\[
+  q_s(X)=\#\{x\in X:\dist(x,\partial K)\le s\}.
+\]
+A local minimum means a minimum of the diameter in a neighborhood
+in the space of separated configurations of the given size. The
+minimum need not be strict.
+
+\begin{corollary}\label{rim:stable}
+There are absolute constants \(\delta,c>0\) such that for all
+sufficiently large \(n\), every \(n\)-site packing \(X\) with
+\(D=\diam X\le D_n+\delta\) satisfies
+\[
+                          q_\delta(X)\le(\pi-c)D .
+\]
+If \(X\) is also a local minimum, then \(m(X)\ge c\sqrt n\).
+\end{corollary}
+
+\begin{proof}
+We prove the two assertions separately, and can decrease both constants
+to their respective minima. Take a sequence with \(D-D_n=o(1)\).
+By Lemma~\ref{r:plateau-lemma} we have
+\begin{equation}\label{rim:near}
+ C(D+s)-n=o(D)\qquad\text{for every }s\ge0\text{ tending to zero}.
+\end{equation}
+Indeed \(C_<(D_n)<n\) and we can use the offset \(D+s-D_n\) at
+diameter \(D+s\). In particular the sequence is dense in the sense
+of Section~\ref{r:geom}.
+
+\paragraph{Local minima.}
+If the triangle assertion fails, take such a sequence of local minima
+with \(m(X)=o(\sqrt n)=o(D)\). The reduction of
+Theorem~\ref{rim:reduction} still applies. The support exists at any
+local minimum by Lemma~\ref{rim:prop:stress}. In the area estimate
+the only change is to use \(nb\ge\pi D^2/4-O(D)\) in place of
+\eqref{rim:eq:scale}, which gives both conclusions of
+Lemma~\ref{rim:lem:area} unchanged. The remaining steps require only
+that the selected upper pairs have the actual diameter \(D\), and use
+no comparison with other packings. Thus \(q(X)=\pi D-o(D)\).
+This contradicts Theorem~\ref{r:rim} and \eqref{rim:near}.
+
+\paragraph{A layer of positive width.}
+If the first assertion fails, take \(D-D_n=o(1)\) and \(s\downarrow0\)
+with \(q_s(X)\ge(\pi-o(1))D\), by letting both proposed constants tend
+to zero. We will move these shallow sites to the boundary of a
+slightly enlarged convex body at a cost of \(o(D)\) sites.
+
+Write \(K_t\) for the outer parallel body of \(K\) at distance \(t\).
+There is \(\lambda=\lambda_D\downarrow0\) with
+\(\lambda\ge\max\{2s,1/D\}\) such that on every \(\partial K_t\),
+\(0\le t\le1\), chords shorter than one have shorter arc length below
+two, and every arc of length at most two has chord length at least
+\(1-\lambda\) times its length. Indeed \(K_t/D\) tends to the same
+disk uniformly in \(t\). Endpoints at bounded distance have radial
+directions within \(O(1/D)\). The intervening short polar arc has
+bounded length by the radial graph bounds of Section~\ref{r:geom}.
+The tangents throughout any bounded arc vary by \(o(1)\), so projecting
+on one tangent gives the assertions.
+
+Take \(t=\lambda^{1/8}\). For each shallow site \(x\) choose a closest
+boundary point \(y\) and a supporting outer normal \(n_y\) of unit length.
+Place a tentative site at \(z=y+t n_y\in\partial K_t\). The footpoints
+of distinct sites have distances at least \(1-2s\), and the offset
+cannot decrease those distances by the two support inequalities.
+In particular the tentative sites have consecutive arc gaps at least
+\(1-\lambda\), and number \(O(D)\). For every unchanged site \(p\),
+\[
+                       |z-p|^2\ge (1-s)^2+t^2.
+\]
+This leaves room to adjust the arc gaps.
+
+In cyclic order delete one site every \(\lfloor\lambda^{-1/2}\rfloor\)
+sites, including one deletion to start the list, at a total cost of
+\(o(D)\). In each remaining block advance site number \(k\), starting
+at \(k=1\), by \(4k\lambda\) in arclength. The displacement is at
+most \(4\sqrt\lambda=o(t^2)\), so separation from unchanged sites
+persists. The new arc gaps within a block are at least \(1+3\lambda\).
+Across deletions they are at least
+\(2(1-\lambda)-4\sqrt\lambda\ge1+3\lambda\) eventually. A chord
+shorter than one between adjusted sites would have length at least
+\((1-\lambda)(1+3\lambda)>1\), a contradiction.
+
+The resulting packing \(Y\) lies in \(K_t\). Each adjusted site belongs
+to its hull boundary by support. Hence
+\[
+ \begin{gathered}
+ q(Y)\ge(\pi-o(1))D,\qquad D'=\diam Y\le D+2t,\\
+ C(D')-\#Y\le C(D+2t)-n+o(D)=o(D).
+ \end{gathered}
+\]
+Since \(q(Y)\le\pi D'\), we have \(D'/D\to1\) and
+\(\pi D'-q(Y)=o(D')\), contradicting Theorem~\ref{r:rim}.
+\end{proof}
+

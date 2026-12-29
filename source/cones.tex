@@ -1,0 +1,40 @@
+\section{Affine crystals on both sides of a wall}\label{t:cones}
+Write \(m_\pm=e^{-6\ii\gamma_\pm}\). Here and below a wall means one of the pointed configurations in \(J\) with distinct ends. We need its slope and its affine lattice fits at large distances. A global limiting translation of each lattice will not be required.
+
+\begin{lemma}\label{t:cone}
+For \(J\)-almost every wall there are a finite slope \(m_{\rm s}\) and a nonnegative cost \(w\) such that
+\begin{equation}\label{t:w}
+ \cost([0,R)\times\RR)=wR+o(R),\qquad
+                        \int w\dd J\le W.
+\end{equation}
+For compact sets in either open half-plane separated by the line \(y=m_{\rm s}x\), dilated by \(R=2^k\to\infty\), the strain is \(o(R)\). On the upper and lower sides respectively the packing admits affine triangular fits with orientations \emph{exactly} \(\gamma_+\) and \(\gamma_-\), with all but \(o(R^2)\) sites and lattice points matched within \(o(1)\) on such dilates. The translations may depend on \(R\).
+\end{lemma}
+\begin{proof}
+Partition into countably many invariant subsets of finite \(J\)-measure on each of which one fixed smooth real \(F\) of the marker is zero near the lower values and one near the upper values. This can be done with countably many pairs of small closed arcs with disjoint neighborhoods. Normalize a positive piece to a probability. The pointwise ergodic theorem applied to the random costs of unit horizontal intervals gives the limit in \eqref{t:w}, first for integer \(R\), then for all \(R\) by monotonicity. Integrating the bound uses \eqref{t:stripcost} and Fatou's lemma. Strain per unit length also has a finite limit on both half-lines.
+
+Define the height of the change by
+\[
+       H(x)=\int_{\RR}
+        [\mathbf1_{\{y>0\}}-F(m(\tau_{(x,y)}X))]\dd y .
+\]
+This is well defined by convergence to the two ends. Its variation on an interval is bounded by \(C_F\) times the integral of \(E(\tau_z X)\) in the associated vertical strip by \eqref{t:lin}. The latter is stationary and integrable on unit intervals by \eqref{t:orbit} and translation invariance. Under \(\tau_{(t,k)}\) the function becomes \(H(x+t)-k\). In particular its unit increments are stationary for the recentered horizontal action. The two-sided pointwise ergodic theorem gives a common finite slope \(m_{\rm s}\) with
+\[
+                    H(x)=m_{\rm s}x+o(|x|)
+                            \quad(x\to\pm\infty).
+\]
+Indeed this holds first at integers. The variation in each unit interval divided by the distance of that interval from zero tends to zero almost surely by summability of the tail probabilities of the common integrable upper bound in distribution.
+
+For an integer \(M>0\), the random variables
+\[
+    \int_j^{j+1}\int_{|y-H(x)|>M}\ell(x,y)\dd y\dd x,\qquad j\in\Z,
+\]
+are stationary with means tending to zero as \(M\to\infty\). Their ergodic averages have almost sure limits decreasing to zero, by the pointwise theorem and integrability. In particular for each fixed \(C,\delta>0\),
+\[
+  \strain\{ |x|\le CR,\quad |y-m_{\rm s}x|>\delta R\}=o(R).
+\]
+Indeed this set is in the tail \(|y-H(x)|>M\) eventually for each \(M\), because the deviation of the height from the line is uniformly \(o(R)\) over the indicated interval. Countably many rational constants suffice to make these assertions simultaneous.
+
+Consider central disks about \((0,R)\) with radii a small fixed fraction of \(R\), so their fixed large enlargements stay on the upper side. Join them to those at \((0,2R)\) along the vertical segment by finitely many overlapping disks at that scale. The absolute fit and the overlap argument of Theorem~\ref{ct:local} and Lemma~\ref{ct:overlap} show that consecutive central lattice orientations differ by \(o(1/R)\). Thus the dyadic orientations converge, and their distance from the limit is \(o(1/R)\) by summing the geometric series. Their limit is \(\gamma_+\). To see this, the mean absolute difference of the smoothed marker from the fitted marker on a smaller central disk tends to zero by matching, bounded shape and small strain. Also its integrated gradient there is \(o(R)\) by \eqref{t:lin} and the strain bound on a larger disk. With a buffer \(\delta R\) still in the same half-plane, the exponential convolution outside the buffer contributes \(O(R^2(1+\delta R)e^{-\delta R})\). On a centered square in this disk, compare each horizontal average to the value at \(x=0\) on that line, using the integral of the horizontal derivative. Averaging in height gives an error \(o(1)\). The values on the central vertical segment converge uniformly to \(m_+\), proving the identification.
+
+Any prescribed compact region on the upper side joins the central disk by a finite chain and cover of disks with the same properties after scaling. The overlap argument gives one affine fit there with angle \(\gamma_++o(1/R)\). Rotate it by the remaining \(o(1/R)\) about the origin, moving each relevant position by \(o(1)\). The lower side is identical. Matching on compact regions is understood with a small buffer, so pairs straddling the boundary of a chosen region do not present a problem.
+\end{proof}

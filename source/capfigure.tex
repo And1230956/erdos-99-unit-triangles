@@ -1,0 +1,50 @@
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.94cm,>=Stealth,font=\small]
+% Horizontal and vertical dimensions are schematic.
+\def\boundary{plot[domain=0:10,samples=41] (\x,{.010*(\x-5)^2})}
+\def\outside{plot[domain=0:10,samples=41] (\x,{.010*(\x-5)^2-1.00})}
+\path[fill=rust!9] \outside -- (10,.25) --
+      plot[domain=10:0,samples=41] (\x,{.010*(\x-5)^2}) --cycle;
+\path[fill=mist] \boundary -- (10,2.30)--(0,2.30)--cycle;
+\path[fill=deep!14] (0,1.5) rectangle (10,2.3);
+\path[fill=cool!7] (0,2.3) rectangle (10,3);
+\begin{scope}
+\clip (0,1.5) rectangle (10,3);
+\begin{scope}[shift={(5,2.3)},rotate=19]
+\foreach \j in {-6,-5,...,6}{
+ \foreach \k in {-10,-9,...,10}{
+    \pgfmathsetmacro{\X}{.56*(\k+mod(abs(\j),2)/2)}
+    \pgfmathsetmacro{\Y}{.485*\j}
+    \fill[deep!62] (\X,\Y) circle (1.32pt);
+ }}
+\end{scope}
+\end{scope}
+\draw[cool!65] (0,-.75)--(0,3.1) (10,-.75)--(10,3.1);
+\foreach \y/\val in {1.5/{H_0},3/{2H_0}}{
+ \draw[cool,dashed] (0,\y)--(10.32,\y);
+ \node[cool,right] at (10.36,\y) {\(\val\)};}
+\draw[deep,very thick] (0,2.3)--(10.32,2.3);
+\node[deep,right] at (10.36,2.3) {\(H\)};
+\draw[ink,thick] \boundary -- (10.32,.25);
+\foreach \k in {0,1,...,18}{
+ \fill[ink] ({10*\k/18},{.010*(10*\k/18-5)^2}) circle (1.65pt);}
+\foreach \k in {0,1,...,17}{
+ \pgfmathsetmacro{\X}{10*(\k+.5)/18}
+ \fill[rust!75] (\X,{.010*(\X-5)^2-.48}) circle (1.35pt);}
+\draw[rust,thick,dashed] \outside -- (10.32,-.75);
+\node[ink,right] at (10.36,.25) {\(g(x)\)};
+\node[rust,right] at (10.36,-.75) {\(g(x)-Kb/2\)};
+\draw[->,ink] (-.35,-.15)--(-.35,1.25) node[above] {\(N\)};
+\draw[<->,cool] (0,-1.36)--(10,-1.36) node[midway,fill=white] {\(L\)};
+\node[deep,fill=white,rounded corners=1pt,inner sep=3pt,font=\footnotesize] at (5,2.65) {Band of possible cuts};
+\node[deep] at (5,.84) {Original cap \(U_H\)};
+\end{tikzpicture}
+\caption{A cap in tangent coordinates, with vertical distances exaggerated.
+The inward direction \(N\) points up. The cut at \(H\) lies in a band
+where a single lattice fits up to a small fraction of exceptions.
+The auxiliary exterior rows below the pins allow the larger window
+\(S_L\) in Section~\ref{t:extract} to start in a nearly horizontal crystal.
+The population count uses \(U_H\) alone.}
+\label{fig:cap}
+\end{figure}

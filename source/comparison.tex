@@ -1,0 +1,79 @@
+\section{Replacing the interior and keeping part of the rim}\label{r:compare}
+Let \(i=i(z)\) denote the trace label on the limiting circle. Use
+the even \(\pi/3\)-periodic function \(V\) from Section~\ref{panel:section}
+and set
+\begin{equation}\label{r:F}
+        F_j(z)=V(\theta(z)-\alpha_j).
+\end{equation}
+Off a null set all angles \(\alpha_j-\theta(z)\) are irrational in the
+sense of that section simultaneously. Indeed the exceptions for each
+\(j\) are countable. Thus \(0\le F_j\le .412\) almost everywhere by
+Corollary~\ref{free:upper}.
+
+\begin{lemma}\label{r:boundary}
+For almost every \(z\in\bd\), \(W(z)\ge\max\{\hloss,bF_i(z)\}\).
+\end{lemma}
+\begin{proof}
+Take the first cap limit in Section~\ref{t:cap}, with \(\beta=\alpha_i-\theta(z)\). Lemma~\ref{r:flowbound} gives the first lower bound. If \(W(z)\ge2\rg\) this already suffices with the upper bound on \(F_i\), since \(b\cdot .412<2\rg\). Otherwise there are direct walls with costs arbitrarily close to \(w_*(\beta)\le W(z)\), satisfying Lemma~\ref{t:cone}. Each gives \(bV(\beta)\le w\) by Corollary~\ref{panel:direct}. Thus \(W(z)\ge bV(\beta)\), which together with \(W(z)\ge\hloss\) proves the second lower bound. Only the function \(V\) and the actual density \(W\) enter the integrals. No measurable choice of microscopic walls is required.
+\end{proof}
+
+\subsection{A local comparison for each fixed reference label}
+Fix \(j\). For each \(D\), start a new packing with a translate \(\Gamma_D\) of \(R_{\alpha_{j,D}}\Lambda\), clipped to \(K_D\). Choose a translate with \(b\#(\Gamma_D\cap K_D)\ge |K_D|\). We use the \emph{same} translate around the whole boundary. We claim that the gain in the count times \(b\) available per unit length at almost every \(z\) is at least
+\begin{equation}\label{r:gain}
+  G_j(z)=
+   \begin{cases}
+     b/2-\min\{W(z),F_j(z)\},&i(z)=j,\\
+     b/2-F_j(z),&i(z)\ne j.
+   \end{cases}
+\end{equation}
+The precise meaning is the following. Given a fixed small allowed error \(\delta>0\), there are arbitrarily small \(r>0\) such that for all sufficiently large \(D\) the local changes of Section~\ref{r:arcs} can be made with gain at least \(L(G_j(z)-\delta)\). As usual \(L=rD\). The changes respect the unchanged sites and have the arc margins of that section. They can depend on the initial translate.
+
+For every \(i\), Lemma~\ref{panel:cap} at \(\beta=\alpha_j-\theta(z)\)
+gives the gain \(b/2-F_j(z)\) to the stated precision, in bounded depth.
+The graph slope is small for small \(r\) and large \(D\), and the relative
+angle converges to \(\beta\).
+
+For \(i=j\) we have a second option, keeping a copy of the old cap.
+Let \(L'\) be its deep fit from Proposition~\ref{r:partition}. Its orientation is exactly that of \(\Gamma_D\). In the following construction \(N\) is the inward normal, and the size \(\eta\in(0,1/10)\) is fixed until after all local limits. There is a bounded translation of the old cap,
+\[
+          d=tT+\eta N,\qquad |t|\le B_\eta,\qquad
+          \Gamma_D=L'+d+\eta N+u,\qquad |u|\le\eta^2/100.
+\]
+Here \(B_\eta\) can depend on the limiting angle at the center. Indeed horizontal translation is dense on the torus of the limiting lattice, since there is no horizontal lattice vector. Equivalently the flow in basis coordinates has irrational slope. A finite piece of the line is an \(\eta^2/200\)-net by compactness. The slightly weaker bound persists under small changes of the angle. The additional displacement \(\eta N\) between the two lattices is reserved for separation at the upper cut.
+
+Choose \(H\) uniformly in \([H_0,2H_0]\). Remove the initial lattice sites in \(U_{H+3\eta}\), and insert the old packing in \(U_H\) translated by \(d\). Before insertion omit the old sites within \(B_\eta+3\) of the vertical ends. This costs \(O_{B_\eta}(H_0+1)\) in the iterated limit. The old sites stay above the graph since \(B_\eta\operatorname{Lip} g<\eta\) eventually. They stay inside the original hull. Any potential conflict with the remaining sites must occur above \(H+3\eta\) and involve a copied site from within two of height \(H\). Discard the unmatched old sites in this last band. This costs \(o(L)\) on average, by the \(o(LH_0)\) exceptions in the buffered band, each counted over a bounded set of heights.
+
+If \(p\) is a remaining old site in this band, with match \(a\in L'\), and \(q\) is a remaining lattice site above \(H+3\eta\), write \(q=a'+d+\eta N+u\). Here \(a'\in L'\) lies strictly above \(a\), since \(a'_y>H+\eta-\eta^2/100\) and \(a_y\le H+o(1)\). Therefore
+\[
+               |a'-a+\eta N|^2\ge1+\eta^2.
+\]
+After the error \(u\) and the matching error the distance from \(q\) to \(p+d\) is still at least one. The two vertical end guards prevent all other conflicts.
+
+Write \(n_{\rm rem}\) for the number removed. The irrational-angle counting formula of Section~\ref{panel:section} gives
+\[
+ \limsup_{\rho\downarrow0}\limsup_{r\downarrow0}\limsup_{D\to\infty}
+ \sup_{H_0\le H\le2H_0}
+ \frac{\big|b n_{\rm rem}-|U_H|-3\eta L\big|}{L}=0 .
+\]
+Here \(|U_{H+3\eta}|-|U_H|=3\eta L\). The mean number inserted before the two omissions, times \(b\), is given by \eqref{t:population}. The mean gain divided by \(L\) is thus bounded below by
+\[
+          b/2-W(z)-3\eta-O_{B_\eta}(\rho)-o(1).
+\]
+For precision, the inner \(\limsup\) of the error other than the end terms can be made as small as desired by taking \(\rho\) small. Otherwise taking \(\rho\to0\), then choosing violating arbitrarily small \(r\) and sufficiently large \(D\), would contradict the cap sequence estimates and \eqref{t:population}. Choose \(\eta\) first, then \(\rho\) sufficiently small relative to \(B_\eta\), then \(r\) and \(D\). Some cut realizes the required gain. This proves \eqref{r:gain} in its local sense, including the case of several distinct labels with the same limiting angle.
+
+\subsection{Summing the gains}
+Take centers also to be Lebesgue points of \(G_j\), a bounded nonnegative measurable function up to a null set. Use the disjoint reserved arcs of Section~\ref{r:arcs} with margin parameter \(\delta\), chosen so that the average of \(G_j\) on each arc differs from its center value by at most \(\delta\). The finite selection misses length at most \(\delta\). A local physical length \(L\) equals \(D\) times the reserved length divided by \(1+\delta\). Thus the packing obtained inside \(K_D\) gives
+\[
+       b C(D)\ge |K_D|+D\int_{\bd}G_j\,ds-O(\delta D)
+\]
+for all sufficiently large \(D\). By \(C(D)-N_D=o(D)\), \eqref{r:exact}, \eqref{r:measures} and \(\per(K_D)/D\to\pi\), we obtain
+\[
+ \rg I+\int_{\bd}W\,ds
+    \le\mu(\ol\Om)
+    \le\int_{\{i=j\}}\min\{W,F_j\}\,ds+\int_{\{i\ne j\}}F_j\,ds .
+\]
+This proves, for every fixed \(j\),
+\begin{equation}\label{r:compared}
+             \rg I+\int_{\{i=j\}}(W-F_j)_+\,ds\le\int_{\{i\ne j\}}(F_j-W)\,ds .
+\end{equation}
+The next estimate allows us to take a label with longest boundary trace.

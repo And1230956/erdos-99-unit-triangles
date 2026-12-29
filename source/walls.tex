@@ -1,0 +1,23 @@
+\section{Paying for a change of orientation}\label{r:walls}
+In either cap limit let \(w_*(\beta)\) be the \(J\)-essential infimum of \(w\) on the walls with \((\gamma_-,\gamma_+)=(A,\beta)\), taking \(+\infty\) if that set has zero mass. This quantity can depend on the whole cap sequence and the extracted measure. We call such walls direct.
+
+\begin{lemma}\label{r:flowbound}
+If \(\beta\ne A\), then
+\[
+ w_*(\beta)\ge\hloss,\qquad
+ W\ \ge\ \min\{2\rg,w_*(\beta)\}\ \ge\ \hloss .
+\]
+\end{lemma}
+\begin{proof}
+For a wall of Lemma~\ref{t:cone} use the parallelogram in Lemma~\ref{cal:rectangle} with \(z_R=0\), \(v=(1,m_{\rm s})\), \(w_{\rm dir}=(0,1)\), along the dyadic scales. Its outer bands are compact dilates on the two sides of the sloping line. The two fitted orientations are distinct and fixed. The cost in the parallelogram is at most the cost in its full vertical strip. Lemma~\ref{cal:wall} therefore gives
+\[
+        w\ge\rg\sqrt{1+m_{\rm s}^2},\qquad
+        w\ge\hloss\quad\text{if one end is }A .
+\]
+In particular \(J\) is finite by \eqref{t:w}. The signed difference of the two end distributions in \eqref{t:flow} is now a finite measure. The test identity extends to every bounded Borel function by uniqueness of measures, since smooth functions of the marker are dense in the continuous functions on its circle.
+
+Put \(q=\min\{2\rg,w_*(\beta)\}\). Use a function of the orientation equal to zero at \(A\), \(q\) at \(\beta\) and \(q/2\) elsewhere. The increase across any wall except a direct one is at most \(q/2\le\rg\). On the direct walls the increase \(q\) is at most \(w\) almost surely. Hence \(q\le\int w\,dJ\le W\) by \eqref{t:flow}. This proves the lemma, including the case of no direct walls.
+\end{proof}
+
+The next two sections give ways of installing a new boundary layer above a single lattice in the interior. The first uses the actual walls in this lemma. The second gives explicit replacements independent of the original packing.
+

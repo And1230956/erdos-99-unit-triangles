@@ -1,0 +1,63 @@
+\section{The cost of an almost full boundary}\label{t:cap}
+Assume towards a contradiction that there is a sequence of diameters \(D\to\infty\) with both deficits in Theorem~\ref{r:rim} equal to \(o(D)\). We have made the completions and choices of Sections~\ref{r:geom}--\ref{r:labels}. In particular \(C(D)-N_D=o(D)\), and we use the exterior rows of Section~\ref{r:almost}.
+Use coordinates of Section~\ref{r:arcs} at a typical point \(z\) of \(\bd\), now writing \(g\) for the boundary graph \(f\). Let the interior label be \(i\), let \(\theta\) be the tangent angle, and put \(\beta=\alpha_i-\theta\) in \(\ddir\). Use \(A=0\), \(B=\pi/6\) for the horizontal and thirty-degree orientations. We will consider \(\beta\ne A\). In the application the relative angle almost surely has no horizontal lattice vector, by countability of the labels.
+
+\subsection{Two ways of taking the cap limit}
+For the cap at \(z\) with \(H_0=\rho L\) one has
+\[
+      \cost(U_H)/L=W(z)+o(1),\qquad H_0\le H\le2H_0
+\]
+in the iterated limit of Section~\ref{r:arcs}. To see this sandwich the cap by intersecting \(K_D\) with the rectangles of horizontal length \(L\) and vertical ranges \([-H_0,H_0]\) and \([-H_0,2H_0]\). The area loss measure in \eqref{r:measures} already has the restriction to \(K_D\). In limiting coordinates at scale \(r\) both rectangles have boundary of zero measure for the tangent measure, and cut a segment of length one on the tangent line. Use the same open and closed set argument as for Lemma~\ref{r:bulk}.
+
+There is also an absolute upper bound for \(W(z)\). For each fixed \(r,\rho\) and large \(D\), replace the cap by a translate of \(\Lambda\) with a guard of width two around all its edges. This gives at least \(|U_H|/b-O(L)\) sites by averaging, and can gain at most \(C(D)-N_D=o_D(L)\). The coarse counting formula of Section~\ref{r:geom} applies to the old cap and gives the bound with an absolute constant.
+
+For later use take either a single typical \(z\) repeatedly, or a sequence \(z_j\) with relative angles \(B+\xi_j\), where \(0<|\xi_j|\to0\), and \(W(z_j)\to W\). In the former case put \(W=W(z)\). In the latter case write \(\beta=B\) for the limiting relative angle. In either case we can choose a diagonal sequence of caps with
+\begin{equation}\label{t:chosen}
+ \begin{gathered}
+  L\to\infty,\qquad H_0\to\infty,\qquad H_0=o(L),\qquad
+  \sup |g|=o(H_0),\qquad\operatorname{Lip}g=o(1),\\
+  \cost(U_H)=WL+o(L)\quad\text{uniformly in }H,\qquad
+                    C(D)-N_D=o(L),\qquad p_D-q_D=o(L).
+ \end{gathered}
+\end{equation}
+In the buffered deep band of Section~\ref{r:arcs} we have strain \(o(L)\) and a fit to a lattice \(L'\) of relative orientation tending to \(\beta\), with errors \(o(1)\) outside \(o(LH_0)\) exceptions on either side. First choose \(\rho_j\downarrow0\), then \(r_j\) small at the given center, then \(D_j\) large. The estimates in \eqref{t:chosen} and the buffered fit can be imposed with errors tending to zero in this order by Proposition~\ref{r:partition} and the cap estimates above. In particular, \(p_D-q_D=o_D(r_jD)\) at each fixed \(r_j\). In the second case the orientation of the fit approaches \(B\) by a diagonal choice. No rate relative to the slope of the graph is needed.
+
+\input{capfigure}
+\subsection{Measuring the population}
+Write \(U_H=\{0<x<L,\ g(x)\le y\le H\}\) and use a uniform random \(H\) in \([H_0,2H_0]\). We claim
+\begin{equation}\label{t:population}
+    b\,\mathbb E_H\#(X_D\cap U_H)
+         =\mathbb E_H|U_H|+(b/2-W)L+o(L).
+\end{equation}
+Here \(X_D\) includes the sites adjoined to saturation in \(K_D\). To see this, first sum over \emph{all} vertices \(p\) of the completion, including exterior sites, with weight
+\[
+        \sum_{T\ni p}\frac{\gamma_{p,T}}{2\pi}
+                                  \frac{|T\cap U_H|}{|T|}.
+\]
+The weighted count times \(b\) is exactly \(|U_H|-\cost(U_H)\). Near the vertical ends the error is \(O(H_0+1)=o(L)\).
+At the lower boundary use the short Delaunay edges as in Section~\ref{r:almost}. The total length of segments which are not short is \(o(L)\), and only \(o(L)\) stars within bounded distance of them can be exceptional. The lower arc has length \(L+o(L)\) and the number of its pins is \(L+o(L)\) since the sum of the length excesses on the whole hull is \(o(L)\). Except for these errors each pin has weight its interior angle divided by \(2\pi\), with total exterior turn bounded by \(2\pi\). The correction is \(bL/2+o(L)\). Other sites away from the top and ends have the full or zero weight appropriate to their side of the boundary.
+
+At the horizontal cut the integrated correction of a vertex over all heights within two units of it is bounded and depends continuously on its incident star. On an elementary triangular star the correction is zero by central symmetry. In detail one integrates
+\(\mathbf1_{p_y\le H}-|T\cap\{y\le H\}|/|T|\) with the angle weights. Opposite faces cancel after reflection through \(p\). All but \(o(H_0 L)\) stars in the deep band approach such stars. The bounded bands at the two extreme cut heights have \(O(L)\) sites. Divide their combined error by \(H_0\) to obtain \(o(L)\). This proves \eqref{t:population}.
+
+\subsection{The exterior limit}
+Here is a quantitative choice of the number of exterior rows to use. Put
+\[
+ B_D=p_D-q_D,\quad
+ s=\max\{(1+B_D)/L,\operatorname{Lip}g\},\qquad
+ K=\lfloor s^{-1/8}\rfloor,\qquad \epsilon=s^{1/2}.
+\]
+Thus \(s\to0\), \(K\to\infty\) and \(K=o(L)\).
+Discard abscissas within \(20K\) of either end of the cap or within \(20K\) of the projections of segments of length \(>1+\epsilon\) on the lower arc. By Section~\ref{r:almost} and since there are at most \(B_D/\epsilon\) such segments, the discarded fraction is
+\[
+       O\big(K/L+(1+K/\epsilon)B_D/L\big)=O(s^{3/8}).
+\]
+We use the part of the boundary on the graph, including the two segments that meet the ends.
+
+At a remaining abscissa \(x\), choose a pin at horizontal distance at most \(1+\epsilon\). For the next \(5K\) pins in either direction the forward steps are \((1,0)+O(\epsilon+\operatorname{Lip}g)\), and their normals are \((0,-1)+O(\operatorname{Lip}g)\). Thus through offset row \(2K\) all the prescribed sites differ from a translate of the horizontal triangular array by
+\[
+                    O(K(\epsilon+\operatorname{Lip}g))=O(s^{3/8}).
+\]
+Here no prescribed midpoint is missing, since \(1+\epsilon<5/4\). Every edge of the corresponding elementary triangles has length \(<\sqrt2\), hence is forced Delaunay by the diametral disk argument. Each triangle is a face, since an interior point would be within one unit of a vertex. Indeed at least one barycentric coefficient is at least \(1/3\), so the distance to that vertex is at most \(2\sqrt2/3<1\). These faces fill the column from the pin line down to \(g(x)-3Kb/4\). To specify the patch, use indices \(-4K\) through \(4K\) in each row, indexing an odd-row site by the left end of its segment. The upper boundary follows the pin segments, the far row is \(2Kb+o(1)\) below the graph there, and both lateral ends are more than \(2K\) away. The same coverage holds with fixed horizontal buffers.
+
+Consequently in this exterior strip the integrated cost and strain are \(O(LK s^{3/8})=o(L)\), using the uniform bounds on discarded columns. In every fixed-width band about \(g(x)-Kb/2\) the smoothed orientation marker defined next tends to the horizontal one in horizontal mean. Indeed the triangles at a retained abscissa, including the fixed neighborhood used to smooth, are uniformly close to elementary ones of that orientation. No uniformity over the discarded abscissas is needed.

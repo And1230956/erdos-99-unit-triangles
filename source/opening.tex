@@ -1,0 +1,74 @@
+\thispagestyle{empty}
+\noindent{\small\bfseries\color{deep}DISCRETE GEOMETRY\enspace/\enspace REVISED DRAFT\hfill 30 DECEMBER 2026}
+\par\vspace{9pt}
+\noindent{\fontsize{22}{26}\selectfont\bfseries\color{ink}Many vertex-disjoint unit triangles\\[2pt]in minimum-diameter planar packings\par}
+\vspace{7pt}
+\noindent{\small\color{cool}\textbf{Andrew Ye} \enspace$\cdot$\enspace Erd\H{o}s problem 99 \enspace$\cdot$\enspace Unrefereed manuscript \enspace$\cdot$\enspace AI use in \S\ref{r:end}}
+\par\medskip
+\noindent{\color{deep}\rule{\linewidth}{1.1pt}}
+\vspace{5pt}
+
+\noindent\textbf{Abstract.}
+Clinton proved in Lean that every minimum-diameter packing of \(n\) unit-separated points in the plane contains a unit equilateral triangle for all sufficiently large \(n\). We propose a quantitative strengthening. Every such packing contains at least \(c\sqrt n\) pairwise vertex-disjoint unit equilateral triangles, for an absolute \(c>0\). One can choose this family so that every disk of radius \(r\ge1\) contains at most \(32r\) of its centroids. Both conclusions extend to local minima whose diameters lie within a fixed additive tolerance of the minimum. The argument allows a growing number of triangles in a contact graph and relates their scarcity to the number of sites on the convex hull boundary. A comparison of triangular lattice orientations rules out the resulting boundary configuration. The accompanying certificates verify two finite estimates. The full argument awaits independent review.
+
+\section{Counting unit triangles}\label{sec:aim}
+A packing is a finite set of points in the plane with all mutual distances at least one. Put
+\[
+ D_n=\min\{\diam X:X\text{ a packing},\ \#X=n\},\qquad n\ge2.
+\]
+The minimum exists by compactness after translation. Every minimizer has least distance one by scaling. Erd\H{o}s \cite[\S3.2, p.~268]{erdos} asked whether every minimizer contains a unit equilateral triangle for all sufficiently large \(n\). Hunter Clinton \cite{clinton99} gave an affirmative answer in Lean. We ask how many such triangles can be chosen with no shared vertices.
+
+Write \(m(X)\) for the maximum size of such a family and \(T(X)\) for the total number of unit equilateral triangles. Then \(m(X)\le T(X)\le18m(X)\). Indeed, every triangle meets the \(3m(X)\) vertices of a maximum family. At a vertex, consecutive rays to unit neighbors make angles of at least \(60^\circ\). Only gaps of exactly \(60^\circ\) yield unit triangles, so at most six triangles meet the vertex.
+\begin{theorem}[A quantitative strengthening of Erd\H{o}s Problem 99]\label{r:main}
+There exist \(c_0>0\) and \(n_0\) such that every packing \(X\) of \(n\ge n_0\) points with diameter \(D_n\) satisfies \(m(X)\ge c_0\sqrt n\).
+\end{theorem}
+
+\noindent\textbf{Spatial refinement.}
+In Theorem~\ref{sp:theorem} the bound of \(32r\) holds for a single family, simultaneously for all centers and radii \(r\ge1\). In particular, a disk containing all its centroids must have radius at least \(c\sqrt n/32\) for large \(n\). This applies also to local minima with \(\diam X\le D_n+\delta\) for an absolute \(\delta>0\).
+
+Write \(C(D)\) and \(C_<(D)\) for the maximum cardinalities at diameters at most \(D\) and strictly below \(D\). Let \(q(X)=\#(X\cap\partial\conv X)\), including sites inside straight sides.
+\begin{theorem}[Boundary deficit]\label{r:rim}
+There exist \(c_1>0\) and \(D_0\) such that every packing \(X\) of diameter \(D\ge D_0\) satisfies
+\[
+                  (C(D)-\#X)+(\pi D-q(X))\ge c_1D .
+\]
+\end{theorem}
+
+\clearpage
+\noindent\textbf{Reduction.}
+Both deficits are nonnegative. Consecutive boundary sites are at least one apart and the hull perimeter is at most \(\pi D\), counting a segment twice. Suppose \(m(X)=o(D)\) along a sequence of minimizers with \(D=D_n\to\infty\). Theorem~\ref{rim:reduction} gives \(\pi D-q(X)=o(D)\). Since \(C_<(D_n)<n\le C(D_n)\), Lemma~\ref{r:plateau-lemma} gives \(C(D_n)-n=o(D_n)\). This contradicts Theorem~\ref{r:rim}. Finally \(D_n\) has order \(\sqrt n\).
+
+\subsection{Where strictness comes from}
+
+Put \(b=\sqrt3/2\), the area per triangular lattice site. After scaling by \(1/D\) the hull tends to a disk \(\Omega\) of radius \(1/2\), with tangent angle \(\theta\) and arclength \(ds\) on its boundary.
+\begin{itemize}
+\item The disk partitions into countably many regions of finite total perimeter. Let \(I\) be the length of their interfaces, counted once. Each label \(i\) specifies a lattice orientation \(\alpha_{i,D}\to\alpha_i\) modulo \(\pi/3\). Even labels with the same limit stay distinct if their angular distance times \(D\) tends to infinity.
+\item Spread the area loss \(|T|-b/2\) of each Delaunay triangle \(T\) over \(T\). Divide the mass by \(D\). The limiting measure has boundary density \(W\) per unit arclength and interior mass at least \(g I\), with \(g=.2067\). A reciprocal lattice calculation gives this cost even for coincident limiting angles.
+\end{itemize}
+For almost every boundary point let \(i=i(\theta)\) be its interior label. We construct one even \(\pi/3\)-periodic function \(F\) (the free boundary cost \(V\) of Section~\ref{panel:section}) with
+\begin{equation}\label{r:sketch}
+ 0\le F\le .412\quad\text{a.e.},\qquad
+ W(\theta)\ge \max\{.2148,bF(\theta-\alpha_i)\}.
+\end{equation}
+We charge \(W\) for changes of lattice orientation in a layer of possibly diverging width. A direct transition can be copied to a free boundary at a cost factor at most \(1/b\). An indirect transition pays for at least two changes. A family of 23 explicit rearrangements gives the upper bound on \(F\).
+For each label \(j\) we put one lattice of orientation \(\alpha_{j,D}\) in the whole original hull. Where the boundary label is \(j\) we can choose between keeping the old boundary layer and rebuilding it at cost \(F(\theta-\alpha_j)\). Elsewhere we spend at most \(F(\theta-\alpha_j)\) per unit length. Optimality to \(o(D)\) then gives
+\begin{equation}\label{r:idea}
+ gI+\int_{\{i(\theta)=j\}}\!\!(W(\theta)-F(\theta-\alpha_j))_+\,ds\le
+ \int_{\{i(\theta)\ne j\}}\!\!\big(F(\theta-\alpha_j)-W(\theta)\big)\,ds.
+\end{equation}
+Choose \(j\) with the longest boundary trace. Counting changes along rays and circles bounds the right side by \(.2063 I\). This forces \(I=0\) and then \(W\le F(\theta-\alpha_j)\) almost everywhere.
+
+Finally a single orientation takes all relative angles along the circle. We approach the relative angle \(\pi/6\) through nearby angles to sample all heights of the first lattice row. The best direct transition at the limiting angle would admit a strictly cheaper comparison, giving the last contradiction.
+
+\paragraph{Relation to earlier work.}
+Clinton's proof \cite{clinton99} and the present argument use contact graphs, triangular lattice orientations and boundary comparisons near \(30^\circ\). Among hypothetical triangle-free minimizers, Clinton minimizes the number of unit pairs and then the number of diametral pairs. Theorem~\ref{rim:reduction} allows \(m(X)=o(D)\) in arbitrary minimizers. Section~\ref{r:end} compares the face counts.
+
+See \cite{bhs,oler} for the diameter scale, \cite{jeong} for bulk crystallinity, \cite{das,rim:bruh} for stress and rhombus arguments, and \cite{mikinc,mikcount,rim:mik,rim:core} for notes on capacity, exceptional sizes and local replacements. Psykovsky \cite{rim:psy} treats an exact unit polygon and a capacity comparison. Stewart \cite{stewart99} proves existence assuming finitely many minimizers up to congruence. We make no priority claim.
+
+\clearpage
+\setlength{\parskip}{0pt}
+{\small\linespread{.91}\selectfont\tableofcontents}
+\setlength{\parskip}{1.5pt}
+\input{overview}
+\clearpage
+

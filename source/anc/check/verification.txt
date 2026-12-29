@@ -1,0 +1,45 @@
+Local execution record for the proposed proof, 20 December 2026 (Asia/Shanghai)
+Linux x86-64, Python 3.12.14, GCC 14.2.0
+
+Ordinary build from a clean copy of the input files
+    sh check/verify.sh 4
+Exit status 0. Output follows with per-worker progress omitted.
+Dyadic bounds and trigonometric tails passed.
+Axis 0 terminal coefficient exceeds 217017053108001525290743467321/1000000000000000000000000000000
+Axis 1 terminal coefficient exceeds 216174817112587122078084803081/1000000000000000000000000000000
+Free boundary passed. 23 intervals, 239 points, gain at least 0.0211.
+Fourier samples enclosed.
+Maximum bounds in units of 10^-6 [8936484187379642844, 1079926291092458, 109959622921252, 12455530498014]
+....
+----------------------------------------------------------------------
+Ran 4 tests in 54.111s
+
+OK
+Bernstein majorants passed.
+Calibration 0 covered by 4158 boxes.
+Calibration 1 covered by 4160 boxes.
+All 8318 boxes certified.
+
+Full run with GNU C++ library assertions and UndefinedBehaviorSanitizer
+The executable supplied via CXX was the following POSIX shell script.
+    #!/bin/sh
+    exec g++ -D_GLIBCXX_ASSERTIONS -fsanitize=undefined -fno-sanitize-recover=undefined "$@"
+
+Command from the check directory
+    CXX=/tmp/erdrr/ubcxx sh verify.sh 4
+Exit status 0. Output follows with per-worker progress omitted.
+Dyadic bounds and trigonometric tails passed.
+Axis 0 terminal coefficient exceeds 217017053108001525290743467321/1000000000000000000000000000000
+Axis 1 terminal coefficient exceeds 216174817112587122078084803081/1000000000000000000000000000000
+Free boundary passed. 23 intervals, 239 points, gain at least 0.0211.
+Fourier samples enclosed.
+Maximum bounds in units of 10^-6 [8936484187379642844, 1079926291092458, 109959622921252, 12455530498014]
+....
+----------------------------------------------------------------------
+Ran 4 tests in 40.265s
+
+OK
+Bernstein majorants passed.
+Calibration 0 covered by 4158 boxes.
+Calibration 1 covered by 4160 boxes.
+All 8318 boxes certified.

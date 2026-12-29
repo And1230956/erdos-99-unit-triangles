@@ -1,0 +1,18 @@
+Kernel checks for finite arithmetic. Local execution on 20 December 2026 (Asia/Shanghai).
+Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)
+e82f124ba2028528797fbf174a67deb61f8055b87b881c2a8ba5a6d817dc487b  Exchanges.lean
+81571ba9b587825ee41209cf70745d316776de15f9ab8b1c4b0c360812c19ff3  Margins.lean
+
+$ python3 compare.py
+Exact agreement on 23 ordered rows and 239 coordinate pairs.
+
+$ lean -j1 -s65536 -T0 -M6800 Exchanges.lean
+'BoundaryEdits.verified' does not depend on any axioms
+
+$ lean Margins.lean
+'Margins.terminal' does not depend on any axioms
+'Margins.slopes' does not depend on any axioms
+'Margins.disk' does not depend on any axioms
+'Margins.strictGap' does not depend on any axioms
+
+All three commands exited with status 0.

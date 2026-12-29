@@ -1,0 +1,101 @@
+\section{Finite verification of the face bound}\label{r:verify}
+
+This section completes the proof of Lemma~\ref{cal:face}. We use the notation of Appendix~\ref{der:section}, including \(F\) for the scalar face expression \eqref{der:face}. Its shape parameters are \(\lambda,x,y,t\), and \(\xi,\eta\) are the phases. We have to show \(F\le0\) everywhere. We interpolate at fixed phases. In particular no derivative bound is required for a maximum over phases.
+
+\subsection{The box cover and the zeros}
+
+The accompanying \texttt{partition.txt} has one record per shape box. It specifies the calibration and four pairs \(i/n\) describing closed intervals \([i/n,(i+1)/n]\) in the normalized parameters
+\[
+              6\lambda/\pi-1,\quad x,\quad y,\quad t/(2\pi).
+\]
+The script \texttt{cover.py} checks the partition with rational arithmetic. It cuts the first coordinate at all recorded endpoints and checks recursively on each positive-width slice the projections of the boxes covering that slice. It checks that the endpoints span \([0,1]\) at every stage. Endpoints are included by closedness. For each box take \(D_q\) to be the maximum of the component \(q\) in Lemma~\ref{der:bound} over derivative cells meeting its interior. These estimates extend to the entire closed box by continuity.
+
+There are two types of zero sets used by the computation.
+\begin{enumerate}[label=(\roman*)]
+\item If \(\lambda=\pi/3\) the triangle is unit equilateral.
+\item If \(\lambda=\pi/6,\ x=y=0\) its side lengths are \(1,1,\sqrt3\).
+\end{enumerate}
+On each of them the triangle belongs to some affine unit triangular lattice, so the face sum vanishes by the potential in Lemma~\ref{cal:terminal}, using continuity in orientation for the exceptional angle. The area loss is zero as well. The two phases range freely since the reciprocal basis is linearly independent. Thus all 31 Fourier coefficients at those sites vanish, by uniqueness of the coefficients, the fifteen recorded modes being distinct up to sign.
+
+\subsection{Remainders with the correct vanishing}
+
+Map each coordinate separately to \(u\in[0,1]\) on the box. Use the eight nodes
+\[
+        (u_0,\ldots,u_7)=(0,1,4,8,12,16,19,20)/20,
+\]
+including both endpoints. Let \(L_i\) be the Lagrange basis and \(\omega(u)=\prod_i(u-u_i)\). Write \(B_j(u)=\binom{7}{j}u^j(1-u)^{7-j}\) and \(\mathcal B[c](u)=\sum_{j=0}^7 c_j B_j(u)\). Use the following bounds, including their reflected forms under \(u\mapsto1-u\).
+\begin{align}
+ \sum_i|L_i(u)|&\le 2.1,& 10^6|\omega(u)|&\le52,\label{r:op}\\
+ 10^6|\omega(u)|&\le\mathcal B[0,262,52,52,52,52,52,52](u),\nonumber\\
+ \sum_{i>0}|L_i(u)|&\le\mathcal B[0,10,2.4,2.4,2.4,2.4,2.4,2.4](u).\nonumber
+\end{align}
+For three coordinates we use, with \(\mathbf 0=(0,0,0)\),
+\begin{equation}\label{r:triple}
+ \sum_{(i,j,k)\ne\mathbf 0}|L_i(u)L_j(v)L_k(w)|
+       \le10.5\big(1-B_0(u)B_0(v)B_0(w)\big).
+\end{equation}
+
+Here are the rational checks in \texttt{make\_tables.py}. Invert the matrix \((B_j(u_i))_{ij}\) to obtain the coefficients of the Lagrange basis. Subdivide at midpoints by de Casteljau averaging four times for the \(L_i\) and seven times for \(\omega\), using degree elevation to eight for the majorant of \(|\omega|\). On each subinterval it suffices to check the inequalities on the Bernstein coefficients, taking absolute values before summation. Indeed the basis is nonnegative with sum one. For \eqref{r:triple}, at each subdivided coefficient record \(X\), the sum of the absolute coefficients of the \(L_i\), \(Y\), that of \(L_0\) alone, and \(Z\), the coefficient of \(B_0\). The summand with all indices zero is omitted, so the termwise bound to test for every triple of records is
+\[
+           \prod X-\prod Y\le10.5(1-\prod Z).
+\]
+The program rounds \(X,Z\) up and \(Y\) down in units of \(10^{-9}\) before testing. All these tests are independent of the derivative values.
+
+Let \(\mathcal I_q\) be interpolation in coordinate \(q\) only, and let \(s_q\) be the actual width, in radians for \(\lambda,t\). The scalar interpolation remainder is at most
+\[
+                  D_q s_q^8|\omega(u_q)| .
+\]
+Telescope the identity minus the product of the four operators, applying all preceding operators to each one-coordinate error. Away from both zero sets we use the first two bounds of \eqref{r:op} and so charge \(52\cdot10^{-6}D_qs_q^8\) times \(2.1\) to the power of the number of preceding operators. Larger rounded charges are taken first when free to choose.
+
+If the box meets (i), take \(\lambda\) first, using the reflected polynomial majorant of \(|\omega|\) there. For each subsequent remainder the data at the top \(\lambda\)-node vanish identically. Use the reflected polynomial bound for the sum of the other seven basis magnitudes in that variable, and the factor \(2.1\) in any other preceding variable. If the box meets (ii), take \(t\) last. The first three variables each use their own left-endpoint polynomial bound on \(|\omega|\) with ordinary factors for the preceding operators. For the \(t\) remainder use \eqref{r:triple} in place of those factors, since the datum at the joint lower endpoint vanishes identically. No listed box meets both zero sets.
+
+This gives a polynomial majorant of the total error with nonnegative tensor Bernstein coefficients \(e_{\mathbf j}\). It vanishes at the required zeros. This detail avoids dividing by an area excess that can be arbitrarily small.
+
+\subsection{The phase rectangles}
+
+For each of the \(8^4\) tensor coefficients the program now has an upper bound on the constant term, including \(e_{\mathbf j}\), and intervals for the coefficients of
+\[
+     \sum_{k,\ell}\big(a_{k\ell}\cos(k\xi+\ell\eta)
+                         +b_{k\ell}\sin(k\xi+\ell\eta)\big).
+\]
+It suffices to bound this expression above by the negative of the constant term for every pair of phases. Apply the partition of unity in the four shape variables to get \(F\le0\) from all these inequalities.
+
+The following operations on the coefficient data are in units of \(2^{-55}\). Replace each interval by its midpoint rounded down and subtract from the available bound the maximum distance to either endpoint. Denote the remaining bound by \(P\), and the resulting integer pairs by \((a_j,b_j)\) at frequencies \((k_j,\ell_j)\). Put
+\[
+    m_j=|a_j|+|b_j|,\quad
+    A_j=(m_j+\max(|a_j|,|b_j|))/2,\quad
+    T=\sum_j m_j,\quad Z=\sum_j(k_j^2+\ell_j^2)A_j.
+\]
+The norm of each pair is at most \(A_j\) by squaring. If \(\sum_j A_j\le P\) we are done. Otherwise use a periodic square grid on \([0,2\pi]^2\), initially with \(N=16\) equal subdivisions per axis. The bilinear interpolant of the vertex values has uniform error at most
+\[
+      \frac{(2\pi/N)^2}{8} Z < \frac{5 Z}{N^2}
+\]
+when \(Z>0\), by the linear interpolation remainder in each coordinate and norm one of each interpolation operator. At the vertices use integers within one of \(Q\) times each trigonometric factor with \(Q=2^{30}\). Thus a square passes if all four integer dot products are at most
+\[
+                    Q P-T-\left\lceil 5Q Z/N^2\right\rceil .
+\]
+If needed test all four child squares recursively with doubled \(N\), through at most ten subdivisions. The upper error charge updates by dividing the preceding integer charge by four and rounding up. The table has \(16\cdot 2^{10}\) angles, so every vertex phase of each integer frequency occurs there. A square left undecided causes failure of the run.
+
+\subsection{Reproduction and arithmetic}
+
+The \texttt{check} directory contains the input files and the programs. From that directory run
+\begin{center}\texttt{sh verify.sh 4}\end{center}
+for four workers, or omit the argument for one. This uses Python with its standard library, a C++20 compiler with signed 128-bit integers and an ordinary POSIX shell. The script also verifies the free boundary calculation. The principal files for the face proof are as follows.
+\begin{itemize}
+\item \texttt{constants.py}, \texttt{symmetry.py}, \texttt{derivative.py} and \texttt{make\_tables.py} check the basic constants, wave lists, symmetry, terminal bounds, derivative data and interpolation estimates. The derivative file is regenerated and compared byte for byte. \texttt{format.py} writes the integer coefficients from \texttt{data.json}.
+\item \texttt{ival.hpp} and \texttt{faces.hpp} evaluate the 31 entries at all nodes with outward rounding. The phases of the fifteen modes are obtained by products and conjugates from the two basis phases. The sign in \eqref{cal:ray-eval} is checked by isolating the integer \([K,v]/b\). For \(\lambda=\pi/6\) the square root in splitting an edge opposite \(\nu\) equals \(|\cos\nu|\), which is used directly.
+\item \texttt{shape.hpp} changes from values to Bernstein coefficients by multiplying by the rational inverse matrices along the four axes. It computes \(e_{\mathbf j}\) with upward rounding. \texttt{phase.hpp} checks the periodic phase squares. \texttt{check.cpp} requires all the tests to pass, and \texttt{cover.py} checks the coverage and the return counts of all workers.
+\end{itemize}
+
+The fixed-point endpoints are signed 64-bit integers in units of \(2^{-55}\). Each operation rounds outwards. For trigonometry the argument is reduced by a multiple of \(\pi/2\) to \([-0.8,0.8]\), using Taylor degrees 21 and 20 for sine and cosine. Add one unit to each side for the remainder. For \(\operatorname{sinc}\) about zero use degree 18 on \([-0.6,0.6]\) with the same allowance. Away from zero use interval division. The alternating-series bounds and the enclosures of \(\pi,b,h\) are checked with rational arithmetic using Machin's formula. Floating point suggests reference directions, nearby integers and square roots. The required angle bounds, parity choices and integer square-root inequalities are verified independently.
+
+Endpoint products and sums before narrowing use signed 128-bit intermediates. A product of two grid endpoints has magnitude at most \(2^{126}\). The eight-term transforms have weights of magnitude less than \(2^{30}\), and the 30-term phase sums use at most 31 bits for trigonometric factors and \(k^2+\ell^2\le13\). In the remainder calculation the largest possible raw product before division is bounded by \(2^{55}\cdot 2^{63}\cdot262<2^{127}\). Narrowing conversions are checked or use the indicated range bounds. The box counts are
+\[
+  \begin{array}{lrr}
+     &a=0&a=1\\\hline
+     \text{closed boxes checked}&4158&4160\\
+     \text{tensor coefficients per box}&4096&4096
+  \end{array}
+\]
+All tests in both coverings pass. Together with Appendix~\ref{der:section} this verifies Lemma~\ref{cal:face}.\hfill\(\square\)
+
